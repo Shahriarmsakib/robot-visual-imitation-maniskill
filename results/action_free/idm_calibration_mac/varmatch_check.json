@@ -1,0 +1,167 @@
+{
+ "mac_s1_idm60k_wl": {
+  "slope_estimate": [
+   0.798,
+   1.024,
+   0.892
+  ],
+  "true_slope_raw": [
+   0.754,
+   0.942,
+   0.957
+  ],
+  "true_slope_rescaled": [
+   0.945,
+   0.919,
+   1.073
+  ],
+  "step_r2_raw": [
+   0.744,
+   0.935,
+   0.952
+  ],
+  "step_r2_rescaled": [
+   0.69,
+   0.935,
+   0.936
+  ]
+ },
+ "kaggle_s0_idm60k": {
+  "slope_estimate": [
+   0.816,
+   0.948,
+   0.926
+  ],
+  "true_slope_raw": [
+   0.731,
+   0.899,
+   0.968
+  ],
+  "true_slope_rescaled": [
+   0.896,
+   0.949,
+   1.046
+  ],
+  "step_r2_raw": [
+   0.68,
+   0.922,
+   0.938
+  ],
+  "step_r2_rescaled": [
+   0.618,
+   0.921,
+   0.926
+  ]
+ },
+ "kaggle_s0_idm_morin": {
+  "slope_estimate": [
+   0.765,
+   0.969,
+   0.859
+  ],
+  "true_slope_raw": [
+   0.732,
+   0.922,
+   0.937
+  ],
+  "true_slope_rescaled": [
+   0.958,
+   0.952,
+   1.091
+  ],
+  "step_r2_raw": [
+   0.733,
+   0.948,
+   0.948
+  ],
+  "step_r2_rescaled": [
+   0.663,
+   0.948,
+   0.926
+  ]
+ },
+ "kaggle_s1_idm60k_collapsed": {
+  "error": "constant labels (collapsed IDM)"
+ },
+ "kaggle_s1_idm_morin": {
+  "slope_estimate": [
+   0.756,
+   0.98,
+   0.857
+  ],
+  "true_slope_raw": [
+   0.739,
+   0.928,
+   0.937
+  ],
+  "true_slope_rescaled": [
+   0.978,
+   0.947,
+   1.094
+  ],
+  "step_r2_raw": [
+   0.755,
+   0.949,
+   0.95
+  ],
+  "step_r2_rescaled": [
+   0.689,
+   0.949,
+   0.929
+  ]
+ },
+ "kaggle_s2_idm60k_wl": {
+  "slope_estimate": [
+   0.754,
+   0.981,
+   0.876
+  ],
+  "true_slope_raw": [
+   0.754,
+   0.922,
+   0.951
+  ],
+  "true_slope_rescaled": [
+   1.0,
+   0.94,
+   1.086
+  ],
+  "step_r2_raw": [
+   0.787,
+   0.936,
+   0.958
+  ],
+  "step_r2_rescaled": [
+   0.731,
+   0.936,
+   0.941
+  ]
+ },
+ "kaggle_s2_idm_morin": {
+  "slope_estimate": [
+   0.802,
+   0.984,
+   0.86
+  ],
+  "true_slope_raw": [
+   0.76,
+   0.928,
+   0.938
+  ],
+  "true_slope_rescaled": [
+   0.946,
+   0.943,
+   1.09
+  ],
+  "step_r2_raw": [
+   0.75,
+   0.945,
+   0.948
+  ],
+  "step_r2_rescaled": [
+   0.699,
+   0.945,
+   0.926
+  ]
+ }
+}

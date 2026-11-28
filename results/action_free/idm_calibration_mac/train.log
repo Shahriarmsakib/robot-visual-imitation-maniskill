@@ -1,0 +1,28 @@
+device mps | labelled pool 100 demos | action-free pool 900 demos, 70256 transitions | loaded in 13s
+    step 5000: loss 0.0011
+    step 10000: loss 0.0003
+    step 15000: loss 0.0001
+    step 20000: loss 0.0002
+    step 25000: loss 0.0001
+    step 30000: loss 0.0002
+    step 35000: loss 0.0001
+    step 40000: loss 0.0000
+    step 45000: loss 0.0000
+    step 50000: loss 0.0000
+    step 55000: loss 0.0000
+    step 60000: loss 0.0000
+    step 5000: loss 0.0005
+    step 10000: loss 0.0002
+    step 15000: loss 0.0011
+    step 20000: loss 0.0002
+    step 25000: loss 0.0001
+    step 30000: loss 0.0000
+    step 35000: loss 0.0000
+    step 40000: loss 0.0000
+    step 45000: loss 0.0000
+    step 50000: loss 0.0000
+    step 55000: loss 0.0000
+    step 60000: loss 0.0000
+calibration: slope x 0.547 y 0.892 z 0.924 on 20 held-out demos | calibrated xyz R2 x 0.203 y 0.919 z 0.944 | clipped 0 | 2353s
+N=100 seed=1: xyz R2 x 0.744 y 0.935 z 0.952 | xyz MAE 0.0172 (zero-action 0.0589) | gripper acc 0.979 (majority 0.546) | 2794s
+wrote results/action_free/idm_calibration_mac/metrics.csv, results/action_free/idm_calibration_mac/summary.json; total 5189s

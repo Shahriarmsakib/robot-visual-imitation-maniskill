@@ -10,6 +10,12 @@
 # Learned labellers instead of injected noise: ARGS1="labeller:pos_cnn" ARGS2="labeller:fusion" (scripts/labeller_smoke.py)
 # An IDM trained on the N labelled demos with this SEED, as for arm B (scripts/idm_sweep.py options after "idm:"),
 #   e.g. Morin et al.'s recipe: ARGS1="idm:--arch impala --batch 128 --lr 2e-4 --schedule warmup_linear --loss smoothl1 --res 64 --offsets 0 1 --steps 60000"
+# The same IDM's labels rescaled per axis (scale fitted on held-out labelled demos): give the IDM condition
+#   "--calibrate-holdout 20" and set the other condition to "idmcal:<that tag>", e.g.
+#   TAG1=idm60k_wl ARGS1="idm:... --calibrate-holdout 20" TAG2=idm60k_wl_cal ARGS2="idmcal:idm60k_wl" (TAG1 must be the IDM)
+# The same IDM's labels rescaled per axis by variance matching: give the IDM condition "--rescale-varmatch" and set
+#   the other condition to "idmvm:<that tag>", e.g.
+#   TAG1=idm60k_wl ARGS1="idm:... --rescale-varmatch" TAG2=idm60k_wl_vm ARGS2="idmvm:idm60k_wl" (TAG1 must be the IDM)
 # All 1,000 demos with true actions (the upper bound, same data file and command as scripts/run_phase3_upper.sh): ARGS1="true"
 # SEED sets the policy's training seed and the labellers' seed; with N = 100 the labelled split is demos 0-99 for every seed.
 # Smoke test: DEMO_COUNT=130 MAX_FREE=30 ITERS=100 EVAL_FREQ=50 EVAL_EPS=10 (LABELLER_STEPS=50 for labellers)
@@ -66,6 +72,17 @@ build() {  # $1 tag, $2 corruption args or "labeller:<name>" -> prints the numbe
       --name "noise_${1}" ${MAX_FREE:+--max-action-free "$MAX_FREE"} ${2#idm:} >&2
     labels="data/action_free/pseudo_labels/noise_${1}_N${N}_seed${SEED}.npz"
     mkdir -p "$OUT/labels"; cp "$labels" "$OUT/labels/noise_${1}.npz"; cp "$OUT/idm_${1}/metrics.csv" "$OUT/labels/noise_${1}_idm_metrics.csv"
+    python scripts/build_pseudo_dataset.py --split "$SPLIT" --pseudo "$labels" --out "$set" >&2
+    python -c "import json; print(len(json.load(open('${set%.h5}.json'))['episodes']))"
+    return
+  fi
+  if [[ "$2" == idmcal:* || "$2" == idmvm:* ]]; then
+    local src="${2#*:}" suffix=cal rec=calibration flag=--calibrate-holdout
+    [[ "$2" == idmvm:* ]] && { suffix=vm; rec=varmatch; flag=--rescale-varmatch; }
+    labels="data/action_free/pseudo_labels/noise_${src}_${suffix}_N${N}_seed${SEED}.npz"
+    [ -f "$labels" ] || { echo "no rescaled labels from condition $src (needs $flag and to be TAG1)" >&2; exit 1; }
+    mkdir -p "$OUT/labels"; cp "$labels" "$OUT/labels/noise_${1}.npz"
+    cp "$OUT/idm_${src}/${rec}_N${N}_seed${SEED}.json" "$OUT/labels/noise_${1}_${rec}.json"
     python scripts/build_pseudo_dataset.py --split "$SPLIT" --pseudo "$labels" --out "$set" >&2
     python -c "import json; print(len(json.load(open('${set%.h5}.json'))['episodes']))"
     return

@@ -1,0 +1,56 @@
+{
+  "h5": "data/action_free/conversion/trajectory.rgb.pd_ee_delta_pos.physx_cpu.h5",
+  "h5_sha256": "1895d498898a2004e5bb6d5b19ae53f34c6c5f3a8a6c50de42363fef49684f02",
+  "device": "mps",
+  "steps": 60000,
+  "offsets": [
+    0,
+    1,
+    2
+  ],
+  "arch": "small",
+  "batch": 64,
+  "lr": 0.001,
+  "schedule": "warmup_linear",
+  "loss": "mse",
+  "res": null,
+  "name": "idm60k_wl",
+  "labelled_pool": [
+    0,
+    99
+  ],
+  "action_free_pool": [
+    100,
+    999
+  ],
+  "action_free_transitions": 70256,
+  "by_n": {
+    "100": {
+      "x_r2": {
+        "mean": 0.7443006634712219,
+        "std": 0.0,
+        "n_seeds": 1
+      },
+      "y_r2": {
+        "mean": 0.9347434639930725,
+        "std": 0.0,
+        "n_seeds": 1
+      },
+      "z_r2": {
+        "mean": 0.9518491625785828,
+        "std": 0.0,
+        "n_seeds": 1
+      },
+      "xyz_mae": {
+        "mean": 0.017153974622488022,
+        "std": 0.0,
+        "n_seeds": 1
+      },
+      "gripper_acc": {
+        "mean": 0.979332726030517,
+        "std": 0.0,
+        "n_seeds": 1
+      }
+    }
+  }
+}
