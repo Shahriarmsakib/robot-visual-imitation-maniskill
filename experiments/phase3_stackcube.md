@@ -47,6 +47,24 @@ Same settings as PickCube: ACT RGB, 12k steps, N = 100 labelled demos, CPU failu
 2. As on PickCube, raw 60k-IDM labels fall well below the upper bound (by at least 30 episodes).
 3. (For the later sessions) anchored labels (`fusion_i60`) recover part of that gap.
 
-## Outcome
+## Outcome (session 26, 2026-11-29)
 
-Not run yet.
+Ran as designed (main account, `shahriarmsakib/phase3-stack-s26`, code 62a9600, about 4.5 h). On Kaggle 990 of
+1,000 demos converted (988 on the Mac). Results:
+[`results/action_free/stackcube/README.md`](../results/action_free/stackcube/README.md).
+
+CPU success at end: upper bound **36 / 100**, raw `idm60k_wl` labels **0 / 100** (paired 36/0, p = 3e-11).
+GPU (training-time): 24 and 2.
+
+1. **Did not hold.** The upper bound (36) is far below the 70 set as the bar for a usable task. As decided
+   beforehand, the design is revised before more StackCube sessions are spent.
+2. Held formally (36 below the upper bound), but with the upper bound this low it is not a test of the PickCube
+   finding.
+3. Not tested.
+
+The upper bound fails at every stage, not only at the release: it approaches the cube in 84 episodes, holds a stable
+lift in 68, gets cube A onto cube B in 59 and succeeds in 36; 23 episodes reach A-on-B and lose it, mostly by knocking
+A off again (only 3 of them end with A on B). Its training-time success was still rising at the last evaluation
+(GPU 4 → 18 → 24 at steps 4k, 8k, 12k), so the 12k-step budget tuned for PickCube looks too short for this task.
+The IDM's labels are also much worse than on PickCube (step R² x 0.49, y 0.90, z 0.81, gripper 79.6%; PickCube
+seed 0: 0.75 / 0.93 / 0.96, 98.2%).
