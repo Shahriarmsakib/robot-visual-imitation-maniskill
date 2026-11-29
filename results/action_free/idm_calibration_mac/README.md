@@ -52,5 +52,7 @@ probably because z actions spread a little differently in the labelled and actio
 0.66, so this loss comes with any correct rescale. Simple temporal smoothing (5-step mean, Mac labels) raised x R² to
 0.80 but left the slope at 0.74, so it does not address shrinkage.
 
-Next: policy test in session 22, plan and prediction in
-[`experiments/phase3_idm_rescale.md`](../../../experiments/phase3_idm_rescale.md).
+Policy test (session 22, seed 1, plan and prediction in
+[`experiments/phase3_idm_rescale.md`](../../../experiments/phase3_idm_rescale.md)): labels rescaled this way gave
+**10/100**, against 24 for the same IDM's raw labels (p = 0.007). Better slopes did not give a better policy;
+see [`../idm_budget/README.md`](../idm_budget/README.md).

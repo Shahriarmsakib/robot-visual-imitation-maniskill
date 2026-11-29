@@ -129,6 +129,34 @@ Counts and tests are in `../noise_sweep/paired_tests.json` (keys `A100s1`, `B100
 - **Arm A varies more with the seed** (3 vs 13 at the end, p = 0.006), but at both seeds it fails mainly at placing
   the cube, far below the upper bound (84 vs 0 at seed 1).
 
+## Seed 2 (session 18)
+
+Run on the main Kaggle account (`shahriarmsakib/phase3-seeds-s18`, 2026-11-27, code `b4d447a`), same runner and
+settings (`scripts/run_phase3_pair.sh`, N = 100, 3k-step IDM) with `SEED=2`.
+
+**IDM label quality** (Kaggle, on the 900 action-free demos; `kaggle_idm_seed2/`): R² x 0.15, y 0.23, z 0.79, gripper
+93.3% (seed 0: x 0.23, y 0.29, z 0.81; seed 1: x 0.12, y 0.51, z 0.80).
+
+| Event (CPU, scene seed 10000) | A, seed 0 / 1 / **2** | B, seed 0 / 1 / **2** | Upper, seed 2 |
+|---|---|---|---|
+| Reached the cube | 97 / 98 / **98** | 9 / 24 / **5** | 100 |
+| Grasped | 96 / 97 / **97** | 12 / 27 / **6** | 100 |
+| Stable lift | 90 / 95 / **92** | 7 / 9 / **3** | 95 |
+| Reached target | 11 / 16 / **7** | 0 / 1 / **0** | 97 |
+| Success once | 4 / 15 / **5** | 0 / 1 / **0** | 97 |
+| Success at end | 3 / 13 / **3** | 0 / 0 / **0** | 96 |
+
+Training-time success (`physx_cuda`, final, at end / once): arm A 4 / 5, arm B 0 / 0.
+
+Paired (CPU): A vs B at seed 2, reached cube 94 vs 1 (p = 5e-27), stable lift 90 vs 1 (p = 7e-26), reached target
+7 vs 0 (p = 0.016), success at end 3 vs 0 (p = 0.25). Upper bound vs B at seed 2: 96 vs 0 at the end (p = 3e-29).
+Across seeds: A seed 1 vs seed 2, 11 vs 1 at the end (p = 0.006); B seed 1 vs seed 2, reached cube 24 vs 5
+(p = 5e-4). Keys `A100s2`, `B100s2` in `../noise_sweep/paired_tests.json`.
+
+- **Arm B fails at all three seeds** (0, 0, 0 at the end), and at seed 2 it rarely even reaches the cube (5).
+- **Arm A also stays far from the upper bound** (3, 13, 3): it reaches and lifts the cube but rarely places it.
+  Seed 1's 13 is the outlier.
+
 ## Files
 
 - `runs/phase3_{A,B}_N100_seed0/`: config, sessions (environment, git commit, dataset hash), metrics (loss and evaluations), per-trial evaluation arrays, `DONE`; `runs/train_{A,B}.log`; `runs/results_table.md`.
@@ -136,4 +164,5 @@ Counts and tests are in `../noise_sweep/paired_tests.json` (keys `A100s1`, `B100
 - `runs/phase3_{A,B}_N100_seed1/`, `runs/session13_kernel_summary.txt`: the seed-1 repeat (logs inside each run
   folder); `compare_seeds/`: both arms at both seeds with the upper bound at seed 1.
 - `failure_analysis/`: CPU stage breakdown for both arms; `label_budget_compare/`: combined summary and figures for A25, A100, B25, B100 and the upper bound (episode files stay in each run's own folder).
-- Checkpoints (`final.pt`, 64 MB each) are not committed; they are in the Kaggle kernel outputs `shahriarmsakib/phase3-pair-n100` and `knusaibahafiz/phase3-seeds-s13`.
+- `runs/phase3_{A,B}_N100_seed2/`, `runs/session18_kernel_summary.txt`, `kaggle_idm_seed2/`: the seed-2 repeat.
+- Checkpoints (`final.pt`, 64 MB each) are not committed; they are in the Kaggle kernel outputs `shahriarmsakib/phase3-pair-n100`, `knusaibahafiz/phase3-seeds-s13` and `shahriarmsakib/phase3-seeds-s18`.

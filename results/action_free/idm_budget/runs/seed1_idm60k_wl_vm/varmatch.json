@@ -1,0 +1,41 @@
+{
+ "n_labelled": 100,
+ "seed": 1,
+ "labelled_transitions": 7720,
+ "free_transitions": 70256,
+ "slope_estimate_xyz": [
+  0.7687,
+  0.973,
+  0.8933
+ ],
+ "scale_applied_xyz": [
+  1.3009,
+  1.0278,
+  1.1195
+ ],
+ "clipped_values": 0,
+ "evaluation_only": {
+  "true_slope_raw_xyz": [
+   0.7228,
+   0.9084,
+   0.9546
+  ],
+  "true_slope_rescaled_xyz": [
+   0.9403,
+   0.9336,
+   1.0686
+  ],
+  "rescaled_label_quality": {
+   "x_mae": 0.02495410293340683,
+   "y_mae": 0.012165318243205547,
+   "z_mae": 0.023381320759654045,
+   "x_r2": 0.6362324953079224,
+   "y_r2": 0.9156700968742371,
+   "z_r2": 0.9303516149520874,
+   "xyz_mae": 0.0201669130474329,
+   "xyz_zero_baseline_mae": 0.05892519652843475,
+   "gripper_acc": 0.9811119335003416,
+   "gripper_majority_baseline_acc": 0.5458323844226828
+  }
+ }
+}

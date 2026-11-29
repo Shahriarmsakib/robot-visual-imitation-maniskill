@@ -64,7 +64,7 @@ Measured on a T4: `idm60k` IDM 21–22 min, `idm_morin` IDM 2.2–2.3 h, whole s
 | 19 | main | 0 | `idm60k` | `idm_morin` | done 2026-11-26: CPU 30 / 27 |
 | 20 | second | 1 | `idm60k` | `idm_morin` | done 2026-11-26: CPU 0 (IDM collapsed) / 29 |
 | 21 | main | 2 | `idm60k_wl`: as `idm60k` but the learning rate warms up and decays linearly to 0 (the seed-1 constant-rate IDM collapsed) | `idm_morin` | done 2026-11-27: CPU 31 / 39 |
-| 22 | main | 1 | `idm60k_wl` (replaces the collapsed run) | `idm60k_wl_vm`: same labels rescaled by variance matching ([plan](phase3_idm_rescale.md)) | planned |
+| 22 | main | 1 | `idm60k_wl` (replaces the collapsed run) | `idm60k_wl_vm`: same labels rescaled by variance matching ([plan](phase3_idm_rescale.md)) | done 2026-11-29: CPU 24 / 10 |
 | — | — | 0 | `idm60k_wl`, so all three seeds use the same IDM recipe | — | planned |
 
 Session 15 (seed 2 of the upper bound and `xy025`, cancelled by Kaggle on 2026-11-24) was rerun in parallel on the second

@@ -320,6 +320,38 @@
    "success_once": 43,
    "final_success": 31
   },
+  "I60WLs1": {
+   "approached": 95,
+   "ever_grasped": 94,
+   "stable_lift": 82,
+   "reached_target": 31,
+   "success_once": 30,
+   "final_success": 24
+  },
+  "I60VMs1": {
+   "approached": 80,
+   "ever_grasped": 85,
+   "stable_lift": 57,
+   "reached_target": 33,
+   "success_once": 21,
+   "final_success": 10
+  },
+  "A100s2": {
+   "approached": 98,
+   "ever_grasped": 97,
+   "stable_lift": 92,
+   "reached_target": 7,
+   "success_once": 5,
+   "final_success": 3
+  },
+  "B100s2": {
+   "approached": 5,
+   "ever_grasped": 6,
+   "stable_lift": 3,
+   "reached_target": 0,
+   "success_once": 0,
+   "final_success": 0
+  },
   "IMOs2": {
    "approached": 98,
    "ever_grasped": 98,
@@ -4708,5 +4740,725 @@
   56,
   2,
   1.1879386363489175e-14
+ ],
+ "I60VMs1_vs_I60WLs1_approached": [
+  0,
+  15,
+  6.103515625e-05
+ ],
+ "I60VMs1_vs_I60WLs1_ever_grasped": [
+  0,
+  9,
+  0.00390625
+ ],
+ "I60VMs1_vs_I60WLs1_stable_lift": [
+  2,
+  27,
+  1.6242265701293945e-06
+ ],
+ "I60VMs1_vs_I60WLs1_reached_target": [
+  15,
+  13,
+  0.8505540192127228
+ ],
+ "I60VMs1_vs_I60WLs1_success_once": [
+  10,
+  19,
+  0.13604594767093658
+ ],
+ "I60VMs1_vs_I60WLs1_final_success": [
+  5,
+  19,
+  0.006610751152038574
+ ],
+ "U1s1_vs_I60WLs1_approached": [
+  5,
+  0,
+  0.0625
+ ],
+ "U1s1_vs_I60WLs1_ever_grasped": [
+  6,
+  0,
+  0.03125
+ ],
+ "U1s1_vs_I60WLs1_stable_lift": [
+  17,
+  2,
+  0.000728607177734375
+ ],
+ "U1s1_vs_I60WLs1_reached_target": [
+  67,
+  0,
+  1.3552527156068805e-20
+ ],
+ "U1s1_vs_I60WLs1_success_once": [
+  68,
+  0,
+  6.776263578034403e-21
+ ],
+ "U1s1_vs_I60WLs1_final_success": [
+  73,
+  0,
+  2.117582368135751e-22
+ ],
+ "U1s1_vs_I60VMs1_approached": [
+  20,
+  0,
+  1.9073486328125e-06
+ ],
+ "U1s1_vs_I60VMs1_ever_grasped": [
+  15,
+  0,
+  6.103515625e-05
+ ],
+ "U1s1_vs_I60VMs1_stable_lift": [
+  40,
+  0,
+  1.8189894035458565e-12
+ ],
+ "U1s1_vs_I60VMs1_reached_target": [
+  65,
+  0,
+  5.421010862427522e-20
+ ],
+ "U1s1_vs_I60VMs1_success_once": [
+  77,
+  0,
+  1.3234889800848443e-23
+ ],
+ "U1s1_vs_I60VMs1_final_success": [
+  87,
+  0,
+  1.2924697071141057e-26
+ ],
+ "I60WLs1_vs_SH07s1_approached": [
+  24,
+  4,
+  0.00017999112606048584
+ ],
+ "I60WLs1_vs_SH07s1_ever_grasped": [
+  21,
+  2,
+  6.604194641113281e-05
+ ],
+ "I60WLs1_vs_SH07s1_stable_lift": [
+  32,
+  6,
+  2.4342560209333897e-05
+ ],
+ "I60WLs1_vs_SH07s1_reached_target": [
+  18,
+  14,
+  0.5966148958541453
+ ],
+ "I60WLs1_vs_SH07s1_success_once": [
+  17,
+  14,
+  0.720100131817162
+ ],
+ "I60WLs1_vs_SH07s1_final_success": [
+  14,
+  13,
+  1.0
+ ],
+ "I60VMs1_vs_SH07s1_approached": [
+  19,
+  14,
+  0.48685024166479707
+ ],
+ "I60VMs1_vs_SH07s1_ever_grasped": [
+  18,
+  8,
+  0.07551869750022888
+ ],
+ "I60VMs1_vs_SH07s1_stable_lift": [
+  19,
+  18,
+  1.0
+ ],
+ "I60VMs1_vs_SH07s1_reached_target": [
+  17,
+  11,
+  0.34492845088243484
+ ],
+ "I60VMs1_vs_SH07s1_success_once": [
+  8,
+  14,
+  0.28627872467041016
+ ],
+ "I60VMs1_vs_SH07s1_final_success": [
+  5,
+  18,
+  0.010622024536132812
+ ],
+ "I60WLs1_vs_AR09s1_approached": [
+  27,
+  2,
+  1.6242265701293945e-06
+ ],
+ "I60WLs1_vs_AR09s1_ever_grasped": [
+  29,
+  4,
+  1.0928604751825333e-05
+ ],
+ "I60WLs1_vs_AR09s1_stable_lift": [
+  36,
+  6,
+  2.8288777684792876e-06
+ ],
+ "I60WLs1_vs_AR09s1_reached_target": [
+  14,
+  33,
+  0.007942726509483574
+ ],
+ "I60WLs1_vs_AR09s1_success_once": [
+  13,
+  32,
+  0.006608822842281368
+ ],
+ "I60WLs1_vs_AR09s1_final_success": [
+  11,
+  35,
+  0.0005355850721002753
+ ],
+ "I60VMs1_vs_AR09s1_approached": [
+  23,
+  13,
+  0.13249816396273675
+ ],
+ "I60VMs1_vs_AR09s1_ever_grasped": [
+  26,
+  10,
+  0.011330984183587134
+ ],
+ "I60VMs1_vs_AR09s1_stable_lift": [
+  27,
+  22,
+  0.5681724128491652
+ ],
+ "I60VMs1_vs_AR09s1_reached_target": [
+  16,
+  33,
+  0.021294114141387155
+ ],
+ "I60VMs1_vs_AR09s1_success_once": [
+  9,
+  37,
+  4.0560361327379724e-05
+ ],
+ "I60VMs1_vs_AR09s1_final_success": [
+  4,
+  42,
+  5.100190492157708e-09
+ ],
+ "I60WLs1_vs_IMOs1_approached": [
+  2,
+  2,
+  1.0
+ ],
+ "I60WLs1_vs_IMOs1_ever_grasped": [
+  2,
+  4,
+  0.6875
+ ],
+ "I60WLs1_vs_IMOs1_stable_lift": [
+  4,
+  5,
+  1.0
+ ],
+ "I60WLs1_vs_IMOs1_reached_target": [
+  8,
+  10,
+  0.8145294189453125
+ ],
+ "I60WLs1_vs_IMOs1_success_once": [
+  8,
+  10,
+  0.8145294189453125
+ ],
+ "I60WLs1_vs_IMOs1_final_success": [
+  8,
+  13,
+  0.38331031799316406
+ ],
+ "I60WLs1_vs_I60WLs2_approached": [
+  1,
+  5,
+  0.21875
+ ],
+ "I60WLs1_vs_I60WLs2_ever_grasped": [
+  0,
+  5,
+  0.0625
+ ],
+ "I60WLs1_vs_I60WLs2_stable_lift": [
+  6,
+  10,
+  0.454498291015625
+ ],
+ "I60WLs1_vs_I60WLs2_reached_target": [
+  4,
+  16,
+  0.01181793212890625
+ ],
+ "I60WLs1_vs_I60WLs2_success_once": [
+  4,
+  17,
+  0.007197380065917969
+ ],
+ "I60WLs1_vs_I60WLs2_final_success": [
+  4,
+  11,
+  0.11846923828124999
+ ],
+ "I60WLs1_vs_B100s1_approached": [
+  71,
+  0,
+  8.470329472543003e-22
+ ],
+ "I60WLs1_vs_B100s1_ever_grasped": [
+  68,
+  1,
+  2.371692252312041e-19
+ ],
+ "I60WLs1_vs_B100s1_stable_lift": [
+  73,
+  0,
+  2.117582368135751e-22
+ ],
+ "I60WLs1_vs_B100s1_reached_target": [
+  30,
+  0,
+  1.862645149230957e-09
+ ],
+ "I60WLs1_vs_B100s1_success_once": [
+  29,
+  0,
+  3.725290298461914e-09
+ ],
+ "I60WLs1_vs_B100s1_final_success": [
+  24,
+  0,
+  1.1920928955078125e-07
+ ],
+ "I60VMs1_vs_B100s1_approached": [
+  57,
+  1,
+  4.0939474033052647e-16
+ ],
+ "I60VMs1_vs_B100s1_ever_grasped": [
+  60,
+  2,
+  8.474124180146703e-16
+ ],
+ "I60VMs1_vs_B100s1_stable_lift": [
+  50,
+  2,
+  6.123990203832363e-13
+ ],
+ "I60VMs1_vs_B100s1_reached_target": [
+  32,
+  0,
+  4.656612873077393e-10
+ ],
+ "I60VMs1_vs_B100s1_success_once": [
+  20,
+  0,
+  1.9073486328125e-06
+ ],
+ "I60VMs1_vs_B100s1_final_success": [
+  10,
+  0,
+  0.001953125
+ ],
+ "I60VMs1_vs_A100s1_approached": [
+  2,
+  20,
+  0.00012111663818359375
+ ],
+ "I60VMs1_vs_A100s1_ever_grasped": [
+  3,
+  15,
+  0.007537841796875
+ ],
+ "I60VMs1_vs_A100s1_stable_lift": [
+  3,
+  41,
+  1.6183321349672042e-09
+ ],
+ "I60VMs1_vs_A100s1_reached_target": [
+  25,
+  8,
+  0.004551384132355452
+ ],
+ "I60VMs1_vs_A100s1_success_once": [
+  18,
+  12,
+  0.36159460805356514
+ ],
+ "I60VMs1_vs_A100s1_final_success": [
+  10,
+  13,
+  0.6776394844055176
+ ],
+ "A100s1_vs_A100s2_approached": [
+  1,
+  1,
+  1.0
+ ],
+ "A100s1_vs_A100s2_ever_grasped": [
+  2,
+  2,
+  1.0
+ ],
+ "A100s1_vs_A100s2_stable_lift": [
+  6,
+  3,
+  0.5078125
+ ],
+ "A100s1_vs_A100s2_reached_target": [
+  13,
+  4,
+  0.049041748046875
+ ],
+ "A100s1_vs_A100s2_success_once": [
+  13,
+  3,
+  0.021270751953125
+ ],
+ "A100s1_vs_A100s2_final_success": [
+  11,
+  1,
+  0.00634765625
+ ],
+ "A100_vs_A100s2_approached": [
+  2,
+  3,
+  1.0
+ ],
+ "A100_vs_A100s2_ever_grasped": [
+  2,
+  3,
+  1.0
+ ],
+ "A100_vs_A100s2_stable_lift": [
+  4,
+  6,
+  0.75390625
+ ],
+ "A100_vs_A100s2_reached_target": [
+  5,
+  1,
+  0.21875
+ ],
+ "A100_vs_A100s2_success_once": [
+  1,
+  2,
+  1.0
+ ],
+ "A100_vs_A100s2_final_success": [
+  1,
+  1,
+  1.0
+ ],
+ "B100_vs_B100s2_approached": [
+  6,
+  2,
+  0.2890625
+ ],
+ "B100_vs_B100s2_ever_grasped": [
+  9,
+  3,
+  0.14599609375
+ ],
+ "B100_vs_B100s2_stable_lift": [
+  5,
+  1,
+  0.21875
+ ],
+ "B100_vs_B100s2_reached_target": [
+  0,
+  0,
+  1.0
+ ],
+ "B100_vs_B100s2_success_once": [
+  0,
+  0,
+  1.0
+ ],
+ "B100_vs_B100s2_final_success": [
+  0,
+  0,
+  1.0
+ ],
+ "B100s1_vs_B100s2_approached": [
+  24,
+  5,
+  0.0005461126565933228
+ ],
+ "B100s1_vs_B100s2_ever_grasped": [
+  27,
+  6,
+  0.0003240634687244892
+ ],
+ "B100s1_vs_B100s2_stable_lift": [
+  9,
+  3,
+  0.14599609375
+ ],
+ "B100s1_vs_B100s2_reached_target": [
+  1,
+  0,
+  1.0
+ ],
+ "B100s1_vs_B100s2_success_once": [
+  1,
+  0,
+  1.0
+ ],
+ "B100s1_vs_B100s2_final_success": [
+  0,
+  0,
+  1.0
+ ],
+ "A100s2_vs_B100s2_approached": [
+  94,
+  1,
+  4.8467614016778965e-27
+ ],
+ "A100s2_vs_B100s2_ever_grasped": [
+  93,
+  2,
+  2.3027165367763423e-25
+ ],
+ "A100s2_vs_B100s2_stable_lift": [
+  90,
+  1,
+  7.431700815906108e-26
+ ],
+ "A100s2_vs_B100s2_reached_target": [
+  7,
+  0,
+  0.015625
+ ],
+ "A100s2_vs_B100s2_success_once": [
+  5,
+  0,
+  0.0625
+ ],
+ "A100s2_vs_B100s2_final_success": [
+  3,
+  0,
+  0.25
+ ],
+ "U1s2_vs_A100s2_approached": [
+  2,
+  0,
+  0.5
+ ],
+ "U1s2_vs_A100s2_ever_grasped": [
+  3,
+  0,
+  0.25
+ ],
+ "U1s2_vs_A100s2_stable_lift": [
+  6,
+  3,
+  0.5078125
+ ],
+ "U1s2_vs_A100s2_reached_target": [
+  90,
+  0,
+  1.6155871338926322e-27
+ ],
+ "U1s2_vs_A100s2_success_once": [
+  92,
+  0,
+  4.0389678347315804e-28
+ ],
+ "U1s2_vs_A100s2_final_success": [
+  93,
+  0,
+  2.0194839173657902e-28
+ ],
+ "U1s2_vs_B100s2_approached": [
+  95,
+  0,
+  5.048709793414476e-29
+ ],
+ "U1s2_vs_B100s2_ever_grasped": [
+  94,
+  0,
+  1.0097419586828951e-28
+ ],
+ "U1s2_vs_B100s2_stable_lift": [
+  92,
+  0,
+  4.0389678347315804e-28
+ ],
+ "U1s2_vs_B100s2_reached_target": [
+  97,
+  0,
+  1.262177448353619e-29
+ ],
+ "U1s2_vs_B100s2_success_once": [
+  97,
+  0,
+  1.262177448353619e-29
+ ],
+ "U1s2_vs_B100s2_final_success": [
+  96,
+  0,
+  2.524354896707238e-29
+ ],
+ "I60WLs2_vs_A100s2_approached": [
+  2,
+  1,
+  1.0
+ ],
+ "I60WLs2_vs_A100s2_ever_grasped": [
+  3,
+  1,
+  0.625
+ ],
+ "I60WLs2_vs_A100s2_stable_lift": [
+  5,
+  11,
+  0.210113525390625
+ ],
+ "I60WLs2_vs_A100s2_reached_target": [
+  38,
+  2,
+  1.4933903003111482e-09
+ ],
+ "I60WLs2_vs_A100s2_success_once": [
+  40,
+  2,
+  4.1109160520136356e-10
+ ],
+ "I60WLs2_vs_A100s2_final_success": [
+  29,
+  1,
+  5.774199962615967e-08
+ ],
+ "IMOs2_vs_A100s2_approached": [
+  2,
+  2,
+  1.0
+ ],
+ "IMOs2_vs_A100s2_ever_grasped": [
+  2,
+  1,
+  1.0
+ ],
+ "IMOs2_vs_A100s2_stable_lift": [
+  3,
+  8,
+  0.2265625
+ ],
+ "IMOs2_vs_A100s2_reached_target": [
+  36,
+  4,
+  1.8570244719740003e-07
+ ],
+ "IMOs2_vs_A100s2_success_once": [
+  37,
+  3,
+  1.946500560734421e-08
+ ],
+ "IMOs2_vs_A100s2_final_success": [
+  38,
+  2,
+  1.4933903003111482e-09
+ ],
+ "I60WLs2_vs_B100s2_approached": [
+  94,
+  0,
+  1.0097419586828951e-28
+ ],
+ "I60WLs2_vs_B100s2_ever_grasped": [
+  93,
+  0,
+  2.0194839173657902e-28
+ ],
+ "I60WLs2_vs_B100s2_stable_lift": [
+  83,
+  0,
+  2.0679515313825692e-25
+ ],
+ "I60WLs2_vs_B100s2_reached_target": [
+  43,
+  0,
+  2.2737367544323206e-13
+ ],
+ "I60WLs2_vs_B100s2_success_once": [
+  43,
+  0,
+  2.2737367544323206e-13
+ ],
+ "I60WLs2_vs_B100s2_final_success": [
+  31,
+  0,
+  9.313225746154785e-10
+ ],
+ "IMOs2_vs_B100s2_approached": [
+  93,
+  0,
+  2.0194839173657902e-28
+ ],
+ "IMOs2_vs_B100s2_ever_grasped": [
+  93,
+  1,
+  9.592548607487504e-27
+ ],
+ "IMOs2_vs_B100s2_stable_lift": [
+  85,
+  1,
+  2.248897290378544e-24
+ ],
+ "IMOs2_vs_B100s2_reached_target": [
+  39,
+  0,
+  3.637978807091713e-12
+ ],
+ "IMOs2_vs_B100s2_success_once": [
+  39,
+  0,
+  3.637978807091713e-12
+ ],
+ "IMOs2_vs_B100s2_final_success": [
+  39,
+  0,
+  3.637978807091713e-12
+ ],
+ "SH07s2_vs_B100s2_approached": [
+  74,
+  0,
+  1.0587911840678754e-22
+ ],
+ "SH07s2_vs_B100s2_ever_grasped": [
+  72,
+  1,
+  1.5670109524204556e-20
+ ],
+ "SH07s2_vs_B100s2_stable_lift": [
+  58,
+  3,
+  3.2857397358476703e-14
+ ],
+ "SH07s2_vs_B100s2_reached_target": [
+  29,
+  0,
+  3.725290298461914e-09
+ ],
+ "SH07s2_vs_B100s2_success_once": [
+  29,
+  0,
+  3.725290298461914e-09
+ ],
+ "SH07s2_vs_B100s2_final_success": [
+  26,
+  0,
+  2.9802322387695312e-08
  ]
 }

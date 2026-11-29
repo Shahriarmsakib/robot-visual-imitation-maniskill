@@ -53,6 +53,19 @@ Risk: z is overcorrected (slope ≈ 1.05–1.09). If the outcome is 2 or 3, an x
 overshoot from persistence; that would be a follow-up, not a change to this design. One seed: a difference of up to
 ~22 episodes between seeds has been seen with mildly noisy labels, so only a large gain is read as a result.
 
-## Outcome
+## Outcome (2026-11-29)
 
-Not run yet.
+Session 22 ran as designed (main account, `shahriarmsakib/phase3-idm-s22`, code 88668bd, about 4 h). Results:
+[`results/action_free/idm_budget/README.md`](../results/action_free/idm_budget/README.md#session-22-rescaling-the-labels-to-undo-the-shrinkage-makes-the-policy-worse).
+
+Labels (Kaggle): variance-matching estimate x 0.77, y 0.97, z 0.89 (true slopes 0.72, 0.91, 0.95); after rescaling
+x 0.94, y 0.93, z 1.07; x step R² 0.71 → 0.64.
+
+CPU success at end: raw `idm60k_wl` **24** (predicted about 30; level with `xy_shrink07` 23), rescaled `idm60k_wl_vm`
+**10**, below the raw labels (5/19, p = 0.007) and below `xy_shrink07` (p = 0.011). GPU: 10 and 1.
+
+**None of the three outcomes predicted happened**: the rescaled labels are worse, not better or equal. The rescaled
+policy reaches the cube less often (80 vs 95) and holds a stable lift less often (57 vs 82), and 23 of its episodes
+reach the goal and then lose it (7 with raw labels). Dividing out the shrinkage also enlarges the IDM's
+time-persistent errors (and overshoots z), and here that costs more than the shrinkage. Shrinkage alone does not
+explain the IDM labels' gap. One seed; whether the enlarged x errors or the z overshoot hurts more is not separated.
