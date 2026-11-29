@@ -109,6 +109,7 @@ build() {  # $1 tag, $2 corruption args or "labeller:<name>" -> prints the numbe
       *) echo "unknown labeller variant: $variant" >&2; exit 1 ;;
     esac
     local dir=data/action_free/pseudo_labels/labeller${variant:+_$variant}_seed${SEED}
+    [ "$TASK" = "PickCube-v1" ] || dir="${dir}_$TASK"  # never reuse another task's labels
     [ -f "$dir/$name.npz" ] || python scripts/labeller_smoke.py --out "$dir" --steps "$LABELLER_STEPS" --seed "$SEED" \
       ${extra[@]+"${extra[@]}"} ${MAX_FREE:+--max-free "$MAX_FREE"} >&2
     labels="$dir/$name.npz"

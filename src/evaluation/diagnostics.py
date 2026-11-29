@@ -15,6 +15,13 @@ StackCube-v1 (cube A is stacked on cube B) is mapped onto the same fields: obj =
 has when stacked (cube B + 4 cm in z); is_obj_placed = is_cubeA_on_cubeB (xy within ~3.3 cm, z within 5 mm),
 is_robot_static = is_cubeA_static (the CUBE is static, not the arm), is_grasped = is_cubeA_grasped;
 success = on B AND static AND released (env.evaluate). Stage names keep their PickCube wording.
+
+PushCube-v1 (push the cube into a target circle on the table; no grasp) returns only success: obj = the cube,
+goal = the target centre at the cube's resting height (so obj_to_goal is the distance on the table);
+is_obj_placed = success (cube centre within 0.1 m of the target centre in xy, cube still on the table),
+is_robot_static = True (success needs no static robot), is_grasped = agent.is_grasping(cube) (expected to stay
+False). The approach, grasp and lift stages therefore do not apply to PushCube; "obj_moved" (cube shifted >= 2 cm on
+the table) is reported instead, and the failure categories keep their PickCube meaning.
 """
 from dataclasses import dataclass
 
@@ -38,6 +45,9 @@ class DiagnosticInfoWrapper(gym.Wrapper):
             if hasattr(env, "cubeA"):  # StackCube-v1
                 obj = env.cubeA.pose.p
                 goal = env.cubeB.pose.p + torch.tensor([0.0, 0.0, 0.04], device=obj.device)
+            elif hasattr(env, "goal_region"):  # PushCube-v1
+                obj = env.obj.pose.p
+                goal = env.goal_region.pose.p + torch.tensor([0.0, 0.0, env.cube_half_size], device=obj.device)
             else:
                 obj = env.cube.pose.p
                 goal = env.goal_site.pose.p
@@ -52,26 +62,35 @@ class DiagnosticInfoWrapper(gym.Wrapper):
             }
         return {f"diag_{k}": v.clone() for k, v in values.items()}
 
-    @staticmethod
-    def _alias(info):
+    def _alias(self, info, grasped=None):
+        if "success" in info and "is_obj_placed" not in info and "is_cubeA_on_cubeB" not in info:  # PushCube-v1
+            ok = info["success"]
+            info["is_obj_placed"] = ok
+            info["is_robot_static"] = torch.ones_like(ok, dtype=torch.bool) if torch.is_tensor(ok) else True
+            info["is_grasped"] = grasped if grasped is not None else (
+                torch.zeros_like(ok, dtype=torch.bool) if torch.is_tensor(ok) else False)
         for ours, theirs in (("is_obj_placed", "is_cubeA_on_cubeB"), ("is_robot_static", "is_cubeA_static"),
                              ("is_grasped", "is_cubeA_grasped")):
             if theirs in info and ours not in info:
                 info[ours] = info[theirs]
         fi = info.get("final_info")
         if isinstance(fi, dict):
-            DiagnosticInfoWrapper._alias(fi)
+            self._alias(fi)
+
+    def _grasped(self):
+        env = self.env.unwrapped
+        return env.agent.is_grasping(env.obj) if hasattr(env, "goal_region") else None
 
     def reset(self, **kwargs):
         obs, info = self.env.reset(**kwargs)
         info.update(self._diag())
-        self._alias(info)
+        self._alias(info, self._grasped())
         return obs, info
 
     def step(self, action):
         obs, reward, terminated, truncated, info = self.env.step(action)
         info.update(self._diag())
-        self._alias(info)
+        self._alias(info, self._grasped())
         return obs, reward, terminated, truncated, info
 
 
@@ -79,6 +98,7 @@ class DiagnosticInfoWrapper(gym.Wrapper):
 class Thresholds:
     """Diagnostic thresholds (metres / steps). Fixed before looking at results; reported with them."""
     approach_dist: float = 0.03      # TCP within 3 cm of the cube centre (cube half-size is 2 cm)
+    move_dist: float = 0.02          # cube moved >= 2 cm on the table from its position after the first step
     lift_height: float = 0.01        # cube centre >= 1 cm above its resting height
     rest_height: float = 0.02        # PickCube cube half-size: resting centre height
     stable_lift_steps: int = 5       # grasped AND lifted for >= 5 consecutive steps
@@ -140,10 +160,15 @@ def episode_flags(steps, th=Thresholds()):
         lost_grasp_after_lift = _longest_run(~grasped[t_lift:]) >= th.release_steps
 
     t_reach = _first(placed)
+    shift = np.hypot(s["obj_x"] - s["obj_x"][0], s["obj_y"] - s["obj_y"][0])
     flags = {
         "T": int(len(grasped)),
         "approached": bool(s["tcp_to_obj"].min() <= th.approach_dist),
         "min_tcp_to_obj": float(s["tcp_to_obj"].min()),
+        # PushCube-v1: the closed fingers push the cube from behind, so the TCP stays > 3 cm from its centre;
+        # "obj_moved" is the stage that applies there instead of approached / grasped / lifted.
+        "obj_moved": bool(shift.max() >= th.move_dist),
+        "max_obj_shift": float(shift.max()),
         "ever_grasped": bool(grasped.any()),
         "stable_lift": bool(stable_lift),
         "max_lift": float(s["obj_z"].max() - th.rest_height),
