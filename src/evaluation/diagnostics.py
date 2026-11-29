@@ -10,6 +10,11 @@ Signals and their sources (ManiSkill 3.0.1, PickCube-v1, Panda):
 - is_robot_static= max |arm joint velocity| <= 0.2 rad/s        (env.evaluate)
 - is_grasped     = both fingers in contact, force >= 0.5 N, contact angle <= 85 deg (agent.is_grasping)
 - cube / goal / TCP positions and gripper opening: read from the simulator by this wrapper.
+
+StackCube-v1 (cube A is stacked on cube B) is mapped onto the same fields: obj = cube A, goal = the centre cube A
+has when stacked (cube B + 4 cm in z); is_obj_placed = is_cubeA_on_cubeB (xy within ~3.3 cm, z within 5 mm),
+is_robot_static = is_cubeA_static (the CUBE is static, not the arm), is_grasped = is_cubeA_grasped;
+success = on B AND static AND released (env.evaluate). Stage names keep their PickCube wording.
 """
 from dataclasses import dataclass
 
@@ -30,8 +35,12 @@ class DiagnosticInfoWrapper(gym.Wrapper):
     def _diag(self):
         env = self.env.unwrapped
         with torch.no_grad():
-            obj = env.cube.pose.p
-            goal = env.goal_site.pose.p
+            if hasattr(env, "cubeA"):  # StackCube-v1
+                obj = env.cubeA.pose.p
+                goal = env.cubeB.pose.p + torch.tensor([0.0, 0.0, 0.04], device=obj.device)
+            else:
+                obj = env.cube.pose.p
+                goal = env.goal_site.pose.p
             tcp = env.agent.tcp_pose.p
             fingers = env.agent.robot.get_qpos()[..., -2:]
             values = {
@@ -43,14 +52,26 @@ class DiagnosticInfoWrapper(gym.Wrapper):
             }
         return {f"diag_{k}": v.clone() for k, v in values.items()}
 
+    @staticmethod
+    def _alias(info):
+        for ours, theirs in (("is_obj_placed", "is_cubeA_on_cubeB"), ("is_robot_static", "is_cubeA_static"),
+                             ("is_grasped", "is_cubeA_grasped")):
+            if theirs in info and ours not in info:
+                info[ours] = info[theirs]
+        fi = info.get("final_info")
+        if isinstance(fi, dict):
+            DiagnosticInfoWrapper._alias(fi)
+
     def reset(self, **kwargs):
         obs, info = self.env.reset(**kwargs)
         info.update(self._diag())
+        self._alias(info)
         return obs, info
 
     def step(self, action):
         obs, reward, terminated, truncated, info = self.env.step(action)
         info.update(self._diag())
+        self._alias(info)
         return obs, reward, terminated, truncated, info
 
 

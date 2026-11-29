@@ -4,14 +4,20 @@ Convention (same as the ACT pipeline): an episode has frames o_0..o_T and action
 a_t is the action applied at o_t, so the transition o_t -> o_{t+1} is caused by a_t.
 """
 import json
+import os
 from pathlib import Path
 
 import h5py
 import numpy as np
 
-DEFAULT_H5 = "data/action_free/conversion/trajectory.rgb.pd_ee_delta_pos.physx_cpu.h5"
+# PickCube-v1 by default; another task's converted file via ACTION_FREE_H5 (set by the runners from TASK).
+DEFAULT_H5 = os.environ.get("ACTION_FREE_H5", "data/action_free/conversion/trajectory.rgb.pd_ee_delta_pos.physx_cpu.h5")
 LABELLED_POOL = range(0, 100)      # labelled demos are drawn from these episode ids
 ACTION_FREE_POOL = range(100, 1000)  # treated as action-free video; true actions used only for evaluation
+if "ACTION_FREE_H5" in os.environ:  # another task: its conversion may keep fewer than 1,000 demos (ids stay 0..n-1)
+    _meta = Path(DEFAULT_H5).with_suffix(".json")
+    if _meta.exists():
+        ACTION_FREE_POOL = range(100, len(json.loads(_meta.read_text())["episodes"]))
 
 
 def episode_keys(h5_path):

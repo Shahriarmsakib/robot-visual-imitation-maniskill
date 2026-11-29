@@ -41,7 +41,8 @@ sys.path.insert(0, str(REPO))
 from src.action_free.data import DEFAULT_H5  # noqa: E402
 from src.action_free.idm import label_quality, train_idm  # noqa: E402
 
-TRAIN, CAL, FREE = range(0, 80), range(80, 100), range(100, 1000)
+from src.action_free.data import ACTION_FREE_POOL  # noqa: E402
+TRAIN, CAL, FREE = range(0, 80), range(80, 100), ACTION_FREE_POOL
 LAGS = (-1, 0, 1, 2)  # displacement windows d_{t+k} = p_{t+k+1} - p_{t+k} used to recover a_t
 
 

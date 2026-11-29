@@ -23,9 +23,10 @@ from mani_skill.vector.wrappers.gymnasium import ManiSkillVectorEnv
 class FlattenRGBDObservationWrapper(gym.ObservationWrapper):
     """Turns ManiSkill rgb/rgbd observations into {"state", "rgb"[, "depth"]} with 224x224 images."""
 
-    def __init__(self, env, rgb=True, depth=True, state=True) -> None:
+    def __init__(self, env, rgb=True, depth=True, state=True, cameras=None) -> None:
         self.base_env: BaseEnv = env.unwrapped
         super().__init__(env)
+        self.cameras = cameras  # None: every camera
         self.include_rgb = rgb
         self.include_depth = depth
         self.include_state = state
@@ -37,7 +38,9 @@ class FlattenRGBDObservationWrapper(gym.ObservationWrapper):
         sensor_data = observation.pop("sensor_data")
         del observation["sensor_param"]
         images_rgb, images_depth = [], []
-        for cam_data in sensor_data.values():
+        for name, cam_data in sensor_data.items():
+            if self.cameras is not None and name not in self.cameras:
+                continue
             if self.include_rgb:
                 images_rgb.append(self.transforms(cam_data["rgb"].permute(0, 3, 1, 2)))
             if self.include_depth:
@@ -66,6 +69,12 @@ def _cpu_vector_env(env_fns):
     return gym.vector.AsyncVectorEnv(env_fns, context=context, **kwargs)
 
 
+# Tasks whose default robot carries more cameras than the policy is given (StackCube-v1: panda_wristcam adds a
+# hand camera). The policy sees only these, like PickCube-v1's single base camera; the converted demos keep only
+# these too (scripts/keep_cameras.py). The robot itself is unchanged, so the scene looks as in the demos.
+POLICY_CAMERAS = {"StackCube-v1": ("base_camera",)}
+
+
 def make_eval_envs(
     env_id: str,
     num_envs: int,
@@ -89,7 +98,8 @@ def make_eval_envs(
     )
     if max_episode_steps is not None:
         env_kwargs["max_episode_steps"] = max_episode_steps
-    wrappers = [partial(FlattenRGBDObservationWrapper, depth=include_depth), *extra_wrappers]
+    wrappers = [partial(FlattenRGBDObservationWrapper, depth=include_depth, cameras=POLICY_CAMERAS.get(env_id)),
+                *extra_wrappers]
 
     if sim_backend == "physx_cpu":
         def make(seed, record):

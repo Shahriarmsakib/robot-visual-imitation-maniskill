@@ -33,6 +33,8 @@ EVAL_FREQ="${EVAL_FREQ:-4000}"
 EVAL_EPS="${EVAL_EPS:-100}"
 MAX_HOURS="${MAX_HOURS:-6.0}"
 LABELLER_STEPS="${LABELLER_STEPS:-3000}"
+TASK="${TASK:-PickCube-v1}"        # another ManiSkill task with motion-planning demos, e.g. StackCube-v1
+MAX_STEPS="${MAX_STEPS:-100}"      # evaluation episode length
 LABELLER_IDM_STEPS="${LABELLER_IDM_STEPS:-60000}"
 OUT="${OUT:-results/phase3_noise}"
 SKIP_SETUP="${SKIP_SETUP:-0}"
@@ -49,12 +51,17 @@ fi
 
 stamp "demos: download and convert $DEMO_COUNT to rgb + pd_ee_delta_pos"
 CONV=data/action_free/conversion
+[ "$TASK" = "PickCube-v1" ] || CONV="data/action_free/conversion_$TASK"
+export ACTION_FREE_H5="$CONV/trajectory.rgb.pd_ee_delta_pos.physx_cpu.h5"
 if [ ! -f "$CONV/trajectory.rgb.pd_ee_delta_pos.physx_cpu.h5" ]; then
-  [ -f data/demos/PickCube-v1/motionplanning/trajectory.h5 ] || python -m mani_skill.utils.download_demo PickCube-v1 -o data/demos
+  [ -f "data/demos/$TASK/motionplanning/trajectory.h5" ] || python -m mani_skill.utils.download_demo "$TASK" -o data/demos
   mkdir -p "$CONV"
-  cp data/demos/PickCube-v1/motionplanning/trajectory.h5 data/demos/PickCube-v1/motionplanning/trajectory.json "$CONV/"
+  cp "data/demos/$TASK/motionplanning/trajectory.h5" "data/demos/$TASK/motionplanning/trajectory.json" "$CONV/"
   python -m mani_skill.trajectory.replay_trajectory --traj-path "$CONV/trajectory.h5" --use-first-env-state \
     -c pd_ee_delta_pos -o rgb --save-traj -b physx_cpu --count "$DEMO_COUNT" 2>&1 | grep -E "Replayed|Error" || true
+  # Keep only the cameras the policy is given (StackCube-v1: drop the wrist camera; see POLICY_CAMERAS)
+  CAMS=$(python -c "from src.evaluation.envs import POLICY_CAMERAS as P; print(' '.join(P.get('$TASK', ())))")
+  [ -z "$CAMS" ] || python scripts/keep_cameras.py "$CONV/trajectory.rgb.pd_ee_delta_pos.physx_cpu.h5" --keep $CAMS
 fi
 
 SPLIT="$OUT/splits/N${N}_seed${SEED}.json"
@@ -116,7 +123,7 @@ build() {  # $1 tag, $2 corruption args or "labeller:<name>" -> prints the numbe
   python -c "import json; print(len(json.load(open('${set%.h5}.json'))['episodes']))"
 }
 train() {  # $1 tag, $2 gpu, $3 episodes
-  CUDA_VISIBLE_DEVICES="$2" python scripts/train.py --config configs/baseline_act_rgb_100d.json \
+  CUDA_VISIBLE_DEVICES="$2" python scripts/train.py --config configs/baseline_act_rgb_100d.json --env-id "$TASK" --max-episode-steps "$MAX_STEPS" \
     --demo-path "data/action_free/sets/noise_${1}_N${N}_seed${SEED}.h5" --num-demos "$3" --seed "$SEED" \
     --exp-name "phase3_noise_${1}_N${N}_seed${SEED}" --total-iters "$ITERS" --eval-freq "$EVAL_FREQ" \
     --save-freq "$EVAL_FREQ" --num-eval-episodes "$EVAL_EPS" --max-hours "$MAX_HOURS" --runs-dir "$OUT/runs" \
