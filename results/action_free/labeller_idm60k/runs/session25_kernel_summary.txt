@@ -1,0 +1,112 @@
+Cloning into '/tmp/code'...
+a2ee09e Fusion labeller with the 60k IDM: Mac label check and plan for sessions 23-25
+
+[04:10:30] setup
+W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.
+ydata-profiling 4.18.4 requires matplotlib<=3.10,>=3.5, but you have matplotlib 3.11.2 which is incompatible.
+kaggle-environments 1.32.2 requires gymnasium==1.2.0, but you have gymnasium 1.4.0 which is incompatible.
+dopamine-rl 4.1.2 requires gym<=0.25.2, but you have gym 0.26.2 which is incompatible.
+tensorflow 2.21.0 requires h5py<3.15.0,>=3.11.0, but you have h5py 3.16.0 which is incompatible.
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+mani-skill 3.0.1 requires mplib==0.1.1; platform_system == "Linux", which is not installed.
+mani_skill 3.0.1 sapien 3.0.3
+torch 2.11.0+cu130 cuda True Tesla T4
+[04:11:56] demos: download and convert 1000 to rgb + pd_ee_delta_pos
+Downloading demonstrations to /tmp/code/data/demos - 1/1, PickCube-v1
+0.00it [00:00, ?it/s]  0%|          | 0.00/36.6M [00:01<?, ?it/s] 40%|████      | 14.8M/36.6M [00:01<00:00, 148Mit/s] 78%|███████▊  | 28.7M/36.6M [00:01<00:00, 143Mit/s]36.6Mit [00:01, 26.1Mit/s]                          
+Replayed 1000 episodes, 1000/1000=100.00% demos saved
+labelled ids: 100
+[04:32:31] labels and datasets: fusion_i60 [labeller:fusion@idm60k], idm60k_wl [idm:--offsets 0 1 2 --steps 60000 --schedule warmup_linear --log-every 5000]
+loaded labelled (3s), device cuda
+position->action map R2 (true positions, labelled) [0.998 1.    1.   ]; action->motion map R2 [0.998 1.    1.   ]
+    step 5000: loss 0.0012
+    step 10000: loss 0.0004
+    step 15000: loss 0.0001
+    step 20000: loss 0.0001
+    step 25000: loss 0.0001
+    step 30000: loss 0.0000
+    step 35000: loss 0.0000
+    step 40000: loss 0.0000
+    step 45000: loss 0.0000
+    step 50000: loss 0.0000
+    step 55000: loss 0.0000
+    step 60000: loss 0.0000
+IDM trained (1346s), loss 0.0000
+position CNN trained (1404s), loss 0.0018
+finger-opening CNN trained (1463s), loss 0.0399; opening->command map accuracy on recorded openings 1.0000
+held-out IDM slope [0.55  0.866 0.97 ] | CNN pos err sd (mm) [5.4 3.2 5.2] | IDM motion err sd (mm) [1.75 0.85 1.23]
+  labelled 150/900 (1473s)
+  labelled 300/900 (1483s)
+  labelled 450/900 (1493s)
+  labelled 600/900 (1503s)
+  labelled 750/900 (1513s)
+  labelled 900/900 (1523s)
+idm: R2 x 0.681 y 0.903 z 0.945 | gripper acc 0.976
+idm_rescale: R2 x 0.258 y 0.888 z 0.944 | gripper acc 0.976
+pos_oracle: R2 x 0.998 y 1.000 z 1.000 | gripper acc 0.976
+pos_cnn: R2 x 0.234 y 0.598 z 0.773 | gripper acc 0.976
+fusion: R2 x 0.931 y 0.972 z 0.979 | gripper acc 0.976
+fusion_gripw: R2 x 0.931 y 0.972 z 0.979 | gripper acc 0.933
+fusion_truegrip: R2 x 0.931 y 0.972 z 0.979 | gripper acc 1.000
+posrec_truegrip: R2 x 0.998 y 1.000 z 1.000 | gripper acc 1.000
+fusion_errshuf: R2 x 0.931 y 0.972 z 0.979 | gripper acc 1.000
+done (1523s)
+wrote data/action_free/sets/noise_fusion_i60_N100_seed0.h5: 100 labelled (true actions) + 900 pseudo-labelled episodes
+device cuda | labelled pool 100 demos | action-free pool 900 demos, 70256 transitions | loaded in 36s
+    step 5000: loss 0.0017
+    step 10000: loss 0.0006
+    step 15000: loss 0.0001
+    step 20000: loss 0.0001
+    step 25000: loss 0.0000
+    step 30000: loss 0.0000
+    step 35000: loss 0.0000
+    step 40000: loss 0.0000
+    step 45000: loss 0.0000
+    step 50000: loss 0.0000
+    step 55000: loss 0.0000
+    step 60000: loss 0.0000
+N=100 seed=0: xyz R2 x 0.752 y 0.933 z 0.955 | xyz MAE 0.0162 (zero-action 0.0589) | gripper acc 0.982 (majority 0.546) | 1344s
+wrote /kaggle/working/idm_idm60k_wl/metrics.csv, /kaggle/working/idm_idm60k_wl/summary.json; total 1393s
+wrote data/action_free/sets/noise_idm60k_wl_N100_seed0.h5: 100 labelled (true actions) + 900 pseudo-labelled episodes
+[05:21:22] check: resize-on-access matches the old loader
+3760 samples from 50 episodes | frame shape (1, 3, 224, 224) torch.uint8 | stored frame (1, 3, 128, 128) | torch 2.11.0+cu130
+differing samples 0, differing pixel values 0
+PASS
+[05:21:41] PhysX GPU library: load once before the parallel runs
+Downloading PhysX GPU library to /root/.sapien/physx/105.1-physx-5.3.1.patch0 from Github. This can take several minutes. If it fails to download, please manually download fhttps://github.com/sapien-sim/physx-precompiled/releases/download/105.1-physx-5.3.1.patch0/linux-so.zip and unzip at /root/.sapien/physx/105.1-physx-5.3.1.patch0.
+Download complete.
+PhysX GPU library ready
+[05:21:44] training: fusion_i60 (1000 episodes) on GPU 0, idm60k_wl (1000 episodes) on GPU 1, 12000 steps each
+[08:45:09] training finished: fusion_i60 exit 0, idm60k_wl exit 0 (0 = done, 3 = stopped by time budget)
+| Run | Demos | Seed | Steps | Status | Final success_at_end | Final success_once | 95% CI (at_end) | Best at_end (step) | Backend | Commit |
+|---|---|---|---|---|---|---|---|---|---|---|
+| phase3_noise_fusion_i60_N100_seed0 | 1000 | 0 | 12000/12000 | complete | 32/100 (32%) | 74/100 (74%) | 24%–42% | 32% (12000) | physx_cuda | a2ee09e |
+| phase3_noise_idm60k_wl_N100_seed0 | 1000 | 0 | 12000/12000 | complete | 8/100 (8%) | 20/100 (20%) | 4%–15% | 8% (8000) | physx_cuda | a2ee09e |
+
+Final = evaluation of the final model of a completed run (headline number). Best = highest success_at_end over all evaluations; it is selected on the evaluation scenes and therefore optimistic.
+
+Wrote 2 runs, 8 evaluations to /kaggle/working/metrics/
+wrote /kaggle/working/figures/fig2_training_loss.png, /kaggle/working/figures/fig2_training_loss.pdf
+wrote /kaggle/working/figures/fig2b_success_vs_step.png, /kaggle/working/figures/fig2b_success_vs_step.pdf
+wrote /kaggle/working/figures/fig3_data_efficiency.png, /kaggle/working/figures/fig3_data_efficiency.pdf
+--- fusion_i60
+Run phase3_noise_fusion_i60_N100_seed0: device=cuda sim_backend=physx_cuda samples=77976 steps 0->12000
+[eval] step 0: success_once 0/100, success_at_end 0/100 (91s)
+[eval] step 4000: success_once 25/100, success_at_end 8/100 (91s)
+[eval] step 8000: success_once 74/100, success_at_end 30/100 (92s)
+[eval] step 12000: success_once 74/100, success_at_end 32/100 (87s)
+--- idm60k_wl
+Run phase3_noise_idm60k_wl_N100_seed0: device=cuda sim_backend=physx_cuda samples=77976 steps 0->12000
+[eval] step 0: success_once 0/100, success_at_end 0/100 (88s)
+[eval] step 4000: success_once 3/100, success_at_end 2/100 (92s)
+[eval] step 8000: success_once 19/100, success_at_end 8/100 (93s)
+[eval] step 12000: success_once 20/100, success_at_end 8/100 (94s)
+[08:45:16] done
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 277528 bytes to __results__.html

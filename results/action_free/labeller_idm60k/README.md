@@ -38,3 +38,44 @@ Reading:
 
 Policy results with the 3k-IDM fusion labels for reference (CPU, success at end): `fusion` 57 (seed 0),
 `fusion_gripw` 53 (seed 0), `fusion_truegrip` 60 / 95 / 85 (seeds 0–2; diagnostic). One seed of labels here.
+
+## Policies (sessions 23–25)
+
+ACT RGB, 12k steps, N = 100, trained on Kaggle (code a2ee09e), read on the CPU failure analysis (100 episodes, scene
+seed 10000; `../noise_sweep/failure_analysis/metrics/episodes_seed{0,1,2}_fusion_i60.csv`,
+`episodes_seed{1,2}_fusion_gripw.csv`, `../idm_budget/failure_analysis/metrics/episodes_seed0_idm60k_wl.csv`).
+Plan and prediction: [`experiments/phase3_fusion_idm60k.md`](../../../experiments/phase3_fusion_idm60k.md).
+Kernel logs: `runs/session2{3,4,5}_kernel_summary.txt`. Paired tests: `../noise_sweep/paired_tests.json`.
+
+Labels as measured on Kaggle (900 action-free demos, step R² x / y / z, gripper accuracy):
+
+| Seed | `fusion_i60` | `fusion_gripw` (3k IDM) | raw `idm60k_wl` |
+|---|---|---|---|
+| 0 | 0.931 / 0.972 / 0.979, 97.6% | (Mac: 0.90 / 0.95 / 0.96, 95.2%) | 0.752 / 0.933 / 0.955, 98.2% |
+| 1 | 0.932 / 0.971 / 0.979, 97.7% | 0.903 / 0.946 / 0.962, 95.4% | (session 22) |
+| 2 | 0.926 / 0.975 / 0.977, 97.6% | 0.886 / 0.950 / 0.950, 94.9% | (session 21) |
+
+CPU stages (approached / grasped / stable lift / reached goal / success once / success at end):
+
+| Policy | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| `fusion_i60` | 100 / 100 / 93 / 78 / 78 / **64** | 100 / 100 / 95 / 94 / 94 / **86** | 100 / 100 / 92 / 86 / 86 / **78** |
+| `fusion_gripw` | (53 at end, session 6) | 99 / 97 / 88 / 88 / 88 / **87** | 96 / 92 / 85 / 77 / 77 / **72** |
+| raw `idm60k_wl` | 97 / 97 / 82 / 22 / 22 / **17** | 24 (session 22) | 31 (session 21) |
+| upper bound | 95 | 97 | 96 |
+
+Paired exact McNemar tests, success at end (episodes only the first succeeds / only the second, p):
+- `fusion_i60` vs raw `idm60k_wl`: 49/2 (seed 0), 62/0 (seed 1), 51/4 (seed 2); all p ≤ 2e-11.
+- `fusion_i60` vs `fusion_gripw`: 19/8 p = 0.052, 8/9 p = 1.0, 13/7 p = 0.26.
+- Upper bound vs `fusion_i60`: 32/1, 12/1, 19/1; all p ≤ 0.004.
+- `fusion_i60` vs `fusion_truegrip`: 14/10 p = 0.54, 2/11 p = 0.022, 2/9 p = 0.065.
+
+Reading:
+- **Anchoring to image positions recovers most of the raw IDM labels' gap**: 76 on average over three seeds, against
+  24 for raw labels from the same kind of IDM and 96 for true labels. Policies trained on fused labels reach and lift
+  the cube about as often as with true labels; the remaining loss is at the goal.
+- **The 60k IDM helps the fusion labeller modestly**: 76.0 vs 70.7 on average, higher at two of three seeds, no
+  single-seed difference significant at the end.
+- **A gap of 10–31 episodes to the upper bound remains**, and true gripper labels do slightly better at seeds 1 and 2
+  even though the IDM's gripper labels are 97.6–97.7% correct. Whether the residual error's persistence (lag-1
+  autocorrelation ≈ 0.85) or the 2–3% gripper errors cost more is not separated.
