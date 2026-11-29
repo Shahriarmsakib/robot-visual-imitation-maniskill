@@ -1,0 +1,22 @@
+loaded labelled (1s), device mps
+position->action map R2 (true positions, labelled) [0.998 1.    0.999]; action->motion map R2 [0.998 1.    1.   ]
+IDM trained (107s), loss 0.1030
+position CNN trained (258s), loss 0.0021
+finger-opening CNN trained (409s), loss 0.0026; opening->command map accuracy on recorded openings 1.0000
+held-out IDM slope [0.239 0.315 0.691] | CNN pos err sd (mm) [6.  3.5 5.4] | IDM motion err sd (mm) [2.55 2.28 2.69]
+  labelled 150/900 (420s)
+  labelled 300/900 (429s)
+  labelled 450/900 (437s)
+  labelled 600/900 (445s)
+  labelled 750/900 (454s)
+  labelled 900/900 (462s)
+idm: R2 x 0.167 y 0.233 z 0.734 | gripper acc 0.928
+idm_rescale: R2 x -6.167 y -2.019 z 0.633 | gripper acc 0.928
+pos_oracle: R2 x 0.998 y 1.000 z 1.000 | gripper acc 0.928
+pos_cnn: R2 x 0.424 y 0.664 z 0.792 | gripper acc 0.928
+fusion: R2 x 0.902 y 0.951 z 0.959 | gripper acc 0.928
+fusion_gripw: R2 x 0.902 y 0.951 z 0.959 | gripper acc 0.952
+fusion_truegrip: R2 x 0.902 y 0.951 z 0.959 | gripper acc 1.000
+posrec_truegrip: R2 x 0.998 y 1.000 z 1.000 | gripper acc 1.000
+fusion_errshuf: R2 x 0.901 y 0.951 z 0.960 | gripper acc 1.000
+done (462s)

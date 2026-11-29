@@ -8,6 +8,8 @@
 #   OUT=/kaggle/working TAG1=xy025 ARGS1="--xy-r2 0.25" TAG2=zg_idm ARGS2="--z-r2 0.81 --grip-flip 0.06" \
 #     bash scripts/run_phase3_noise.sh
 # Learned labellers instead of injected noise: ARGS1="labeller:pos_cnn" ARGS2="labeller:fusion" (scripts/labeller_smoke.py)
+#   with the 60k-step IDM (idm60k_wl recipe: warm-up + linear decay, frames t, t+1, t+2) inside the labeller instead of
+#   the 3k one: "labeller:fusion@idm60k" (IDM steps: LABELLER_IDM_STEPS, default 60000; the CNNs keep LABELLER_STEPS)
 # An IDM trained on the N labelled demos with this SEED, as for arm B (scripts/idm_sweep.py options after "idm:"),
 #   e.g. Morin et al.'s recipe: ARGS1="idm:--arch impala --batch 128 --lr 2e-4 --schedule warmup_linear --loss smoothl1 --res 64 --offsets 0 1 --steps 60000"
 # The same IDM's labels rescaled per axis (scale fitted on held-out labelled demos): give the IDM condition
@@ -31,6 +33,7 @@ EVAL_FREQ="${EVAL_FREQ:-4000}"
 EVAL_EPS="${EVAL_EPS:-100}"
 MAX_HOURS="${MAX_HOURS:-6.0}"
 LABELLER_STEPS="${LABELLER_STEPS:-3000}"
+LABELLER_IDM_STEPS="${LABELLER_IDM_STEPS:-60000}"
 OUT="${OUT:-results/phase3_noise}"
 SKIP_SETUP="${SKIP_SETUP:-0}"
 TAG1="${TAG1:?set TAG1}"; ARGS1="${ARGS1:?set ARGS1}"
@@ -90,11 +93,19 @@ build() {  # $1 tag, $2 corruption args or "labeller:<name>" -> prints the numbe
   if [[ "$2" == labeller:* ]]; then
     # Learned labellers (scripts/labeller_smoke.py): trained once on labelled demos 0-79, calibrated on 80-99;
     # writes idm, idm_rescale, pos_oracle, pos_cnn and fusion labels for every action-free demo.
-    local dir=data/action_free/pseudo_labels/labeller_seed${SEED}
-    [ -f "$dir/${2#labeller:}.npz" ] || python scripts/labeller_smoke.py --out "$dir" --steps "$LABELLER_STEPS" --seed "$SEED" \
-      ${MAX_FREE:+--max-free "$MAX_FREE"} >&2
-    labels="$dir/${2#labeller:}.npz"
-    mkdir -p "$OUT/labels"; cp "$dir/calibration.json" "$OUT/labels/labeller_calibration.json"
+    local name="${2#labeller:}" variant="" extra=() cal=labeller_calibration.json
+    if [[ "$name" == *@* ]]; then variant="${name#*@}"; name="${name%@*}"; fi
+    case "$variant" in
+      "") ;;
+      idm60k) extra=(--idm-steps "$LABELLER_IDM_STEPS" --idm-schedule warmup_linear --idm-offsets 0 1 2)
+              cal=labeller_idm60k_calibration.json ;;
+      *) echo "unknown labeller variant: $variant" >&2; exit 1 ;;
+    esac
+    local dir=data/action_free/pseudo_labels/labeller${variant:+_$variant}_seed${SEED}
+    [ -f "$dir/$name.npz" ] || python scripts/labeller_smoke.py --out "$dir" --steps "$LABELLER_STEPS" --seed "$SEED" \
+      ${extra[@]+"${extra[@]}"} ${MAX_FREE:+--max-free "$MAX_FREE"} >&2
+    labels="$dir/$name.npz"
+    mkdir -p "$OUT/labels"; cp "$dir/calibration.json" "$OUT/labels/$cal"
     cp "$labels" "$OUT/labels/noise_${1}.npz"  # keep the exact labels the policy trains on (a few MB)
   else
     # shellcheck disable=SC2086

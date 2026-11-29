@@ -178,7 +178,10 @@ def errshuf(labels, true):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--steps", type=int, default=3000)
+    ap.add_argument("--steps", type=int, default=3000, help="training steps of the IDM and both CNNs")
+    ap.add_argument("--idm-steps", type=int, default=None, help="IDM steps only (default: --steps); CNNs keep --steps")
+    ap.add_argument("--idm-schedule", default="constant", choices=["constant", "warmup_linear"])
+    ap.add_argument("--idm-offsets", type=int, nargs="+", default=[0, 1], help="IDM input frames (default: 0 1)")
     ap.add_argument("--max-free", type=int, default=None)
     ap.add_argument("--seed", type=int, default=0, help="seed for the IDM and the two CNNs")
     args = ap.parse_args()
@@ -210,7 +213,9 @@ def main():
           f"action->motion map R2 {np.round(motion_r2, 3)}", flush=True)
 
     # 3) models on demos 0-79
-    idm, info = train_idm([(fr, a) for fr, a, _ in tr], dev, steps=args.steps, seed=args.seed)
+    offs = tuple(args.idm_offsets)
+    idm, info = train_idm([(fr, a) for fr, a, _ in tr], dev, steps=args.idm_steps or args.steps, seed=args.seed,
+                          offsets=offs, schedule=args.idm_schedule, log_every=5000 if (args.idm_steps or 0) > 5000 else 0)
     print(f"IDM trained ({time.time() - t0:.0f}s), loss {info['final_loss']:.4f}", flush=True)
     pos_pred, ploss = train_pos(np.concatenate([fr for fr, _, _ in tr]), np.concatenate([p for _, _, p in tr]),
                                 dev, args.steps, seed=args.seed)
@@ -226,7 +231,7 @@ def main():
           f"on recorded openings {grip_fit:.4f}", flush=True)
 
     # 4) calibration on held-out demos 80-99
-    ci = [idm.predict(fr) for fr, _, _ in cal]
+    ci = [idm.predict(fr, offs) for fr, _, _ in cal]
     ct = np.concatenate([a[:, :3] for _, a, _ in cal])
     cp_ = np.concatenate([x[:, :3] for x in ci])
     slope = np.array([np.polyfit(ct[:, d], cp_[:, d], 1)[0] for d in range(3)])  # label on true
@@ -249,7 +254,7 @@ def main():
     for n, i in enumerate(free_ids):
         fr, a, p = load(f, i)
         true[f"traj_{i}"] = a
-        li = idm.predict(fr)
+        li = idm.predict(fr, offs)
         g = li[:, 3:4]
         labs["idm"][f"traj_{i}"] = li
         labs["idm_rescale"][f"traj_{i}"] = np.concatenate([np.clip(li[:, :3] / slope, -1, 1), g], 1)
