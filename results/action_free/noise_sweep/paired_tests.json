@@ -408,6 +408,38 @@
    "success_once": 77,
    "final_success": 72
   },
+  "N25I": {
+   "approached": 0,
+   "ever_grasped": 0,
+   "stable_lift": 0,
+   "reached_target": 0,
+   "success_once": 0,
+   "final_success": 0
+  },
+  "N25F": {
+   "approached": 73,
+   "ever_grasped": 0,
+   "stable_lift": 0,
+   "reached_target": 0,
+   "success_once": 0,
+   "final_success": 0
+  },
+  "SC30U": {
+   "approached": 77,
+   "ever_grasped": 79,
+   "stable_lift": 49,
+   "reached_target": 32,
+   "success_once": 17,
+   "final_success": 15
+  },
+  "SC30I": {
+   "approached": 49,
+   "ever_grasped": 51,
+   "stable_lift": 33,
+   "reached_target": 12,
+   "success_once": 7,
+   "final_success": 3
+  },
   "SCU": {
    "approached": 84,
    "ever_grasped": 89,
@@ -6320,5 +6352,125 @@
   11,
   36,
   0.00034600114031491097
+ ],
+ "N25F_vs_N25I_approached": [
+  73,
+  0,
+  2.117582368135751e-22
+ ],
+ "N25F_vs_N25I_ever_grasped": [
+  0,
+  0,
+  1.0
+ ],
+ "N25F_vs_N25I_stable_lift": [
+  0,
+  0,
+  1.0
+ ],
+ "N25F_vs_N25I_reached_target": [
+  0,
+  0,
+  1.0
+ ],
+ "N25F_vs_N25I_success_once": [
+  0,
+  0,
+  1.0
+ ],
+ "N25F_vs_N25I_final_success": [
+  0,
+  0,
+  1.0
+ ],
+ "SC30U_vs_SC30I_approached": [
+  33,
+  5,
+  4.255962267052382e-06
+ ],
+ "SC30U_vs_SC30I_ever_grasped": [
+  35,
+  7,
+  1.5097200957825409e-05
+ ],
+ "SC30U_vs_SC30I_stable_lift": [
+  27,
+  11,
+  0.013852965261321515
+ ],
+ "SC30U_vs_SC30I_reached_target": [
+  26,
+  6,
+  0.0005350527353584766
+ ],
+ "SC30U_vs_SC30I_success_once": [
+  15,
+  5,
+  0.04138946533203125
+ ],
+ "SC30U_vs_SC30I_final_success": [
+  15,
+  3,
+  0.007537841796875
+ ],
+ "SCU_vs_SC30U_approached": [
+  13,
+  6,
+  0.1670684814453125
+ ],
+ "SCU_vs_SC30U_ever_grasped": [
+  14,
+  4,
+  0.0308837890625
+ ],
+ "SCU_vs_SC30U_stable_lift": [
+  28,
+  9,
+  0.0025632079923525453
+ ],
+ "SCU_vs_SC30U_reached_target": [
+  34,
+  7,
+  2.532080361561384e-05
+ ],
+ "SCU_vs_SC30U_success_once": [
+  31,
+  5,
+  1.2913485988974571e-05
+ ],
+ "SCU_vs_SC30U_final_success": [
+  25,
+  4,
+  0.00010371580719947815
+ ],
+ "SCI_vs_SC30I_approached": [
+  15,
+  7,
+  0.13380050659179688
+ ],
+ "SCI_vs_SC30I_ever_grasped": [
+  14,
+  10,
+  0.5412561893463135
+ ],
+ "SCI_vs_SC30I_stable_lift": [
+  22,
+  10,
+  0.050102459732443094
+ ],
+ "SCI_vs_SC30I_reached_target": [
+  5,
+  8,
+  0.5810546875
+ ],
+ "SCI_vs_SC30I_success_once": [
+  0,
+  7,
+  0.015625
+ ],
+ "SCI_vs_SC30I_final_success": [
+  0,
+  3,
+  0.25
  ]
 }

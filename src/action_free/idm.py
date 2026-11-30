@@ -125,12 +125,14 @@ ARCHS = ("small", "impala")
 
 
 def train_idm(episodes, device, steps=3000, batch=64, lr=1e-3, seed=0, offsets=PAIR, log_every=0, arch="small",
-              schedule="constant", loss="mse", res=None):
+              schedule="constant", loss="mse", res=None, grad_clip=None):
     """Train an IDM on labelled episodes [(frames (T+1,H,W,3), actions (T,4)), ...]. Same step budget for every N.
 
     Defaults reproduce our original IDM. Morin et al.'s recipe: arch="impala", batch=128, lr=2e-4,
     schedule="warmup_linear", loss="smoothl1" (see the module docstring). res: input size of the IMPALA IDM
     (default: the frames' own size, 128; 64 = their Procgen resolution).
+    grad_clip: clip the global gradient norm to this value (default: none, as for every run before session 30; added
+    after the 60k-step IDM diverged on N = 25 labelled demos, see experiments/phase3_label_budget.md).
     """
     if arch not in ARCHS:
         raise ValueError(f"arch must be one of {ARCHS}, got {arch!r}")
@@ -160,6 +162,8 @@ def train_idm(episodes, device, steps=3000, batch=64, lr=1e-3, seed=0, offsets=P
         loss_v = xyz_loss(xyz, xyz_t[idx].to(device)) + F.binary_cross_entropy_with_logits(g, grip_t[idx].to(device))
         opt.zero_grad()
         loss_v.backward()
+        if grad_clip:
+            torch.nn.utils.clip_grad_norm_(model.parameters(), grad_clip)
         opt.step()
         if sched is not None:
             sched.step()
@@ -168,7 +172,7 @@ def train_idm(episodes, device, steps=3000, batch=64, lr=1e-3, seed=0, offsets=P
     model.eval()
     return model, {"train_transitions": int(len(pool.actions)), "final_loss": float(loss_v.item()),
                    "offsets": list(offsets), "arch": arch, "batch": batch, "lr": lr, "schedule": schedule,
-                   "loss": loss, "res": int(res or pool.frames.shape[1]) if arch == "impala" else None}
+                   "loss": loss, "grad_clip": grad_clip, "res": int(res or pool.frames.shape[1]) if arch == "impala" else None}
 
 
 def label_quality(pred, true):

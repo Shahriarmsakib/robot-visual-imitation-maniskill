@@ -98,3 +98,20 @@ episodes); below 50 it is not.
 Prediction:
 1. The upper bound at 30k reaches at least 70 / 100.
 2. Raw IDM labels stay at least 30 below it.
+
+## Outcome (session 28, 2026-11-30)
+
+Ran as designed (main account, `shahriarmsakib/phase3-stack30k-s28`, code 8ebdfaf). Results:
+[`results/action_free/stackcube/README.md`](../results/action_free/stackcube/README.md#session-28-30k-training-steps-seed-0).
+
+CPU success at end, final 30k checkpoints, test scenes: upper bound **15 / 100**, raw IDM labels **3 / 100**
+(15/3, p = 0.008). The upper bound is lower than at 12k (36; 25/4, p = 1e-4). On separate validation scenes the
+upper bound peaks at 27 (15k steps) and ends at 18.
+
+1. **Did not hold.** 15 is far below 70, and below 50.
+2. Held formally (3 is 12 below the upper bound, not 30, because the upper bound itself is so low); not a test of the
+   PickCube finding.
+
+Decision (rule fixed before the run): **< 50 → StackCube is reported as a limitation and stops here.** No more
+sessions are spent on it. The paper's second-task evidence is therefore negative: with the PickCube policy recipe
+(and the official 30k-step budget) neither StackCube nor PushCube reaches a usable upper bound.

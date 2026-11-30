@@ -53,6 +53,7 @@ def main():
     p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument("--schedule", default="constant", choices=["constant", "warmup_linear"])
     p.add_argument("--loss", default="mse", choices=["mse", "smoothl1"])
+    p.add_argument("--grad-clip", type=float, default=None, help="clip the IDM's gradient norm (default: none)")
     p.add_argument("--res", type=int, default=None, help="IMPALA IDM input size (default: frame size)")
     p.add_argument("--name", default="idm", help="pseudo-label file prefix: <name>_N{n}_seed{s}.npz")
     p.add_argument("--log-every", type=int, default=0)
@@ -85,7 +86,7 @@ def main():
             model, info = train_idm([labelled_pool[i] for i in ids], device, steps=args.steps, seed=seed,
                                     offsets=tuple(args.offsets), arch=args.arch, batch=args.batch, lr=args.lr,
                                     schedule=args.schedule, loss=args.loss, log_every=args.log_every,
-                                    res=args.res)
+                                    res=args.res, grad_clip=args.grad_clip)
             train_s = time.time() - t1
             preds = {i: model.predict(free[i][0], tuple(args.offsets)) for i in free_ids}
             q = label_quality(np.concatenate([preds[i] for i in free_ids]), true_free)
@@ -132,7 +133,8 @@ def calibrate(args, n, seed, ids, labelled_pool, free_ids, preds, true_free, dev
     t1 = time.time()
     model, info = train_idm([labelled_pool[i] for i in fit], device, steps=args.steps, seed=seed,
                             offsets=tuple(args.offsets), arch=args.arch, batch=args.batch, lr=args.lr,
-                            schedule=args.schedule, loss=args.loss, log_every=args.log_every, res=args.res)
+                            schedule=args.schedule, loss=args.loss, log_every=args.log_every, res=args.res,
+                            grad_clip=args.grad_clip)
     cal_s = time.time() - t1
     P = np.concatenate([model.predict(labelled_pool[i][0], tuple(args.offsets)) for i in held]).astype(np.float64)
     T = np.concatenate([labelled_pool[i][1] for i in held]).astype(np.float64)

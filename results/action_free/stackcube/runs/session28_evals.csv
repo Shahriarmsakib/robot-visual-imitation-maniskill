@@ -1,0 +1,15 @@
+run_id,variant,num_demos,seed,step,n_trials,success_once,success_at_end,success_once_rate,success_at_end_rate,sim_backend,eval_seed
+phase3_noise_sc30_idm60k_wl_N100_seed0,act_rgb,990,0,0,100,0,0,0.0,0.0,physx_cuda,10000
+phase3_noise_sc30_idm60k_wl_N100_seed0,act_rgb,990,0,5000,100,0,0,0.0,0.0,physx_cuda,10000
+phase3_noise_sc30_idm60k_wl_N100_seed0,act_rgb,990,0,10000,100,2,0,0.02,0.0,physx_cuda,10000
+phase3_noise_sc30_idm60k_wl_N100_seed0,act_rgb,990,0,15000,100,6,2,0.06,0.02,physx_cuda,10000
+phase3_noise_sc30_idm60k_wl_N100_seed0,act_rgb,990,0,20000,100,4,1,0.04,0.01,physx_cuda,10000
+phase3_noise_sc30_idm60k_wl_N100_seed0,act_rgb,990,0,25000,100,2,1,0.02,0.01,physx_cuda,10000
+phase3_noise_sc30_idm60k_wl_N100_seed0,act_rgb,990,0,30000,100,1,0,0.01,0.0,physx_cuda,10000
+phase3_noise_sc30_upper_N100_seed0,act_rgb,990,0,0,100,0,0,0.0,0.0,physx_cuda,10000
+phase3_noise_sc30_upper_N100_seed0,act_rgb,990,0,5000,100,25,14,0.25,0.14,physx_cuda,10000
+phase3_noise_sc30_upper_N100_seed0,act_rgb,990,0,10000,100,23,19,0.23,0.19,physx_cuda,10000
+phase3_noise_sc30_upper_N100_seed0,act_rgb,990,0,15000,100,20,16,0.2,0.16,physx_cuda,10000
+phase3_noise_sc30_upper_N100_seed0,act_rgb,990,0,20000,100,17,12,0.17,0.12,physx_cuda,10000
+phase3_noise_sc30_upper_N100_seed0,act_rgb,990,0,25000,100,16,10,0.16,0.1,physx_cuda,10000
+phase3_noise_sc30_upper_N100_seed0,act_rgb,990,0,30000,100,19,12,0.19,0.12,physx_cuda,10000
