@@ -68,3 +68,33 @@ A off again (only 3 of them end with A on B). Its training-time success was stil
 (GPU 4 → 18 → 24 at steps 4k, 8k, 12k), so the 12k-step budget tuned for PickCube looks too short for this task.
 The IDM's labels are also much worse than on PickCube (step R² x 0.49, y 0.90, z 0.81, gripper 79.6%; PickCube
 seed 0: 0.75 / 0.93 / 0.96, 98.2%).
+
+## Revision: one longer run (session 28, plan and prediction written 2026-11-30, before the run)
+
+Why: the upper bound was still improving at 12k steps (GPU 4 → 18 → 24), so the budget, not the task, may be the
+limit. The official ManiSkill ACT setting is 30k steps (`configs/baseline_act_rgb_100d.json`); PickCube used 12k.
+This is the only retry: if it fails, StackCube is reported as a limitation and no more sessions are spent on it.
+
+Design: session 28, main account, seed 0, everything as in session 26 except 30,000 training steps (learning-rate
+drop at 20k, i.e. 2/3 of training as before) and evaluation every 5k. GPU 0: upper bound (`sc30_upper`); GPU 1: raw
+60k-IDM labels (`sc30_idm60k_wl`), so the first comparison exists if the upper bound passes. Step checkpoints every
+5k are kept to read the learning curve on separate validation scenes (CPU, scene seed 20000); the usability decision
+uses only the final checkpoint on the usual test scenes (scene seed 10000), so no checkpoint is chosen on test scenes.
+Estimated ~10 GPU-hours.
+
+Decision rule (fixed 2026-11-30, before session 28 was launched; replaces the single bar of 70 for this run), on the
+final 30k checkpoint, CPU success at end:
+
+| Upper bound | Use |
+|---|---|
+| ≥ 70 | Full second task: raw IDM labels vs `fusion_i60` at three seeds, as planned. |
+| 50–69 | Second task for the main comparison only: raw IDM labels vs `fusion_i60` at three seeds, reported as the fraction of the upper-bound gap recovered, with the caveat that the policy itself is weaker on this task. No fine comparisons (e.g. 3k vs 60k IDM inside the labeller, shrinkage control), whose effects (5–15 episodes on PickCube) are within seed variation. |
+| < 50 | Limitation; StackCube stops here. |
+
+Reason for the 50–69 band: with raw IDM labels near 0 on this task, an upper bound of 50 or more leaves a gap large
+enough that recovering most of it (as fusion did on PickCube, ~72%) is clearly beyond seed variation (up to ~22
+episodes); below 50 it is not.
+
+Prediction:
+1. The upper bound at 30k reaches at least 70 / 100.
+2. Raw IDM labels stay at least 30 below it.

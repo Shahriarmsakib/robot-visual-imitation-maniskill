@@ -98,7 +98,8 @@ build() {  # $1 tag, $2 corruption args or "labeller:<name>" -> prints the numbe
     return
   fi
   if [[ "$2" == labeller:* ]]; then
-    # Learned labellers (scripts/labeller_smoke.py): trained once on labelled demos 0-79, calibrated on 80-99;
+    # Learned labellers (scripts/labeller_smoke.py): trained once on labelled demos 0-79, calibrated on 80-99 (N < 100:
+    # the first 80% / last 20% of the split's labelled ids);
     # writes idm, idm_rescale, pos_oracle, pos_cnn and fusion labels for every action-free demo.
     local name="${2#labeller:}" variant="" extra=() cal=labeller_calibration.json
     if [[ "$name" == *@* ]]; then variant="${name#*@}"; name="${name%@*}"; fi
@@ -110,6 +111,8 @@ build() {  # $1 tag, $2 corruption args or "labeller:<name>" -> prints the numbe
     esac
     local dir=data/action_free/pseudo_labels/labeller${variant:+_$variant}_seed${SEED}
     [ "$TASK" = "PickCube-v1" ] || dir="${dir}_$TASK"  # never reuse another task's labels
+    # Fewer labelled demos: the labeller trains on 80% of this split's labelled ids and calibrates on the rest.
+    [ "$N" = "100" ] || { dir="${dir}_N$N"; extra+=(--split "$SPLIT"); }
     [ -f "$dir/$name.npz" ] || python scripts/labeller_smoke.py --out "$dir" --steps "$LABELLER_STEPS" --seed "$SEED" \
       ${extra[@]+"${extra[@]}"} ${MAX_FREE:+--max-free "$MAX_FREE"} >&2
     labels="$dir/$name.npz"

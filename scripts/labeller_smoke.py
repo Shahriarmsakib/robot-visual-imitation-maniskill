@@ -185,7 +185,16 @@ def main():
     ap.add_argument("--idm-offsets", type=int, nargs="+", default=[0, 1], help="IDM input frames (default: 0 1)")
     ap.add_argument("--max-free", type=int, default=None)
     ap.add_argument("--seed", type=int, default=0, help="seed for the IDM and the two CNNs")
+    ap.add_argument("--split", type=Path, default=None,
+                    help="split json (labelled_ids) for fewer than 100 labelled demos: the first 80%% of the ids train, "
+                         "the rest calibrate. Default: demos 0-79 train, 80-99 calibrate (N = 100).")
     args = ap.parse_args()
+    global TRAIN, CAL
+    if args.split is not None:
+        ids = json.loads(args.split.read_text())["labelled_ids"]
+        k = int(round(0.8 * len(ids)))
+        TRAIN, CAL = ids[:k], ids[k:]
+        print(f"labelled demos: {len(ids)} ({len(TRAIN)} train, {len(CAL)} calibrate)", flush=True)
     args.out.mkdir(parents=True, exist_ok=True)
     dev = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     t0 = time.time()
