@@ -423,6 +423,22 @@
    "reached_target": 9,
    "success_once": 0,
    "final_success": 0
+  },
+  "PCU": {
+   "approached": 13,
+   "ever_grasped": 0,
+   "stable_lift": 0,
+   "reached_target": 24,
+   "success_once": 24,
+   "final_success": 24
+  },
+  "PCI": {
+   "approached": 20,
+   "ever_grasped": 1,
+   "stable_lift": 0,
+   "reached_target": 49,
+   "success_once": 49,
+   "final_success": 49
   }
  },
  "ZG_vs_A100_approached": [
@@ -6274,5 +6290,35 @@
   36,
   0,
   2.9103830456733704e-11
+ ],
+ "PCU_vs_PCI_approached": [
+  7,
+  14,
+  0.18924713134765625
+ ],
+ "PCU_vs_PCI_ever_grasped": [
+  0,
+  1,
+  1.0
+ ],
+ "PCU_vs_PCI_stable_lift": [
+  0,
+  0,
+  1.0
+ ],
+ "PCU_vs_PCI_reached_target": [
+  11,
+  36,
+  0.00034600114031491097
+ ],
+ "PCU_vs_PCI_success_once": [
+  11,
+  36,
+  0.00034600114031491097
+ ],
+ "PCU_vs_PCI_final_success": [
+  11,
+  36,
+  0.00034600114031491097
  ]
 }

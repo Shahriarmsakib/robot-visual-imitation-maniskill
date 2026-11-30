@@ -55,6 +55,20 @@ Same settings as PickCube: ACT RGB, 12k steps, N = 100 labelled demos, CPU failu
    found on PickCube depends on how much precision the task needs, and that is reported as the result.
 3. (Later sessions) anchored labels (`fusion_i60`) recover part of any gap.
 
-## Outcome
+## Outcome (session 27, 2026-11-30)
 
-Not run yet.
+Ran as designed (second account, `knusaibahafiz/phase3-push-s27`, code d4bd0ef, about 4 h; 997 of 1,000 demos
+converted on Kaggle). Results: [`results/action_free/pushcube/README.md`](../results/action_free/pushcube/README.md).
+
+CPU success at end: upper bound **24 / 100**, raw `idm60k_wl` labels **49 / 100** (paired 11/36, p = 0.0003).
+GPU at the end of training: 31 and 44 (both 50 at 8k steps).
+
+1. **Did not hold.** The upper bound (24) is far below 70; we expected it to pass.
+2. **Did not hold, in the opposite direction:** raw IDM labels are above the upper bound, not 20 below it. The IDM is
+   much more accurate on PushCube (step R² 0.92 / 0.90 / 0.93) than on PickCube.
+3. Not tested.
+
+Both policies push the cube in almost every episode but stop short of the 10 cm target radius (closest approach in
+failed episodes: median 12.9 and 13.5 cm). With the upper bound this low, the comparison does not test the PickCube
+label findings. Like StackCube, PushCube is not usable at the PickCube training recipe; no more PushCube sessions
+are spent before the design is revisited.
