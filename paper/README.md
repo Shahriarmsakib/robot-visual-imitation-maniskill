@@ -1,0 +1,47 @@
+# Paper material
+
+Figures are made by `scripts/paper_figs/` (shared look in `style.py`), from committed result files only; run each
+script from that folder with the repo's Python. Output: `paper/figures/*.pdf` (vector, for the paper) and `*.png`
+(preview).
+
+| Figure | Script | Data |
+|---|---|---|
+| `fig_success` | `fig_success.py` | CPU success at end, N = 100, seeds 0–2 (`results/action_free/noise_sweep/paired_tests.json`) |
+| `fig_stages` | `fig_stages.py` | same file, stage counts (grasped → success), mean and seed range |
+| `fig_error_metrics` | `error_metrics.py` (needs local labels), then `fig_error_metrics.py` | `results/action_free/error_metrics/error_metrics.json` |
+
+Colours are fixed per condition across all figures: true labels near-black, anchored labels (ours) blue, raw IDM
+labels orange, random noise teal, structured errors (shrinkage, persistent noise) amber, reference conditions grey.
+Checked for colour-vision deficiency (see `style.py`).
+
+## What exists for the analysis figures (inventory, 2026-12-01)
+
+- **Policy outcomes**: per-episode stage results for every evaluated condition, all committed
+  (`results/action_free/*/failure_analysis/metrics/episodes_*.csv`; 66 conditions listed in `scripts/paired_tests.py`).
+  Per-episode time series (gripper–cube distance etc.) for 70 of them (`timeseries_*.npz`).
+- **Labels on the 900 action-free demos** (local only, `data/action_free/pseudo_labels/`, not committed): controlled
+  noise (random, persistent, shrink ×0.7, ×0.4, random at R² 0.5, z + gripper noise), raw IDM labels (3k IDM at
+  N = 5–100, 60k IDM, Morin et al. recipe), and every labeller output at N = 100 seed 0 (IDM, position CNN, fusion,
+  fusion with error shuffling, true gripper variants) for both the 3k and 60k IDM. Session 31 (N = 25) labels in the
+  Kaggle download.
+- **Missing but reproducible on the CPU** from documented parameters (`scripts/make_noisy_labels.py`):
+  `xyz_cnnlevel` and `xyz_shrink_ar045`.
+- **Error-structure metrics** (step R², slope, lag-1 error autocorrelation, 30-step chunk R², per-episode offset)
+  already computed by `scripts/label_error_structure.py`; multi-step drift is a small addition.
+- Labels are one draw per condition; policy seeds differ only in training. Label analysis therefore uses one label
+  set per condition, and success is the three-seed mean where three seeds exist.
+
+## Draft captions
+
+- `fig_success`: Task success on 100 test scenes (CPU simulation), N = 100 labelled demos plus 900 action-free demos
+  labelled as shown; bars are the mean of three training seeds, dots the individual seeds. (a) True actions with a
+  known error added: random per-step noise (step R² 0.25 on x, y), the same noise persisting over time (AR(1),
+  ρ = 0.9), or actions shrunk towards zero. (b) Labels learned from the labelled demos; dashed line: true labels.
+- `fig_stages`: Share of the 100 test episodes that reach each stage, mean of three training seeds; shaded band:
+  range over the seeds (min–max). IDM labels grasp and lift almost as often as true labels but rarely bring the
+  cube to the goal, the same pattern as actions shrunk ×0.7.
+- `fig_error_metrics`: Which label-error measure predicts success (exploratory). Each point is one label set on the
+  900 action-free demos (33 sets, PickCube, N = 100), at the success of the policy trained on it (mean over 1–3
+  training seeds). (a) Per-step R² (mean over x, y, z). (b) RMSE of the displacement summed over 10 steps. (c) Spearman
+  rank correlation between success and the summed-displacement error, by horizon; band: 95% bootstrap interval (all
+  sets); dashed: the 14 sets with true gripper labels.

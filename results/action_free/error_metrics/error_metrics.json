@@ -1,0 +1,1254 @@
+{
+ "note": "Exploratory. One point per label file; success = CPU success at end (100 scenes), mean over the training seeds that used that file. Spearman rank correlation; 95% CI from 2,000 bootstrap resamples of the label sets. Label sets are not independent (shared demos, related recipes).",
+ "sets": [
+  {
+   "name": "true",
+   "group": "true",
+   "file": null,
+   "policy_keys": [
+    "U1000",
+    "U1s1",
+    "U1s2"
+   ],
+   "success_each": [
+    95,
+    97,
+    96
+   ],
+   "success": 96.0,
+   "step_r2": 1.0,
+   "step_rmse": 0.0,
+   "slope": 1.0,
+   "bias_abs": 0.0,
+   "err_autocorr": 0.0,
+   "gripper_acc": 1.0,
+   "disp1_r2": 1.0,
+   "disp2_r2": 1.0,
+   "disp5_r2": 1.0,
+   "disp10_r2": 1.0,
+   "disp20_r2": 1.0,
+   "disp30_r2": 1.0,
+   "drift1_rmse": 0.0,
+   "drift2_rmse": 0.0,
+   "drift5_rmse": 0.0,
+   "drift10_rmse": 0.0,
+   "drift20_rmse": 0.0,
+   "drift30_rmse": 0.0
+  },
+  {
+   "name": "random xy, R\u00b2 0.25",
+   "group": "random",
+   "file": "data/action_free/pseudo_labels/noise_xy025.npz",
+   "policy_keys": [
+    "XY25",
+    "XY25s1",
+    "XY25s2"
+   ],
+   "success_each": [
+    93,
+    95,
+    93
+   ],
+   "success": 93.66666666666667,
+   "step_r2": 0.4991,
+   "step_rmse": 0.0455,
+   "slope": 0.9983,
+   "bias_abs": 0.0001,
+   "err_autocorr": -0.0008,
+   "disp1_r2": 0.4991,
+   "drift1_rmse": 0.0455,
+   "disp2_r2": 0.7519,
+   "drift2_rmse": 0.0643,
+   "disp5_r2": 0.902,
+   "drift5_rmse": 0.1015,
+   "disp10_r2": 0.9489,
+   "drift10_rmse": 0.1434,
+   "disp20_r2": 0.965,
+   "drift20_rmse": 0.2022,
+   "disp30_r2": 0.963,
+   "drift30_rmse": 0.2478,
+   "gripper_acc": 1.0
+  },
+  {
+   "name": "random xy, R\u00b2 0.5",
+   "group": "random",
+   "file": "data/action_free/pseudo_labels/noise_xy050.npz",
+   "policy_keys": [
+    "XY50"
+   ],
+   "success_each": [
+    93
+   ],
+   "success": 93.0,
+   "step_r2": 0.6661,
+   "step_rmse": 0.0371,
+   "slope": 0.9986,
+   "bias_abs": 0.0001,
+   "err_autocorr": -0.0008,
+   "disp1_r2": 0.6661,
+   "drift1_rmse": 0.0371,
+   "disp2_r2": 0.8346,
+   "drift2_rmse": 0.0525,
+   "disp5_r2": 0.9347,
+   "drift5_rmse": 0.0828,
+   "disp10_r2": 0.966,
+   "drift10_rmse": 0.1171,
+   "disp20_r2": 0.9767,
+   "drift20_rmse": 0.1651,
+   "disp30_r2": 0.9753,
+   "drift30_rmse": 0.2023,
+   "gripper_acc": 1.0
+  },
+  {
+   "name": "random z + gripper flips",
+   "group": "random",
+   "file": "data/action_free/pseudo_labels/noise_zg_idm.npz",
+   "policy_keys": [
+    "ZG"
+   ],
+   "success_each": [
+    90
+   ],
+   "success": 90.0,
+   "step_r2": 0.9368,
+   "step_rmse": 0.0327,
+   "slope": 0.9991,
+   "bias_abs": 0.0001,
+   "err_autocorr": 0.001,
+   "disp1_r2": 0.9368,
+   "drift1_rmse": 0.0327,
+   "disp2_r2": 0.9686,
+   "drift2_rmse": 0.0463,
+   "disp5_r2": 0.9874,
+   "drift5_rmse": 0.0734,
+   "disp10_r2": 0.9934,
+   "drift10_rmse": 0.1038,
+   "disp20_r2": 0.9957,
+   "drift20_rmse": 0.1471,
+   "disp30_r2": 0.9958,
+   "drift30_rmse": 0.1801,
+   "gripper_acc": 0.9397
+  },
+  {
+   "name": "random xyz, CNN level",
+   "group": "random",
+   "file": "noise_xyz_cnnlevel.npz",
+   "policy_keys": [
+    "XYZ",
+    "XYZs1"
+   ],
+   "success_each": [
+    88,
+    97
+   ],
+   "success": 92.5,
+   "step_r2": 0.623,
+   "step_rmse": 0.0493,
+   "slope": 0.9978,
+   "bias_abs": 0.0002,
+   "err_autocorr": 0.0002,
+   "disp1_r2": 0.623,
+   "drift1_rmse": 0.0493,
+   "disp2_r2": 0.8131,
+   "drift2_rmse": 0.0698,
+   "disp5_r2": 0.9262,
+   "drift5_rmse": 0.1103,
+   "disp10_r2": 0.9617,
+   "drift10_rmse": 0.156,
+   "disp20_r2": 0.9742,
+   "drift20_rmse": 0.2207,
+   "disp30_r2": 0.9732,
+   "drift30_rmse": 0.2703,
+   "gripper_acc": 1.0
+  },
+  {
+   "name": "persistent xy (AR 0.9)",
+   "group": "struct",
+   "file": "data/action_free/pseudo_labels/noise_xy025_ar09.npz",
+   "policy_keys": [
+    "AR09",
+    "AR09s1",
+    "AR09s2"
+   ],
+   "success_each": [
+    52,
+    48,
+    47
+   ],
+   "success": 49.0,
+   "step_r2": 0.4985,
+   "step_rmse": 0.0455,
+   "slope": 1.0041,
+   "bias_abs": 0.0003,
+   "err_autocorr": 0.6001,
+   "disp1_r2": 0.4985,
+   "drift1_rmse": 0.0455,
+   "disp2_r2": 0.5278,
+   "drift2_rmse": 0.0887,
+   "disp5_r2": 0.5812,
+   "drift5_rmse": 0.2098,
+   "disp10_r2": 0.627,
+   "drift10_rmse": 0.3875,
+   "disp20_r2": 0.6092,
+   "drift20_rmse": 0.6756,
+   "disp30_r2": 0.5085,
+   "drift30_rmse": 0.9028,
+   "gripper_acc": 1.0
+  },
+  {
+   "name": "shrunk \u00d70.7",
+   "group": "struct",
+   "file": "data/action_free/pseudo_labels/noise_xy_shrink07.npz",
+   "policy_keys": [
+    "SH07",
+    "SH07s1",
+    "SH07s2"
+   ],
+   "success_each": [
+    25,
+    23,
+    26
+   ],
+   "success": 24.666666666666668,
+   "step_r2": 0.94,
+   "step_rmse": 0.0157,
+   "slope": 0.8,
+   "bias_abs": 0.0002,
+   "err_autocorr": 0.661,
+   "disp1_r2": 0.94,
+   "drift1_rmse": 0.0157,
+   "disp2_r2": 0.94,
+   "drift2_rmse": 0.0316,
+   "disp5_r2": 0.94,
+   "drift5_rmse": 0.0794,
+   "disp10_r2": 0.94,
+   "drift10_rmse": 0.1554,
+   "disp20_r2": 0.94,
+   "drift20_rmse": 0.265,
+   "disp30_r2": 0.94,
+   "drift30_rmse": 0.3163,
+   "gripper_acc": 1.0
+  },
+  {
+   "name": "shrunk \u00d70.4",
+   "group": "struct",
+   "file": "data/action_free/pseudo_labels/noise_xy_shrink04.npz",
+   "policy_keys": [
+    "SH04",
+    "SH04s1",
+    "SH04s2"
+   ],
+   "success_each": [
+    1,
+    1,
+    0
+   ],
+   "success": 0.6666666666666666,
+   "step_r2": 0.7599,
+   "step_rmse": 0.0315,
+   "slope": 0.6,
+   "bias_abs": 0.0004,
+   "err_autocorr": 0.661,
+   "disp1_r2": 0.7599,
+   "drift1_rmse": 0.0315,
+   "disp2_r2": 0.7599,
+   "drift2_rmse": 0.0632,
+   "disp5_r2": 0.7599,
+   "drift5_rmse": 0.1588,
+   "disp10_r2": 0.76,
+   "drift10_rmse": 0.3107,
+   "disp20_r2": 0.76,
+   "drift20_rmse": 0.5299,
+   "disp30_r2": 0.76,
+   "drift30_rmse": 0.6326,
+   "gripper_acc": 1.0
+  },
+  {
+   "name": "mild shrink + AR 0.45",
+   "group": "struct",
+   "file": "noise_xyz_shrink_ar045.npz",
+   "policy_keys": [
+    "SAR",
+    "SARs1"
+   ],
+   "success_each": [
+    76,
+    96
+   ],
+   "success": 86.0,
+   "step_r2": 0.9204,
+   "step_rmse": 0.0228,
+   "slope": 0.963,
+   "bias_abs": 0.0001,
+   "err_autocorr": 0.4617,
+   "disp1_r2": 0.9204,
+   "drift1_rmse": 0.0228,
+   "disp2_r2": 0.9423,
+   "drift2_rmse": 0.039,
+   "disp5_r2": 0.9671,
+   "drift5_rmse": 0.0743,
+   "disp10_r2": 0.9799,
+   "drift10_rmse": 0.1143,
+   "disp20_r2": 0.9852,
+   "drift20_rmse": 0.17,
+   "disp30_r2": 0.9844,
+   "drift30_rmse": 0.2099,
+   "gripper_acc": 1.0
+  },
+  {
+   "name": "IDM 3k, seed 0",
+   "group": "idm_under",
+   "file": "data/action_free/pseudo_labels/idm_N100_seed0.npz",
+   "policy_keys": [
+    "B100"
+   ],
+   "success_each": [
+    0
+   ],
+   "success": 0.0,
+   "step_r2": 0.4361,
+   "step_rmse": 0.0576,
+   "slope": 0.5437,
+   "bias_abs": 0.011,
+   "err_autocorr": 0.8929,
+   "disp1_r2": 0.4361,
+   "drift1_rmse": 0.0576,
+   "disp2_r2": 0.4648,
+   "drift2_rmse": 0.1127,
+   "disp5_r2": 0.5081,
+   "drift5_rmse": 0.2707,
+   "disp10_r2": 0.5453,
+   "drift10_rmse": 0.5085,
+   "disp20_r2": 0.5672,
+   "drift20_rmse": 0.8524,
+   "disp30_r2": 0.5454,
+   "drift30_rmse": 1.0429,
+   "gripper_acc": 0.9445
+  },
+  {
+   "name": "IDM 3k, seed 1",
+   "group": "idm_under",
+   "file": "data/action_free/pseudo_labels/idm_N100_seed1.npz",
+   "policy_keys": [
+    "B100s1"
+   ],
+   "success_each": [
+    0
+   ],
+   "success": 0.0,
+   "step_r2": 0.5007,
+   "step_rmse": 0.0524,
+   "slope": 0.6641,
+   "bias_abs": 0.0053,
+   "err_autocorr": 0.8309,
+   "disp1_r2": 0.5007,
+   "drift1_rmse": 0.0524,
+   "disp2_r2": 0.5386,
+   "drift2_rmse": 0.1009,
+   "disp5_r2": 0.5924,
+   "drift5_rmse": 0.2365,
+   "disp10_r2": 0.6303,
+   "drift10_rmse": 0.4389,
+   "disp20_r2": 0.6477,
+   "drift20_rmse": 0.7347,
+   "disp30_r2": 0.6286,
+   "drift30_rmse": 0.9025,
+   "gripper_acc": 0.9468
+  },
+  {
+   "name": "IDM 3k, seed 2",
+   "group": "idm_under",
+   "file": "data/action_free/pseudo_labels/idm_N100_seed2.npz",
+   "policy_keys": [
+    "B100s2"
+   ],
+   "success_each": [
+    0
+   ],
+   "success": 0.0,
+   "step_r2": 0.4496,
+   "step_rmse": 0.0544,
+   "slope": 0.5478,
+   "bias_abs": 0.0112,
+   "err_autocorr": 0.911,
+   "disp1_r2": 0.4496,
+   "drift1_rmse": 0.0544,
+   "disp2_r2": 0.4689,
+   "drift2_rmse": 0.1069,
+   "disp5_r2": 0.4988,
+   "drift5_rmse": 0.258,
+   "disp10_r2": 0.5224,
+   "drift10_rmse": 0.4875,
+   "disp20_r2": 0.5276,
+   "drift20_rmse": 0.8214,
+   "disp30_r2": 0.494,
+   "drift30_rmse": 1.0097,
+   "gripper_acc": 0.9533
+  },
+  {
+   "name": "IDM 60k const, seed 0",
+   "group": "idm",
+   "file": "runs/kaggle_idm19/labels/noise_idm60k.npz",
+   "policy_keys": [
+    "I60"
+   ],
+   "success_each": [
+    30
+   ],
+   "success": 30.0,
+   "step_r2": 0.8465,
+   "step_rmse": 0.0297,
+   "slope": 0.8662,
+   "bias_abs": 0.0008,
+   "err_autocorr": 0.7746,
+   "disp1_r2": 0.8465,
+   "drift1_rmse": 0.0297,
+   "disp2_r2": 0.8637,
+   "drift2_rmse": 0.0563,
+   "disp5_r2": 0.8879,
+   "drift5_rmse": 0.1281,
+   "disp10_r2": 0.9048,
+   "drift10_rmse": 0.2313,
+   "disp20_r2": 0.9162,
+   "drift20_rmse": 0.3758,
+   "disp30_r2": 0.9128,
+   "drift30_rmse": 0.4617,
+   "gripper_acc": 0.9593
+  },
+  {
+   "name": "IDM 60k const, seed 1",
+   "group": "idm",
+   "file": "runs/kaggle_idm20/labels/noise_idm60k.npz",
+   "policy_keys": [
+    "I60s1"
+   ],
+   "success_each": [
+    0
+   ],
+   "success": 0.0,
+   "step_r2": -0.0002,
+   "step_rmse": 0.0916,
+   "slope": 0.0,
+   "bias_abs": 0.0014,
+   "err_autocorr": 0.991,
+   "disp1_r2": -0.0002,
+   "drift1_rmse": 0.0916,
+   "disp2_r2": -0.0002,
+   "drift2_rmse": 0.184,
+   "disp5_r2": -0.0002,
+   "drift5_rmse": 0.4614,
+   "disp10_r2": -0.0001,
+   "drift10_rmse": 0.9032,
+   "disp20_r2": -0.0007,
+   "drift20_rmse": 1.5726,
+   "disp30_r2": -0.0038,
+   "drift30_rmse": 1.9199,
+   "gripper_acc": 0.5458
+  },
+  {
+   "name": "IDM 60k, seed 0",
+   "group": "idm",
+   "file": "runs/kaggle_s25/labels/noise_idm60k_wl.npz",
+   "policy_keys": [
+    "I60WLs0"
+   ],
+   "success_each": [
+    17
+   ],
+   "success": 17.0,
+   "step_r2": 0.8801,
+   "step_rmse": 0.0259,
+   "slope": 0.8593,
+   "bias_abs": 0.0006,
+   "err_autocorr": 0.836,
+   "disp1_r2": 0.8801,
+   "drift1_rmse": 0.0259,
+   "disp2_r2": 0.8886,
+   "drift2_rmse": 0.0501,
+   "disp5_r2": 0.9012,
+   "drift5_rmse": 0.1183,
+   "disp10_r2": 0.9128,
+   "drift10_rmse": 0.2177,
+   "disp20_r2": 0.9252,
+   "drift20_rmse": 0.3496,
+   "disp30_r2": 0.9277,
+   "drift30_rmse": 0.4152,
+   "gripper_acc": 0.9816
+  },
+  {
+   "name": "IDM 60k, seed 1",
+   "group": "idm",
+   "file": "runs/kaggle_idm22/labels/noise_idm60k_wl.npz",
+   "policy_keys": [
+    "I60WLs1"
+   ],
+   "success_each": [
+    24
+   ],
+   "success": 24.0,
+   "step_r2": 0.8575,
+   "step_rmse": 0.0284,
+   "slope": 0.8619,
+   "bias_abs": 0.0006,
+   "err_autocorr": 0.8137,
+   "disp1_r2": 0.8575,
+   "drift1_rmse": 0.0284,
+   "disp2_r2": 0.8696,
+   "drift2_rmse": 0.0544,
+   "disp5_r2": 0.8875,
+   "drift5_rmse": 0.1263,
+   "disp10_r2": 0.9034,
+   "drift10_rmse": 0.2289,
+   "disp20_r2": 0.9187,
+   "drift20_rmse": 0.3626,
+   "disp30_r2": 0.9204,
+   "drift30_rmse": 0.4327,
+   "gripper_acc": 0.9811
+  },
+  {
+   "name": "IDM 60k, seed 2",
+   "group": "idm",
+   "file": "runs/kaggle_idm21/labels/noise_idm60k_wl.npz",
+   "policy_keys": [
+    "I60WLs2"
+   ],
+   "success_each": [
+    31
+   ],
+   "success": 31.0,
+   "step_r2": 0.8935,
+   "step_rmse": 0.0247,
+   "slope": 0.8759,
+   "bias_abs": 0.0004,
+   "err_autocorr": 0.8095,
+   "disp1_r2": 0.8935,
+   "drift1_rmse": 0.0247,
+   "disp2_r2": 0.9029,
+   "drift2_rmse": 0.0473,
+   "disp5_r2": 0.9164,
+   "drift5_rmse": 0.1102,
+   "disp10_r2": 0.9279,
+   "drift10_rmse": 0.2004,
+   "disp20_r2": 0.9392,
+   "drift20_rmse": 0.3186,
+   "disp30_r2": 0.9411,
+   "drift30_rmse": 0.3787,
+   "gripper_acc": 0.9807
+  },
+  {
+   "name": "IDM 60k rescaled, seed 1",
+   "group": "idm",
+   "file": "runs/kaggle_idm22/labels/noise_idm60k_wl_vm.npz",
+   "policy_keys": [
+    "I60VMs1"
+   ],
+   "success_each": [
+    10
+   ],
+   "success": 10.0,
+   "step_r2": 0.8275,
+   "step_rmse": 0.0315,
+   "slope": 0.9808,
+   "bias_abs": 0.0008,
+   "err_autocorr": 0.7956,
+   "disp1_r2": 0.8275,
+   "drift1_rmse": 0.0315,
+   "disp2_r2": 0.8451,
+   "drift2_rmse": 0.06,
+   "disp5_r2": 0.8712,
+   "drift5_rmse": 0.1377,
+   "disp10_r2": 0.8942,
+   "drift10_rmse": 0.2459,
+   "disp20_r2": 0.9149,
+   "drift20_rmse": 0.3844,
+   "disp30_r2": 0.9159,
+   "drift30_rmse": 0.4631,
+   "gripper_acc": 0.9811
+  },
+  {
+   "name": "IDM Morin, seed 0",
+   "group": "idm",
+   "file": "runs/kaggle_idm19/labels/noise_idm_morin.npz",
+   "policy_keys": [
+    "IMO"
+   ],
+   "success_each": [
+    27
+   ],
+   "success": 27.0,
+   "step_r2": 0.876,
+   "step_rmse": 0.0268,
+   "slope": 0.8638,
+   "bias_abs": 0.0009,
+   "err_autocorr": 0.7989,
+   "disp1_r2": 0.876,
+   "drift1_rmse": 0.0268,
+   "disp2_r2": 0.8872,
+   "drift2_rmse": 0.0513,
+   "disp5_r2": 0.8984,
+   "drift5_rmse": 0.1221,
+   "disp10_r2": 0.9092,
+   "drift10_rmse": 0.2262,
+   "disp20_r2": 0.9204,
+   "drift20_rmse": 0.368,
+   "disp30_r2": 0.9221,
+   "drift30_rmse": 0.4402,
+   "gripper_acc": 0.9925
+  },
+  {
+   "name": "IDM Morin, seed 1",
+   "group": "idm",
+   "file": "runs/kaggle_idm20/labels/noise_idm_morin.npz",
+   "policy_keys": [
+    "IMOs1"
+   ],
+   "success_each": [
+    29
+   ],
+   "success": 29.0,
+   "step_r2": 0.8847,
+   "step_rmse": 0.026,
+   "slope": 0.8682,
+   "bias_abs": 0.001,
+   "err_autocorr": 0.7645,
+   "disp1_r2": 0.8847,
+   "drift1_rmse": 0.026,
+   "disp2_r2": 0.8966,
+   "drift2_rmse": 0.0493,
+   "disp5_r2": 0.907,
+   "drift5_rmse": 0.117,
+   "disp10_r2": 0.9166,
+   "drift10_rmse": 0.2167,
+   "disp20_r2": 0.9265,
+   "drift20_rmse": 0.3524,
+   "disp30_r2": 0.9275,
+   "drift30_rmse": 0.4225,
+   "gripper_acc": 0.9892
+  },
+  {
+   "name": "IDM Morin, seed 2",
+   "group": "idm",
+   "file": "runs/kaggle_idm21/labels/noise_idm_morin.npz",
+   "policy_keys": [
+    "IMOs2"
+   ],
+   "success_each": [
+    39
+   ],
+   "success": 39.0,
+   "step_r2": 0.8809,
+   "step_rmse": 0.0265,
+   "slope": 0.8751,
+   "bias_abs": 0.0013,
+   "err_autocorr": 0.7092,
+   "disp1_r2": 0.8809,
+   "drift1_rmse": 0.0265,
+   "disp2_r2": 0.8968,
+   "drift2_rmse": 0.0495,
+   "disp5_r2": 0.9107,
+   "drift5_rmse": 0.1153,
+   "disp10_r2": 0.9218,
+   "drift10_rmse": 0.2113,
+   "disp20_r2": 0.932,
+   "drift20_rmse": 0.3424,
+   "disp30_r2": 0.9324,
+   "drift30_rmse": 0.4128,
+   "gripper_acc": 0.9925
+  },
+  {
+   "name": "anchored, seed 0",
+   "group": "fusion",
+   "file": "runs/kaggle_s25/labels/noise_fusion_i60.npz",
+   "policy_keys": [
+    "FI60s0"
+   ],
+   "success_each": [
+    64
+   ],
+   "success": 64.0,
+   "step_r2": 0.9606,
+   "step_rmse": 0.0158,
+   "slope": 0.9613,
+   "bias_abs": 0.0002,
+   "err_autocorr": 0.7513,
+   "disp1_r2": 0.9606,
+   "drift1_rmse": 0.0158,
+   "disp2_r2": 0.9657,
+   "drift2_rmse": 0.0297,
+   "disp5_r2": 0.9758,
+   "drift5_rmse": 0.063,
+   "disp10_r2": 0.9847,
+   "drift10_rmse": 0.0993,
+   "disp20_r2": 0.9915,
+   "drift20_rmse": 0.1307,
+   "disp30_r2": 0.993,
+   "drift30_rmse": 0.1419,
+   "gripper_acc": 0.9758
+  },
+  {
+   "name": "anchored, seed 1",
+   "group": "fusion",
+   "file": "runs/kaggle_s23/labels/noise_fusion_i60.npz",
+   "policy_keys": [
+    "FI60s1"
+   ],
+   "success_each": [
+    86
+   ],
+   "success": 86.0,
+   "step_r2": 0.9603,
+   "step_rmse": 0.0159,
+   "slope": 0.9659,
+   "bias_abs": 0.0001,
+   "err_autocorr": 0.7371,
+   "disp1_r2": 0.9603,
+   "drift1_rmse": 0.0159,
+   "disp2_r2": 0.9658,
+   "drift2_rmse": 0.0297,
+   "disp5_r2": 0.9764,
+   "drift5_rmse": 0.0621,
+   "disp10_r2": 0.9855,
+   "drift10_rmse": 0.0962,
+   "disp20_r2": 0.9923,
+   "drift20_rmse": 0.1219,
+   "disp30_r2": 0.9939,
+   "drift30_rmse": 0.1303,
+   "gripper_acc": 0.9774
+  },
+  {
+   "name": "anchored, seed 2",
+   "group": "fusion",
+   "file": "runs/kaggle_s24/labels/noise_fusion_i60.npz",
+   "policy_keys": [
+    "FI60s2"
+   ],
+   "success_each": [
+    78
+   ],
+   "success": 78.0,
+   "step_r2": 0.959,
+   "step_rmse": 0.0163,
+   "slope": 0.9546,
+   "bias_abs": 0.0004,
+   "err_autocorr": 0.7732,
+   "disp1_r2": 0.959,
+   "drift1_rmse": 0.0163,
+   "disp2_r2": 0.9637,
+   "drift2_rmse": 0.0309,
+   "disp5_r2": 0.973,
+   "drift5_rmse": 0.0677,
+   "disp10_r2": 0.9816,
+   "drift10_rmse": 0.1109,
+   "disp20_r2": 0.9891,
+   "drift20_rmse": 0.1502,
+   "disp30_r2": 0.9911,
+   "drift30_rmse": 0.1635,
+   "gripper_acc": 0.9761
+  },
+  {
+   "name": "anchored, finger gripper, seed 0",
+   "group": "fusion",
+   "file": "runs/kaggle_noise6/labels/noise_fusion_gripw.npz",
+   "policy_keys": [
+    "FGW"
+   ],
+   "success_each": [
+    53
+   ],
+   "success": 53.0,
+   "step_r2": 0.8799,
+   "step_rmse": 0.0287,
+   "slope": 0.9561,
+   "bias_abs": 0.0007,
+   "err_autocorr": 0.5091,
+   "disp1_r2": 0.8799,
+   "drift1_rmse": 0.0287,
+   "disp2_r2": 0.9122,
+   "drift2_rmse": 0.0497,
+   "disp5_r2": 0.947,
+   "drift5_rmse": 0.0968,
+   "disp10_r2": 0.9702,
+   "drift10_rmse": 0.1435,
+   "disp20_r2": 0.9846,
+   "drift20_rmse": 0.1828,
+   "disp30_r2": 0.9883,
+   "drift30_rmse": 0.1928,
+   "gripper_acc": 0.9585
+  },
+  {
+   "name": "anchored, finger gripper, seed 1",
+   "group": "fusion",
+   "file": "runs/kaggle_s23/labels/noise_fusion_gripw.npz",
+   "policy_keys": [
+    "FGWs1"
+   ],
+   "success_each": [
+    87
+   ],
+   "success": 87.0,
+   "step_r2": 0.9372,
+   "step_rmse": 0.0205,
+   "slope": 0.9751,
+   "bias_abs": 0.0003,
+   "err_autocorr": 0.5233,
+   "disp1_r2": 0.9372,
+   "drift1_rmse": 0.0205,
+   "disp2_r2": 0.9533,
+   "drift2_rmse": 0.0358,
+   "disp5_r2": 0.9719,
+   "drift5_rmse": 0.0701,
+   "disp10_r2": 0.9841,
+   "drift10_rmse": 0.1039,
+   "disp20_r2": 0.9919,
+   "drift20_rmse": 0.1294,
+   "disp30_r2": 0.9936,
+   "drift30_rmse": 0.137,
+   "gripper_acc": 0.9536
+  },
+  {
+   "name": "anchored, finger gripper, seed 2",
+   "group": "fusion",
+   "file": "runs/kaggle_s24/labels/noise_fusion_gripw.npz",
+   "policy_keys": [
+    "FGWs2"
+   ],
+   "success_each": [
+    72
+   ],
+   "success": 72.0,
+   "step_r2": 0.9286,
+   "step_rmse": 0.0224,
+   "slope": 0.9565,
+   "bias_abs": 0.0007,
+   "err_autocorr": 0.5254,
+   "disp1_r2": 0.9286,
+   "drift1_rmse": 0.0224,
+   "disp2_r2": 0.9468,
+   "drift2_rmse": 0.0394,
+   "disp5_r2": 0.9653,
+   "drift5_rmse": 0.0803,
+   "disp10_r2": 0.9791,
+   "drift10_rmse": 0.1229,
+   "disp20_r2": 0.9892,
+   "drift20_rmse": 0.1543,
+   "disp30_r2": 0.9914,
+   "drift30_rmse": 0.1662,
+   "gripper_acc": 0.9488
+  },
+  {
+   "name": "anchored, true gripper (build 6)",
+   "group": "fusion_tg",
+   "file": "runs/kaggle_noise6/labels/noise_fusion_truegrip.npz",
+   "policy_keys": [
+    "FTG"
+   ],
+   "success_each": [
+    60
+   ],
+   "success": 60.0,
+   "step_r2": 0.8799,
+   "step_rmse": 0.0287,
+   "slope": 0.9561,
+   "bias_abs": 0.0007,
+   "err_autocorr": 0.5091,
+   "disp1_r2": 0.8799,
+   "drift1_rmse": 0.0287,
+   "disp2_r2": 0.9122,
+   "drift2_rmse": 0.0497,
+   "disp5_r2": 0.947,
+   "drift5_rmse": 0.0968,
+   "disp10_r2": 0.9702,
+   "drift10_rmse": 0.1435,
+   "disp20_r2": 0.9846,
+   "drift20_rmse": 0.1828,
+   "disp30_r2": 0.9883,
+   "drift30_rmse": 0.1928,
+   "gripper_acc": 1.0
+  },
+  {
+   "name": "anchored, true gripper (build 8)",
+   "group": "fusion_tg",
+   "file": "runs/kaggle_noise8/labels/noise_fusion_truegrip_s8.npz",
+   "policy_keys": [
+    "FTG8"
+   ],
+   "success_each": [
+    74
+   ],
+   "success": 74.0,
+   "step_r2": 0.9204,
+   "step_rmse": 0.0228,
+   "slope": 0.9645,
+   "bias_abs": 0.0005,
+   "err_autocorr": 0.4659,
+   "disp1_r2": 0.9204,
+   "drift1_rmse": 0.0228,
+   "disp2_r2": 0.9434,
+   "drift2_rmse": 0.039,
+   "disp5_r2": 0.9669,
+   "drift5_rmse": 0.0753,
+   "disp10_r2": 0.9816,
+   "drift10_rmse": 0.1109,
+   "disp20_r2": 0.9904,
+   "drift20_rmse": 0.1394,
+   "disp30_r2": 0.9922,
+   "drift30_rmse": 0.1506,
+   "gripper_acc": 1.0
+  },
+  {
+   "name": "anchored, true gripper, seed 1",
+   "group": "fusion_tg",
+   "file": "runs/kaggle_seed10/labels/noise_fusion_truegrip.npz",
+   "policy_keys": [
+    "FTGs1"
+   ],
+   "success_each": [
+    95
+   ],
+   "success": 95.0,
+   "step_r2": 0.9301,
+   "step_rmse": 0.0215,
+   "slope": 0.9676,
+   "bias_abs": 0.0003,
+   "err_autocorr": 0.4582,
+   "disp1_r2": 0.9301,
+   "drift1_rmse": 0.0215,
+   "disp2_r2": 0.951,
+   "drift2_rmse": 0.0363,
+   "disp5_r2": 0.9709,
+   "drift5_rmse": 0.0703,
+   "disp10_r2": 0.9839,
+   "drift10_rmse": 0.1031,
+   "disp20_r2": 0.9921,
+   "drift20_rmse": 0.1253,
+   "disp30_r2": 0.9938,
+   "drift30_rmse": 0.1332,
+   "gripper_acc": 1.0
+  },
+  {
+   "name": "anchored, true gripper, seed 2",
+   "group": "fusion_tg",
+   "file": "runs/kaggle_seed17r/labels/noise_fusion_truegrip.npz",
+   "policy_keys": [
+    "FTGs2"
+   ],
+   "success_each": [
+    85
+   ],
+   "success": 85.0,
+   "step_r2": 0.9257,
+   "step_rmse": 0.023,
+   "slope": 0.9575,
+   "bias_abs": 0.0003,
+   "err_autocorr": 0.5366,
+   "disp1_r2": 0.9257,
+   "drift1_rmse": 0.023,
+   "disp2_r2": 0.9441,
+   "drift2_rmse": 0.0407,
+   "disp5_r2": 0.9638,
+   "drift5_rmse": 0.0827,
+   "disp10_r2": 0.9786,
+   "drift10_rmse": 0.1249,
+   "disp20_r2": 0.989,
+   "drift20_rmse": 0.1555,
+   "disp30_r2": 0.9913,
+   "drift30_rmse": 0.1676,
+   "gripper_acc": 1.0
+  },
+  {
+   "name": "anchored, errors shuffled",
+   "group": "fusion_tg",
+   "file": "runs/kaggle_noise8/labels/noise_fusion_errshuf.npz",
+   "policy_keys": [
+    "ESH"
+   ],
+   "success_each": [
+    72
+   ],
+   "success": 72.0,
+   "step_r2": 0.9203,
+   "step_rmse": 0.0228,
+   "slope": 0.9639,
+   "bias_abs": 0.0005,
+   "err_autocorr": 0.4668,
+   "disp1_r2": 0.9203,
+   "drift1_rmse": 0.0228,
+   "disp2_r2": 0.9433,
+   "drift2_rmse": 0.039,
+   "disp5_r2": 0.9667,
+   "drift5_rmse": 0.0754,
+   "disp10_r2": 0.9812,
+   "drift10_rmse": 0.1116,
+   "disp20_r2": 0.9897,
+   "drift20_rmse": 0.1427,
+   "disp30_r2": 0.9914,
+   "drift30_rmse": 0.1558,
+   "gripper_acc": 1.0
+  },
+  {
+   "name": "positions read back, true gripper",
+   "group": "fusion_tg",
+   "file": "runs/kaggle_noise7/labels/noise_posrec_truegrip.npz",
+   "policy_keys": [
+    "PREC"
+   ],
+   "success_each": [
+    93
+   ],
+   "success": 93.0,
+   "step_r2": 0.9991,
+   "step_rmse": 0.0023,
+   "slope": 0.999,
+   "bias_abs": 0.0,
+   "err_autocorr": 0.8766,
+   "disp1_r2": 0.9991,
+   "drift1_rmse": 0.0023,
+   "disp2_r2": 0.9992,
+   "drift2_rmse": 0.0044,
+   "disp5_r2": 0.9993,
+   "drift5_rmse": 0.01,
+   "disp10_r2": 0.9995,
+   "drift10_rmse": 0.0168,
+   "disp20_r2": 0.9997,
+   "drift20_rmse": 0.0237,
+   "disp30_r2": 0.9997,
+   "drift30_rmse": 0.0275,
+   "gripper_acc": 1.0
+  }
+ ],
+ "all": {
+  "step_r2": {
+   "rho": 0.556,
+   "ci95": [
+    0.184,
+    0.838
+   ]
+  },
+  "step_rmse": {
+   "rho": -0.468,
+   "ci95": [
+    -0.778,
+    -0.042
+   ]
+  },
+  "slope": {
+   "rho": 0.838,
+   "ci95": [
+    0.623,
+    0.975
+   ]
+  },
+  "err_autocorr": {
+   "rho": -0.766,
+   "ci95": [
+    -0.933,
+    -0.488
+   ]
+  },
+  "gripper_acc": {
+   "rho": 0.452,
+   "ci95": [
+    0.086,
+    0.735
+   ]
+  },
+  "disp1_r2": {
+   "rho": 0.556,
+   "ci95": [
+    0.198,
+    0.84
+   ]
+  },
+  "disp2_r2": {
+   "rho": 0.643,
+   "ci95": [
+    0.304,
+    0.889
+   ]
+  },
+  "disp5_r2": {
+   "rho": 0.799,
+   "ci95": [
+    0.565,
+    0.93
+   ]
+  },
+  "disp10_r2": {
+   "rho": 0.839,
+   "ci95": [
+    0.649,
+    0.94
+   ]
+  },
+  "disp20_r2": {
+   "rho": 0.843,
+   "ci95": [
+    0.65,
+    0.938
+   ]
+  },
+  "disp30_r2": {
+   "rho": 0.832,
+   "ci95": [
+    0.64,
+    0.931
+   ]
+  },
+  "drift1_rmse": {
+   "rho": -0.468,
+   "ci95": [
+    -0.768,
+    -0.056
+   ]
+  },
+  "drift2_rmse": {
+   "rho": -0.6,
+   "ci95": [
+    -0.863,
+    -0.278
+   ]
+  },
+  "drift5_rmse": {
+   "rho": -0.807,
+   "ci95": [
+    -0.928,
+    -0.601
+   ]
+  },
+  "drift10_rmse": {
+   "rho": -0.861,
+   "ci95": [
+    -0.948,
+    -0.682
+   ]
+  },
+  "drift20_rmse": {
+   "rho": -0.851,
+   "ci95": [
+    -0.934,
+    -0.659
+   ]
+  },
+  "drift30_rmse": {
+   "rho": -0.827,
+   "ci95": [
+    -0.926,
+    -0.632
+   ]
+  }
+ },
+ "true_gripper_only": {
+  "step_r2": {
+   "rho": 0.269,
+   "ci95": [
+    -0.397,
+    0.795
+   ]
+  },
+  "step_rmse": {
+   "rho": -0.219,
+   "ci95": [
+    -0.765,
+    0.459
+   ]
+  },
+  "slope": {
+   "rho": 0.616,
+   "ci95": [
+    0.018,
+    0.972
+   ]
+  },
+  "err_autocorr": {
+   "rho": -0.693,
+   "ci95": [
+    -0.979,
+    -0.216
+   ]
+  },
+  "disp1_r2": {
+   "rho": 0.269,
+   "ci95": [
+    -0.431,
+    0.804
+   ]
+  },
+  "disp2_r2": {
+   "rho": 0.455,
+   "ci95": [
+    -0.164,
+    0.885
+   ]
+  },
+  "disp5_r2": {
+   "rho": 0.526,
+   "ci95": [
+    -0.103,
+    0.897
+   ]
+  },
+  "disp10_r2": {
+   "rho": 0.616,
+   "ci95": [
+    0.02,
+    0.909
+   ]
+  },
+  "disp20_r2": {
+   "rho": 0.612,
+   "ci95": [
+    -0.016,
+    0.892
+   ]
+  },
+  "disp30_r2": {
+   "rho": 0.594,
+   "ci95": [
+    -0.081,
+    0.884
+   ]
+  },
+  "drift1_rmse": {
+   "rho": -0.219,
+   "ci95": [
+    -0.777,
+    0.501
+   ]
+  },
+  "drift2_rmse": {
+   "rho": -0.307,
+   "ci95": [
+    -0.802,
+    0.374
+   ]
+  },
+  "drift5_rmse": {
+   "rho": -0.537,
+   "ci95": [
+    -0.89,
+    0.091
+   ]
+  },
+  "drift10_rmse": {
+   "rho": -0.678,
+   "ci95": [
+    -0.919,
+    -0.15
+   ]
+  },
+  "drift20_rmse": {
+   "rho": -0.664,
+   "ci95": [
+    -0.921,
+    -0.12
+   ]
+  },
+  "drift30_rmse": {
+   "rho": -0.618,
+   "ci95": [
+    -0.887,
+    0.036
+   ]
+  }
+ }
+}
