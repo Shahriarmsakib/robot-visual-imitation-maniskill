@@ -26,8 +26,9 @@ failure analysis, 100 scenes, scene seed 10000, paired exact McNemar tests).
 | 29 | second | 25 | 0 | `idm60k_wl` | `fusion_i60` | (IDM diverged, see outcome) |
 | 30 | second | 25 | 0 | `idm60k_wl` | `fusion_i60` | IDM gradient norm clipped to 1.0 |
 | 31 | second | 25 | 0 | `idm60k_wl` | `fusion_i60` | IDM with LeakyReLU, no clipping (both conditions) |
-| next | – | 50 | 0 | `idm60k_wl` | `fusion_i60` | LeakyReLU |
-| then | – | 25, 50 | 1, 2 | same | same | LeakyReLU |
+| 32 | main | 50 | 0 | `idm60k_wl` | `fusion_i60` | LeakyReLU |
+| 33 | second | 25 | 1 | `idm60k_wl` | `fusion_i60` | LeakyReLU |
+| then | – | 25 (seed 2), 50 (seeds 1, 2) | | same | same | LeakyReLU |
 
 About 5 GPU-hours per session, six sessions. A policy trained on the N labelled demos alone (no action-free data)
 is a possible later reference if compute allows.
@@ -119,3 +120,23 @@ Same as session 30 except that both IDMs use LeakyReLU and no clipping: GPU 0 ra
 recipe, so the comparison is paired as designed. Because the leaky raw-label IDM has worse x labels than the
 clipped one, fusion is also compared with session 30's clipped raw-label policy (1 / 100) on the same 100 scenes, so
 that a fusion advantage cannot come only from a weaker raw-label IDM. Predictions 1–3 apply unchanged.
+
+## Outcome (session 31, N = 25, seed 0, LeakyReLU, 2026-12-01)
+
+Ran as designed (second account, `knusaibahafiz/phase3-n25leaky-s31`, code f813ae9). Results:
+[`results/action_free/label_budget/README.md`](../results/action_free/label_budget/README.md#session-31-rerun-with-leakyrelu-in-both-idms-seed-0).
+
+Both IDMs trained (labeller's IDM gripper 83.9%, raw-label IDM 94.0%). CPU success at end: raw IDM labels **1 / 100**,
+`fusion_i60` **12 / 100** (paired 11 vs 0, p = 0.001); against session 30's clipped raw-label policy also 12 vs 1
+(p = 0.001). Stable lift 26 vs 43, reached target 3 vs 16.
+
+1. **Held at N = 25, seed 0** (12 vs 1).
+2. **Consistent** (raw IDM labels 1, below 15; one seed).
+3. **Not yet decided** (needs the three-seed mean); the seed-0 advantage is 11, below the 15 predicted.
+
+The fallback clause above also applies on the three-seed mean: fusion at seed 0 is 12, below 15. If seeds 1 and 2
+keep the mean below 15, the method's range is stated as N ≥ 50, as written before the runs. One seed so far.
+
+Next (decided 2026-12-01): sessions 32 (N = 50, seed 0, main account) and 33 (N = 25, seed 1, second account) run in
+parallel with the session 31 recipe (LeakyReLU in both IDMs, no clipping); no further change to the recipe for the
+remaining label-budget sessions.

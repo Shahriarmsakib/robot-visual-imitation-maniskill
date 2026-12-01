@@ -107,3 +107,39 @@ weight norm frozen afterwards; gradient norms 2–7 before it), which clipping d
 Neither collapsed; the gripper is well above the majority rate. Motion from the 20-demo IDM is worse than zero
 (fusion's motion comes from its image anchoring). Session 31 reruns N = 25, seed 0 with LeakyReLU in both IDMs; see
 the plan.
+
+## Session 31: rerun with LeakyReLU in both IDMs (seed 0)
+
+Second account, `knusaibahafiz/phase3-n25leaky-s31`, code `f813ae9`, 2026-11-30. Same as session 29 except
+`--act leaky` for the raw-label IDM and `LABELLER_IDM_ACT=leaky` for the labeller's IDM, no clipping. Kernel log:
+[`runs/session31_kernel_summary.txt`](runs/session31_kernel_summary.txt); labels: `labels/s31/`.
+
+**Both IDMs trained.** The raw-label IDM's loss spiked once (0.089 at step 15k) and recovered (0.0000 at 60k); the
+labeller's IDM fell smoothly to 0.0000. Label quality on the 900 action-free demos:
+
+| Labels | x R² | y R² | z R² | Gripper (majority 54.6%) |
+|---|---|---|---|---|
+| Raw LeakyReLU IDM (`n25l_idm60k_wl`) | 0.12 | 0.60 | 0.80 | 94.0% |
+| Fusion with the LeakyReLU IDM (`n25l_fusion_i60`) | 0.68 | 0.88 | 0.82 | 83.9% (from its 20-demo IDM) |
+| (Labeller's IDM alone, 20 demos) | 0.05 | 0.63 | 0.67 | 83.9% |
+| (Fusion in session 30, constant IDM) | 0.79 | 0.95 | 0.84 | 54.6% |
+
+| Stage (CPU, 100 scenes) | Raw IDM labels (leaky) | fusion_i60 (leaky) | Paired test |
+|---|---|---|---|
+| Reached the cube | 39 | **55** | 23 vs 7, p = 0.005 |
+| Grasped | 43 | **52** | 18 vs 9, p = 0.12 |
+| Stable lift | 26 | **43** | 24 vs 7, p = 0.003 |
+| Reached target | 3 | **16** | 13 vs 0, p = 2e-4 |
+| Success at end | **1** | **12** | 11 vs 0, p = 0.001 |
+
+GPU (training-time) success at end at 4k / 8k / 12k: raw 1 / 1 / 2, fusion 1 / 7 / 6.
+
+Against session 30's clipped raw-label policy on the same scenes (the check fixed before the run, since the leaky
+raw-label IDM's x labels were weaker on the Mac): fusion 12 vs 1, paired 11 vs 0, p = 0.001. The two raw-label
+policies (leaky vs clipped ReLU) do not differ at any stage (success 1 vs 1; grasped 43 vs 38, p = 0.36).
+
+Reading (one seed): with a working IDM, anchored labels beat raw IDM labels at N = 25 (12 vs 1), but both are far
+below N = 100 (fusion 64 / 86 / 78, raw 17 / 24 / 31 at seeds 0–2). The fusion policy now grasps and lifts, but
+delivers the cube in only 16 episodes. Two things are weaker than at N = 100: fusion's gripper labels (83.9% vs 98%)
+and its x labels (R² 0.68; 0.79 in session 30 with a constant IDM, so a poor but non-constant IDM pulls fusion's
+motion slightly down at this budget).
