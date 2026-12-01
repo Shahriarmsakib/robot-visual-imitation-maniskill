@@ -106,7 +106,7 @@ build() {  # $1 tag, $2 corruption args or "labeller:<name>" -> prints the numbe
     case "$variant" in
       "") ;;
       idm60k) extra=(--idm-steps "$LABELLER_IDM_STEPS" --idm-schedule warmup_linear --idm-offsets 0 1 2
-                     ${LABELLER_IDM_CLIP:+--idm-grad-clip "$LABELLER_IDM_CLIP"})
+                     ${LABELLER_IDM_CLIP:+--idm-grad-clip "$LABELLER_IDM_CLIP"} ${LABELLER_IDM_ACT:+--idm-act "$LABELLER_IDM_ACT"})
               cal=labeller_idm60k_calibration.json ;;
       *) echo "unknown labeller variant: $variant" >&2; exit 1 ;;
     esac
@@ -115,6 +115,7 @@ build() {  # $1 tag, $2 corruption args or "labeller:<name>" -> prints the numbe
     # Fewer labelled demos: the labeller trains on 80% of this split's labelled ids and calibrates on the rest.
     [ "$N" = "100" ] || { dir="${dir}_N$N"; extra+=(--split "$SPLIT"); }
     [ -z "${LABELLER_IDM_CLIP:-}" ] || dir="${dir}_clip$LABELLER_IDM_CLIP"  # never reuse unclipped labels
+    [ -z "${LABELLER_IDM_ACT:-}" ] || dir="${dir}_$LABELLER_IDM_ACT"
     [ -f "$dir/$name.npz" ] || python scripts/labeller_smoke.py --out "$dir" --steps "$LABELLER_STEPS" --seed "$SEED" \
       ${extra[@]+"${extra[@]}"} ${MAX_FREE:+--max-free "$MAX_FREE"} >&2
     labels="$dir/$name.npz"

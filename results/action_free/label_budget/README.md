@@ -61,3 +61,49 @@ Same IDM (N = 25, seed 0, 60k steps), labels checked on the first 100 action-fre
 | Gradient norm clipped to 1.0 | 0.0001 / 0.0000 / 0.0000 | 0.31 | 0.79 | 0.85 | 85.9% |
 
 Label-budget sessions from session 30 on use the clipped IDM; see the plan.
+
+## Session 30: rerun with the IDM's gradient norm clipped to 1.0 (seed 0)
+
+Second account, `knusaibahafiz/phase3-n25clip-s30`, code `d9c15c9`, 2026-11-30. Same as session 29 except
+`--grad-clip 1.0` for the raw-label IDM and `LABELLER_IDM_CLIP=1.0` for the labeller's IDM. Kernel log:
+[`runs/session30_kernel_summary.txt`](runs/session30_kernel_summary.txt); labels: `labels/s30/`.
+
+**The clip fixed the raw-label IDM but not the labeller's IDM.** The raw-label IDM (25 demos) trained stably (loss
+0.0000 at 60k): x R² 0.33, y 0.79, z 0.83, gripper 85.9% (Mac check: 0.31 / 0.79 / 0.85, 85.9%). The labeller's IDM
+(20 demos) diverged exactly as in session 29: its logged loss is identical at every step (0.0001 at 5k, 0.7085 at 10k,
+0.7137 at 60k), although its recorded settings show `grad_clip: 1.0`. So the clip never acted on that run (the
+gradient norm never exceeded 1.0), and the divergence is not caused by a large gradient. The Mac check's success with
+clipping on the 25-demo IDM may therefore come from the clip changing the early training path (it did act during
+warm-up there: loss at 1k 0.080 vs 0.0065), not from removing the cause. Fusion labels: x, y, z R² 0.79 / 0.95 / 0.84,
+gripper 54.6% (majority, from the failed IDM).
+
+| Stage (CPU, 100 scenes) | Raw IDM labels, clipped | fusion_i60 (labeller IDM diverged) | Paired test |
+|---|---|---|---|
+| Reached the cube | 37 | **87** | 52 vs 2, p = 2e-13 |
+| Grasped | **38** | 0 | 0 vs 38, p = 7e-12 |
+| Stable lift | **30** | 0 | 0 vs 30, p = 2e-9 |
+| Reached target | 2 | 0 | |
+| Success at end | **1** | **0** | |
+
+GPU (training-time) success at end: raw IDM labels 1, 1, 1 at 4k, 8k, 12k; fusion 0. Raw IDM labels, clipped vs
+session 29 (diverged): grasped 38 vs 0 (p = 7e-12), success 1 vs 0.
+
+Reading: with a working IDM, raw IDM labels at N = 25 grasp and lift the cube in about a third of the episodes but
+almost never deliver it (1 / 100; prediction 2, raw labels below 15 at N = 25, consistent so far, one seed). Fusion
+is still untested at N = 25: its motion labels take the policy to the cube in 87 episodes, but its gripper labels
+never close.
+
+## Second fix: LeakyReLU in the IDM (Mac check, 2026-11-30)
+
+A diagnostic of the labeller's case (20 demos) found a dying-ReLU collapse at about step 850 (loss 0.012 → 0.69,
+weight norm frozen afterwards; gradient norms 2–7 before it), which clipping does not remove. With LeakyReLU (slope
+0.01) and no clipping, seed 0, 60k steps, labels scored on the first 100 action-free demos:
+
+| IDM | Loss at 1k / 10k / 60k | x R² | y R² | z R² | Gripper (majority 55.0%) |
+|---|---|---|---|---|---|
+| Labeller's IDM, 20 demos | 0.0026 / 0.0001 / 0.0000 | −4.74 | −2.41 | −0.21 | 89.7% |
+| Raw-label IDM, 25 demos | 0.0026 / 0.0001 / 0.0000 | −0.15 | 0.60 | 0.72 | 88.0% |
+
+Neither collapsed; the gripper is well above the majority rate. Motion from the 20-demo IDM is worse than zero
+(fusion's motion comes from its image anchoring). Session 31 reruns N = 25, seed 0 with LeakyReLU in both IDMs; see
+the plan.

@@ -424,6 +424,22 @@
    "success_once": 0,
    "final_success": 0
   },
+  "N25cI": {
+   "approached": 37,
+   "ever_grasped": 38,
+   "stable_lift": 30,
+   "reached_target": 2,
+   "success_once": 1,
+   "final_success": 1
+  },
+  "N25cF": {
+   "approached": 87,
+   "ever_grasped": 0,
+   "stable_lift": 0,
+   "reached_target": 0,
+   "success_once": 0,
+   "final_success": 0
+  },
   "SC30U": {
    "approached": 77,
    "ever_grasped": 79,
@@ -6472,5 +6488,95 @@
   0,
   3,
   0.25
+ ],
+ "N25cF_vs_N25cI_approached": [
+  52,
+  2,
+  1.6497914145929826e-13
+ ],
+ "N25cF_vs_N25cI_ever_grasped": [
+  0,
+  38,
+  7.275957614183426e-12
+ ],
+ "N25cF_vs_N25cI_stable_lift": [
+  0,
+  30,
+  1.862645149230957e-09
+ ],
+ "N25cF_vs_N25cI_reached_target": [
+  0,
+  2,
+  0.5
+ ],
+ "N25cF_vs_N25cI_success_once": [
+  0,
+  1,
+  1.0
+ ],
+ "N25cF_vs_N25cI_final_success": [
+  0,
+  1,
+  1.0
+ ],
+ "N25cI_vs_N25I_approached": [
+  37,
+  0,
+  1.4551915228366852e-11
+ ],
+ "N25cI_vs_N25I_ever_grasped": [
+  38,
+  0,
+  7.275957614183426e-12
+ ],
+ "N25cI_vs_N25I_stable_lift": [
+  30,
+  0,
+  1.862645149230957e-09
+ ],
+ "N25cI_vs_N25I_reached_target": [
+  2,
+  0,
+  0.5
+ ],
+ "N25cI_vs_N25I_success_once": [
+  1,
+  0,
+  1.0
+ ],
+ "N25cI_vs_N25I_final_success": [
+  1,
+  0,
+  1.0
+ ],
+ "N25cF_vs_N25F_approached": [
+  15,
+  1,
+  0.000518798828125
+ ],
+ "N25cF_vs_N25F_ever_grasped": [
+  0,
+  0,
+  1.0
+ ],
+ "N25cF_vs_N25F_stable_lift": [
+  0,
+  0,
+  1.0
+ ],
+ "N25cF_vs_N25F_reached_target": [
+  0,
+  0,
+  1.0
+ ],
+ "N25cF_vs_N25F_success_once": [
+  0,
+  0,
+  1.0
+ ],
+ "N25cF_vs_N25F_final_success": [
+  0,
+  0,
+  1.0
  ]
 }

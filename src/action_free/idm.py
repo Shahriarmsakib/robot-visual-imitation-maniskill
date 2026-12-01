@@ -25,15 +25,21 @@ PAIR = (0, 1)
 class IDM(nn.Module):
     """Small CNN on a stack of k 128x128 RGB frames (3k channels) -> 3 xyz values + 1 gripper logit."""
 
-    def __init__(self, n_frames=2, width=32):
+    def __init__(self, n_frames=2, width=32, act="relu"):
         super().__init__()
+        # act="leaky": LeakyReLU(0.01) instead of ReLU, so units cannot switch off for good. Added after the 60k-step
+        # IDM collapsed to a constant output on 20-25 labelled demos (all hidden units dead during warm-up; see
+        # experiments/phase3_label_budget.md). Default "relu" reproduces every earlier IDM.
+        if act not in ("relu", "leaky"):
+            raise ValueError(f"act must be 'relu' or 'leaky', got {act!r}")
+        nl = (lambda: nn.LeakyReLU(0.01)) if act == "leaky" else nn.ReLU
 
         def block(i, o, k):
-            return nn.Sequential(nn.Conv2d(i, o, k, 2, k // 2), nn.GroupNorm(8, o), nn.ReLU())
+            return nn.Sequential(nn.Conv2d(i, o, k, 2, k // 2), nn.GroupNorm(8, o), nl())
 
         self.conv = nn.Sequential(block(3 * n_frames, width, 5), block(width, 2 * width, 3),
                                   block(2 * width, 4 * width, 3), block(4 * width, 4 * width, 3))
-        self.head = nn.Sequential(nn.Flatten(), nn.Linear(4 * width * 8 * 8, 256), nn.ReLU(), nn.Linear(256, 4))
+        self.head = nn.Sequential(nn.Flatten(), nn.Linear(4 * width * 8 * 8, 256), nl(), nn.Linear(256, 4))
 
     def forward(self, windows):
         """windows: uint8 or float (B, k, H, W, 3). Returns (xyz (B, 3), gripper logit (B,))."""
@@ -125,12 +131,13 @@ ARCHS = ("small", "impala")
 
 
 def train_idm(episodes, device, steps=3000, batch=64, lr=1e-3, seed=0, offsets=PAIR, log_every=0, arch="small",
-              schedule="constant", loss="mse", res=None, grad_clip=None):
+              schedule="constant", loss="mse", res=None, grad_clip=None, act="relu"):
     """Train an IDM on labelled episodes [(frames (T+1,H,W,3), actions (T,4)), ...]. Same step budget for every N.
 
     Defaults reproduce our original IDM. Morin et al.'s recipe: arch="impala", batch=128, lr=2e-4,
     schedule="warmup_linear", loss="smoothl1" (see the module docstring). res: input size of the IMPALA IDM
     (default: the frames' own size, 128; 64 = their Procgen resolution).
+    act: "leaky" uses LeakyReLU in the small IDM (default "relu"; not available for the IMPALA IDM).
     grad_clip: clip the global gradient norm to this value (default: none, as for every run before session 30; added
     after the 60k-step IDM diverged on N = 25 labelled demos, see experiments/phase3_label_budget.md).
     """
@@ -143,7 +150,7 @@ def train_idm(episodes, device, steps=3000, batch=64, lr=1e-3, seed=0, offsets=P
     if arch == "impala":
         model = ImpalaIDM(n_frames=len(offsets), size=res or pool.frames.shape[1]).to(device)
     else:
-        model = IDM(n_frames=len(offsets)).to(device)
+        model = IDM(n_frames=len(offsets), act=act).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=lr)
     if schedule == "warmup_linear":  # Morin et al.: 0.01*lr -> lr over 1,000 steps, then linear to 0 at the last step
         warm = min(1000, max(1, steps // 10))
@@ -172,7 +179,7 @@ def train_idm(episodes, device, steps=3000, batch=64, lr=1e-3, seed=0, offsets=P
     model.eval()
     return model, {"train_transitions": int(len(pool.actions)), "final_loss": float(loss_v.item()),
                    "offsets": list(offsets), "arch": arch, "batch": batch, "lr": lr, "schedule": schedule,
-                   "loss": loss, "grad_clip": grad_clip, "res": int(res or pool.frames.shape[1]) if arch == "impala" else None}
+                   "loss": loss, "grad_clip": grad_clip, "act": act, "res": int(res or pool.frames.shape[1]) if arch == "impala" else None}
 
 
 def label_quality(pred, true):

@@ -182,6 +182,7 @@ def main():
     ap.add_argument("--steps", type=int, default=3000, help="training steps of the IDM and both CNNs")
     ap.add_argument("--idm-steps", type=int, default=None, help="IDM steps only (default: --steps); CNNs keep --steps")
     ap.add_argument("--idm-schedule", default="constant", choices=["constant", "warmup_linear"])
+    ap.add_argument("--idm-act", default="relu", choices=["relu", "leaky"], help="IDM activation (default: relu)")
     ap.add_argument("--idm-grad-clip", type=float, default=None, help="clip the IDM's gradient norm (default: none)")
     ap.add_argument("--idm-offsets", type=int, nargs="+", default=[0, 1], help="IDM input frames (default: 0 1)")
     ap.add_argument("--max-free", type=int, default=None)
@@ -226,7 +227,7 @@ def main():
     # 3) models on demos 0-79
     offs = tuple(args.idm_offsets)
     idm, info = train_idm([(fr, a) for fr, a, _ in tr], dev, steps=args.idm_steps or args.steps, seed=args.seed,
-                          offsets=offs, schedule=args.idm_schedule, grad_clip=args.idm_grad_clip, log_every=5000 if (args.idm_steps or 0) > 5000 else 0)
+                          offsets=offs, schedule=args.idm_schedule, grad_clip=args.idm_grad_clip, act=args.idm_act, log_every=5000 if (args.idm_steps or 0) > 5000 else 0)
     print(f"IDM trained ({time.time() - t0:.0f}s), loss {info['final_loss']:.4f}", flush=True)
     pos_pred, ploss = train_pos(np.concatenate([fr for fr, _, _ in tr]), np.concatenate([p for _, _, p in tr]),
                                 dev, args.steps, seed=args.seed)

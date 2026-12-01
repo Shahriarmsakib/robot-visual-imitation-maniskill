@@ -25,8 +25,9 @@ failure analysis, 100 scenes, scene seed 10000, paired exact McNemar tests).
 |---|---|---|---|---|---|---|
 | 29 | second | 25 | 0 | `idm60k_wl` | `fusion_i60` | (IDM diverged, see outcome) |
 | 30 | second | 25 | 0 | `idm60k_wl` | `fusion_i60` | IDM gradient norm clipped to 1.0 |
-| next | – | 50 | 0 | `idm60k_wl` | `fusion_i60` | clipped |
-| then | – | 25, 50 | 1, 2 | same | same | clipped |
+| 31 | second | 25 | 0 | `idm60k_wl` | `fusion_i60` | IDM with LeakyReLU, no clipping (both conditions) |
+| next | – | 50 | 0 | `idm60k_wl` | `fusion_i60` | LeakyReLU |
+| then | – | 25, 50 | 1, 2 | same | same | LeakyReLU |
 
 About 5 GPU-hours per session, six sessions. A policy trained on the N labelled demos alone (no action-free data)
 is a possible later reference if compute allows.
@@ -69,3 +70,52 @@ so this is stated as a difference in recipe between N < 100 and N = 100.
 
 Session 30: rerun of session 29 with clipping (second account), same conditions, labels and evaluation. Predictions
 1–3 above apply unchanged.
+
+## Outcome (session 30, N = 25, seed 0, clipped, 2026-11-30)
+
+Ran as designed (second account, `knusaibahafiz/phase3-n25clip-s30`, code d9c15c9). Results:
+[`results/action_free/label_budget/README.md`](../results/action_free/label_budget/README.md#session-30-rerun-with-the-idms-gradient-norm-clipped-to-10-seed-0).
+
+- Raw-label IDM (25 demos, clipped): trained (x, y, z R² 0.33 / 0.79 / 0.83, gripper 85.9%). Policy: grasped 38,
+  stable lift 30, **success at end 1 / 100**.
+- Labeller IDM (20 demos, clipped): **diverged exactly as in session 29** (same logged loss at every step), so
+  `fusion_i60` again had constant gripper labels: reached the cube 87, grasped 0, **success 0 / 100**.
+
+Predictions: 2 (raw IDM labels below 15 at N = 25) consistent so far (1 / 100, one seed); 1 and 3 still not tested.
+
+## Diagnosis and second fix (decided 2026-11-30, after session 30)
+
+A step-by-step diagnostic of the labeller's case on the Mac (same 20 demos, same recipe, no clipping; loss, gradient
+norm, Adam state and weight norm every 100 steps) shows the collapse is a **dying-ReLU failure**, not a gradient
+spike: the loss falls to 0.012 by step 800, then between steps 800 and 900 (learning rate still warming up,
+8e-4 → 9e-4) jumps to 0.69, after which the weight norm is frozen (25.78 from step 1,000 to 12,000), Adam's
+second-moment estimate decays towards zero and the output is constant. Gradient norms before the collapse were
+2–7, so clipping at 1.0 changes the training path but does not remove the failure mode; on Kaggle it happened not to
+change the labeller's path at all.
+
+Fix: the small IDM gets an optional LeakyReLU (slope 0.01) in place of ReLU (`--act leaky`, `LABELLER_IDM_ACT=leaky`),
+so units cannot switch off for good; no clipping. Every label-budget session (N = 25 and 50) uses it for both the
+raw-label IDM and the labeller's IDM; N = 100 results keep ReLU (they did not collapse) and this is stated as a
+recipe difference.
+
+Mac check (2026-11-30, seed 0, 60k steps, LeakyReLU, no clipping; labels scored on the first 100 action-free demos):
+
+| IDM | Loss at 1k / 10k / 60k | x R² | y R² | z R² | Gripper (majority 55.0%) |
+|---|---|---|---|---|---|
+| Labeller's IDM, 20 demos (ReLU: collapsed at step ~850, gripper = majority) | 0.0026 / 0.0001 / 0.0000 | −4.74 | −2.41 | −0.21 | **89.7%** |
+| Raw-label IDM, 25 demos | 0.0026 / 0.0001 / 0.0000 | −0.15 | 0.60 | 0.72 | **88.0%** |
+| (Raw-label IDM, 25 demos, ReLU + clip 1.0, session 30) | – | 0.31 | 0.79 | 0.85 | 85.9% |
+
+Neither run collapsed. The gripper, which is what the fusion labeller takes from the IDM, is now well above the
+majority rate in both. The 20-demo IDM's motion output is worse than predicting zero (negative R²), so at this budget
+fusion's motion has to come from its image anchoring (as in sessions 29–30, where fusion's motion R² stayed
+0.77–0.95 with a constant IDM). With 25 demos, LeakyReLU gives worse motion labels than the clipped ReLU IDM of
+session 30 (x R² −0.15 vs 0.31), with a similar gripper.
+
+## Session 31 (plan written 2026-11-30, before the run)
+
+Same as session 30 except that both IDMs use LeakyReLU and no clipping: GPU 0 raw labels (`n25l_idm60k_wl`,
+`--act leaky`), GPU 1 fusion (`n25l_fusion_i60`, `LABELLER_IDM_ACT=leaky`). Both conditions use the same IDM
+recipe, so the comparison is paired as designed. Because the leaky raw-label IDM has worse x labels than the
+clipped one, fusion is also compared with session 30's clipped raw-label policy (1 / 100) on the same 100 scenes, so
+that a fusion advantage cannot come only from a weaker raw-label IDM. Predictions 1–3 apply unchanged.
