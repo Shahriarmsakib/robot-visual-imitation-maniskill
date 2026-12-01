@@ -8,6 +8,7 @@ script from that folder with the repo's Python. Output: `paper/figures/*.pdf` (v
 |---|---|---|
 | `fig_success` | `fig_success.py` | CPU success at end, N = 100, seeds 0–2 (`results/action_free/noise_sweep/paired_tests.json`) |
 | `fig_stages` | `fig_stages.py` | same file, stage counts (grasped → success), mean and seed range |
+| `fig_trajectories` | `fig_trajectories.py` (run from the repo root; needs local labels) | labels of session 25 (`runs/kaggle_s25/labels/`), rollout time series (`results/action_free/*/failure_analysis/metrics/timeseries_*.npz`) |
 | `fig_error_metrics` | `error_metrics.py` (needs local labels), then `fig_error_metrics.py` | `results/action_free/error_metrics/error_metrics.json` |
 
 Colours are fixed per condition across all figures: true labels near-black, anchored labels (ours) blue, raw IDM
@@ -45,3 +46,11 @@ Checked for colour-vision deficiency (see `style.py`).
   training seeds). (a) Per-step R² (mean over x, y, z). (b) RMSE of the displacement summed over 10 steps. (c) Spearman
   rank correlation between success and the summed-displacement error, by horizon; band: 95% bootstrap interval (all
   sets); dashed: the 14 sets with true gripper labels.
+- `fig_trajectories`: (a) Gripper displacement commanded by the labels of one action-free demo (cumulative sum of
+  the x, y, z actions; 1 action unit = 10 cm), true vs raw IDM vs anchored labels (seed 0, the files the policies
+  were trained on). Demo chosen by rule: median raw-IDM end-point error over the 900 demos (demo 478: IDM 9.7 cm,
+  anchored 5.2 cm; medians over all demos 9.7 and 2.3 cm). The IDM labels lag in the final carrying move and command
+  about half the true x displacement. (b) Cube-to-goal distance during the test episodes, median and interquartile
+  range over 300 episodes (three training seeds × 100 scenes; log scale). Median final distance: true labels 1.0 cm,
+  anchored 1.5 cm, shrunk ×0.7 4.3 cm, IDM 4.7 cm: policies trained on IDM labels carry the cube most of the way and
+  stop short of the 2.5 cm goal tolerance, as with shrunk true actions.
