@@ -143,3 +143,49 @@ below N = 100 (fusion 64 / 86 / 78, raw 17 / 24 / 31 at seeds 0–2). The fusion
 delivers the cube in only 16 episodes. Two things are weaker than at N = 100: fusion's gripper labels (83.9% vs 98%)
 and its x labels (R² 0.68; 0.79 in session 30 with a constant IDM, so a poor but non-constant IDM pulls fusion's
 motion slightly down at this budget).
+
+## Sessions 32 and 33: N = 50 (seed 0) and N = 25 (seed 1), LeakyReLU in both IDMs
+
+Code `7457f4e`, 2026-12-01, same recipe as session 31. Session 32: main account,
+`shahriarmsakib/phase3-n50leaky-s32`, N = 50 seed 0 (labeller: 40 demos train, 10 calibrate). Session 33: second
+account, `knusaibahafiz/phase3-n25leaky-seed1-s33`, N = 25 seed 1. Kernel logs: `runs/session32_kernel_summary.txt`,
+`runs/session33_kernel_summary.txt`; labels: `labels/s32/`, `labels/s33/`. All four IDMs trained (loss 0.0000 at 60k,
+no collapse).
+
+Label quality on the 900 action-free demos:
+
+| Labels | x R² | y R² | z R² | Gripper (majority 54.6%) |
+|---|---|---|---|---|
+| N = 50, seed 0: raw IDM | 0.41 | 0.80 | 0.89 | 94.1% |
+| N = 50, seed 0: anchored (`fusion_i60`) | 0.80 | 0.88 | 0.92 | 92.9% |
+| N = 25, seed 1: raw IDM | −0.02 | 0.64 | 0.76 | 91.2% |
+| N = 25, seed 1: anchored | 0.61 | 0.90 | 0.90 | 92.1% |
+
+CPU failure analysis (100 test scenes, scene seed 10000), paired exact tests:
+
+| Stage | N = 50 s0 raw | N = 50 s0 anchored | paired | N = 25 s1 raw | N = 25 s1 anchored | paired |
+|---|---|---|---|---|---|---|
+| Reached the cube | 73 | 92 | 21 vs 2, p = 7e-5 | 48 | 77 | 31 vs 2, p = 1e-7 |
+| Grasped | 78 | 92 | 16 vs 2, p = 0.001 | 48 | 76 | 30 vs 2, p = 2e-7 |
+| Stable lift | 56 | 88 | 33 vs 1, p = 4e-9 | 35 | 68 | 35 vs 2, p = 1e-8 |
+| Reached target | 9 | 69 | 60 vs 0, p = 2e-18 | 6 | 38 | 32 vs 0, p = 5e-10 |
+| **Success at end** | **6** | **59** | 53 vs 0, p = 2e-16 | **2** | **18** | 18 vs 2, p = 4e-4 |
+
+GPU (training-time) success at end at 4k / 8k / 12k: N = 50 raw 2 / 2 / 2, anchored 14 / 28 / 26; N = 25 seed 1 raw
+1 / 1 / 2, anchored 13 / 16 / 13.
+
+Comparisons across N (seed 0, same test scenes): anchored labels at N = 50 vs N = 100: 59 vs 64 (paired 14 vs 19,
+p = 0.49); raw IDM labels at N = 50 vs N = 100: 6 vs 17 (2 vs 13, p = 0.007); anchored N = 50 vs N = 25: 59 vs 12
+(48 vs 1, p = 2e-13).
+
+Reading: at N = 50 anchored labels keep almost all of their N = 100 success (seed 0: 59 vs 64), while raw IDM labels
+lose most of theirs (6 vs 17). At N = 25 anchored labels beat raw labels at both seeds so far (12 vs 1, 18 vs 2) but
+stay low. One seed at N = 50, two at N = 25.
+
+## Summary so far (CPU success at end, LeakyReLU IDMs below N = 100)
+
+| N | Seed | Raw IDM labels | Anchored labels | True labels (any N) |
+|---|---|---|---|---|
+| 100 | 0 / 1 / 2 | 17 / 24 / 31 | 64 / 86 / 78 | 95 / 97 / 96 |
+| 50 | 0 | 6 | 59 | |
+| 25 | 0 / 1 | 1 / 2 | 12 / 18 | |

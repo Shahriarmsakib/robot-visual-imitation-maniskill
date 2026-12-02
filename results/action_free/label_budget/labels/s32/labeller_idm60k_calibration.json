@@ -1,0 +1,47 @@
+{
+ "finger_opening_err_sd_heldout": 0.011228286321166289,
+ "grip_map_fit_acc_recorded": 1.0,
+ "idm_slope_heldout": [
+  0.4304561227272648,
+  0.8409316705248036,
+  0.9593858232558384
+ ],
+ "pos_cnn_err_var": [
+  6.946811211081959e-05,
+  2.2020017070219745e-05,
+  8.983867308909732e-05
+ ],
+ "idm_motion_err_var": [
+  4.281690943599021e-06,
+  8.879686368734326e-07,
+  3.2947094867218193e-06
+ ],
+ "pos_to_action_fit_r2": [
+  0.9978086802896482,
+  0.9996807632256502,
+  0.9997205623145069
+ ],
+ "action_to_motion_fit_r2": [
+  0.9979629941945534,
+  0.9997284821639619,
+  0.9997360612658737
+ ],
+ "idm_train": {
+  "train_transitions": 3044,
+  "final_loss": 4.1846242027077096e-08,
+  "offsets": [
+   0,
+   1,
+   2
+  ],
+  "arch": "small",
+  "batch": 64,
+  "lr": 0.001,
+  "schedule": "warmup_linear",
+  "loss": "mse",
+  "grad_clip": null,
+  "act": "leaky",
+  "res": null
+ },
+ "pos_cnn_final_loss": 0.0012614767765626311
+}

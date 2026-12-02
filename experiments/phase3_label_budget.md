@@ -28,7 +28,8 @@ failure analysis, 100 scenes, scene seed 10000, paired exact McNemar tests).
 | 31 | second | 25 | 0 | `idm60k_wl` | `fusion_i60` | IDM with LeakyReLU, no clipping (both conditions) |
 | 32 | main | 50 | 0 | `idm60k_wl` | `fusion_i60` | LeakyReLU |
 | 33 | second | 25 | 1 | `idm60k_wl` | `fusion_i60` | LeakyReLU |
-| then | – | 25 (seed 2), 50 (seeds 1, 2) | | same | same | LeakyReLU |
+| 34 | main | 25 | 2 | `idm60k_wl` | `fusion_i60` | LeakyReLU; launched with 3.5 GPU-hours of weekly quota left (~4.7 h needed) |
+| next | – | 50 | 1, 2 | same | same | LeakyReLU (after the weekly quota reset) |
 
 About 5 GPU-hours per session, six sessions. A policy trained on the N labelled demos alone (no action-free data)
 is a possible later reference if compute allows.
@@ -140,3 +141,19 @@ keep the mean below 15, the method's range is stated as N ≥ 50, as written bef
 Next (decided 2026-12-01): sessions 32 (N = 50, seed 0, main account) and 33 (N = 25, seed 1, second account) run in
 parallel with the session 31 recipe (LeakyReLU in both IDMs, no clipping); no further change to the recipe for the
 remaining label-budget sessions.
+
+## Outcome (sessions 32 and 33, 2026-12-01)
+
+Ran as designed (code 7457f4e). Results:
+[`results/action_free/label_budget/README.md`](../results/action_free/label_budget/README.md#sessions-32-and-33-n--50-seed-0-and-n--25-seed-1-leakyrelu-in-both-idms).
+
+CPU success at end: **N = 50, seed 0: raw 6, anchored 59** (paired 53 vs 0, p = 2e-16). **N = 25, seed 1: raw 2,
+anchored 18** (18 vs 2, p = 4e-4). All four IDMs trained.
+
+1. Held at every run so far (N = 50 seed 0; N = 25 seeds 0, 1).
+2. Consistent: raw labels at N = 25 average 1.5 (two seeds), below 15.
+3. N = 50: the seed-0 advantage is 53, far above 15 (needs seeds 1 and 2). N = 25: advantages 11 and 16, mean 13.5,
+   just below 15 (needs seed 2).
+
+Fallback clause: fusion at N = 25 averages 15 over two seeds (12, 18), at the bar of 15; seed 2 decides. Remaining:
+N = 25 seed 2, N = 50 seeds 1 and 2.

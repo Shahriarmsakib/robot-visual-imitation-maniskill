@@ -1,0 +1,56 @@
+{
+  "h5": "data/action_free/conversion/trajectory.rgb.pd_ee_delta_pos.physx_cpu.h5",
+  "h5_sha256": "1b7ccfdacddc1109438110fdc4cff54c5e7d0334dbe946b1036026c47c5ba8fb",
+  "device": "cuda",
+  "steps": 60000,
+  "offsets": [
+    0,
+    1,
+    2
+  ],
+  "arch": "small",
+  "batch": 64,
+  "lr": 0.001,
+  "schedule": "warmup_linear",
+  "loss": "mse",
+  "res": null,
+  "name": "noise_n25l_idm60k_wl",
+  "labelled_pool": [
+    0,
+    99
+  ],
+  "action_free_pool": [
+    100,
+    999
+  ],
+  "action_free_transitions": 70256,
+  "by_n": {
+    "25": {
+      "x_r2": {
+        "mean": -0.018553495407104492,
+        "std": 0.0,
+        "n_seeds": 1
+      },
+      "y_r2": {
+        "mean": 0.637519121170044,
+        "std": 0.0,
+        "n_seeds": 1
+      },
+      "z_r2": {
+        "mean": 0.7555702328681946,
+        "std": 0.0,
+        "n_seeds": 1
+      },
+      "xyz_mae": {
+        "mean": 0.03648221492767334,
+        "std": 0.0,
+        "n_seeds": 1
+      },
+      "gripper_acc": {
+        "mean": 0.911637440218629,
+        "std": 0.0,
+        "n_seeds": 1
+      }
+    }
+  }
+}
