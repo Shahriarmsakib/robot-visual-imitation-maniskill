@@ -29,7 +29,8 @@ failure analysis, 100 scenes, scene seed 10000, paired exact McNemar tests).
 | 32 | main | 50 | 0 | `idm60k_wl` | `fusion_i60` | LeakyReLU |
 | 33 | second | 25 | 1 | `idm60k_wl` | `fusion_i60` | LeakyReLU |
 | 34 | main | 25 | 2 | `idm60k_wl` | `fusion_i60` | LeakyReLU; launched with 3.5 GPU-hours of weekly quota left (~4.7 h needed) |
-| next | – | 50 | 1, 2 | same | same | LeakyReLU (after the weekly quota reset) |
+| 35 | third | 50 | 1 | `idm60k_wl` | `fusion_i60` | LeakyReLU |
+| 36 | third | 50 | 2 | `idm60k_wl` | `fusion_i60` | LeakyReLU |
 
 About 5 GPU-hours per session, six sessions. A policy trained on the N labelled demos alone (no action-free data)
 is a possible later reference if compute allows.
