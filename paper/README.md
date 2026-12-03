@@ -11,6 +11,7 @@ script from that folder with the repo's Python. Output: `paper/figures/*.pdf` (v
 | `fig_trajectories` | `fig_trajectories.py` (run from the repo root; needs local labels) | labels of session 25 (`runs/kaggle_s25/labels/`), rollout time series (`results/action_free/*/failure_analysis/metrics/timeseries_*.npz`) |
 | `fig_error_metrics` | `error_metrics.py` (needs local labels), then `fig_error_metrics.py` | `results/action_free/error_metrics/error_metrics.json` |
 | `fig_label_budget` | `fig_label_budget.py` | CPU success at end at N = 25, 50, 100, seeds 0–2 (`results/action_free/noise_sweep/paired_tests.json`) |
+| `tables/predictions.tex` | `scripts/paper_tables/predictions.py` (data in the script, from `experiments/phase3_*.md`) | every prediction written before its runs and its outcome; also writes `predictions_preview.png` (approximate, for checking without LaTeX). Update the PullCube row after session 37. |
 
 Colours are fixed per condition across all figures: true labels near-black, anchored labels (ours) blue, raw IDM
 labels orange, random noise teal, structured errors (shrinkage, persistent noise) amber, reference conditions grey.
@@ -60,3 +61,8 @@ Checked for colour-vision deficiency (see `style.py`).
   numbers: mean advantage of anchored over raw IDM labels (paired exact tests, p ≤ 0.001 at each of the nine
   N-seed pairs). Dashed: true labels on all 1000 demos. Below N = 100 the IDMs use LeakyReLU instead of ReLU, because
   the ReLU IDM failed to train on 25 demos.
+
+## Optional later
+
+- Predictions as a dot chart (one row per numerical prediction: tick at the bar, dot at the observed value, seed
+  range as a bracket). Only the numerical predictions fit on one axis; the table stays the main version.
