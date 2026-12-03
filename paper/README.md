@@ -10,6 +10,7 @@ script from that folder with the repo's Python. Output: `paper/figures/*.pdf` (v
 | `fig_stages` | `fig_stages.py` | same file, stage counts (grasped → success), mean and seed range |
 | `fig_trajectories` | `fig_trajectories.py` (run from the repo root; needs local labels) | labels of session 25 (`runs/kaggle_s25/labels/`), rollout time series (`results/action_free/*/failure_analysis/metrics/timeseries_*.npz`) |
 | `fig_error_metrics` | `error_metrics.py` (needs local labels), then `fig_error_metrics.py` | `results/action_free/error_metrics/error_metrics.json` |
+| `fig_label_budget` | `fig_label_budget.py` | CPU success at end at N = 25, 50, 100, seeds 0–2 (`results/action_free/noise_sweep/paired_tests.json`) |
 
 Colours are fixed per condition across all figures: true labels near-black, anchored labels (ours) blue, raw IDM
 labels orange, random noise teal, structured errors (shrinkage, persistent noise) amber, reference conditions grey.
@@ -54,3 +55,8 @@ Checked for colour-vision deficiency (see `style.py`).
   range over 300 episodes (three training seeds × 100 scenes; log scale). Median final distance: true labels 1.0 cm,
   anchored 1.5 cm, shrunk ×0.7 4.3 cm, IDM 4.7 cm: policies trained on IDM labels carry the cube most of the way and
   stop short of the 2.5 cm goal tolerance, as with shrunk true actions.
+- `fig_label_budget`: Task success (100 test scenes, CPU simulation) against the number of labelled demos N (drawn from
+  demos 0–99), plus the same 900 action-free demos labelled by each method. Line: mean of three training seeds; open dots: seeds;
+  numbers: mean advantage of anchored over raw IDM labels (paired exact tests, p ≤ 0.001 at each of the nine
+  N-seed pairs). Dashed: true labels on all 1000 demos. Below N = 100 the IDMs use LeakyReLU instead of ReLU, because
+  the ReLU IDM failed to train on 25 demos.
