@@ -1,7 +1,8 @@
 """Shared look for every paper figure: one colour per condition (fixed across figures), Arial, IEEE column widths.
 
-Palette checked for colour-vision deficiency (OKLab, Machado 2009): every pair of the five condition colours stays
->= 9 apart (x100) under protan, deutan and tritan simulation and >= 17 apart for normal vision.
+Palette (indigo / copper / teal / ochre / ink, chosen 2026-12-02) checked for colour-vision deficiency (OKLab,
+Machado 2009): every pair of the five condition colours stays >= 10 apart (x100) under protan, deutan and tritan
+simulation and >= 19 apart for normal vision; grey-print lightness 15 / 31 / 46 / 53 / 70.
 """
 import json
 from pathlib import Path
@@ -16,11 +17,11 @@ FULL = 7.16    # IEEE double column
 
 INK, INK2, MUTED, GRID = "#1f1f1d", "#55544f", "#8a8981", "#ebeae6"
 C = {
-    "true": "#3d3d3a",      # true labels (upper bound)
-    "fusion": "#2a78d6",    # position-anchored labels (ours)
-    "idm": "#eb6834",       # raw IDM pseudo-labels
-    "random": "#1baf7a",    # unstructured (i.i.d.) noise
-    "struct": "#e8b22e",    # structured errors: shrinkage, persistent noise
+    "true": "#262626",      # true labels (upper bound): near-black ink
+    "fusion": "#3b4ba8",    # position-anchored labels (ours): indigo
+    "idm": "#b5683e",       # raw IDM pseudo-labels: burnt copper (toned)
+    "random": "#3d9c8c",    # unstructured (i.i.d.) noise: muted teal
+    "struct": "#d1b259",    # structured errors (shrinkage, persistent noise): ochre (toned)
     "other": "#c9c8c1",     # reference conditions shown with an axis label (labelled only, undertrained IDM)
 }
 

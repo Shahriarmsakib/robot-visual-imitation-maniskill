@@ -11,6 +11,7 @@ script from that folder with the repo's Python. Output: `paper/figures/*.pdf` (v
 | `fig_trajectories` | `fig_trajectories.py` (run from the repo root; needs local labels) | labels of session 25 (`runs/kaggle_s25/labels/`), rollout time series (`results/action_free/*/failure_analysis/metrics/timeseries_*.npz`) |
 | `fig_error_metrics` | `error_metrics.py` (needs local labels), then `fig_error_metrics.py` | `results/action_free/error_metrics/error_metrics.json` |
 | `fig_label_budget` | `fig_label_budget.py` | CPU success at end at N = 25, 50, 100, seeds 0–2 (`results/action_free/noise_sweep/paired_tests.json`) |
+| `fig_method` | `fig_method.py` (run from the repo root; needs the local h5 and the Mac labeller files) | page-1 overview: real frames, the seed-0 labeller's IDM / position CNN / fused labels on demo traj_478, mean success from `paired_tests.json` |
 | `tables/predictions.tex` | `scripts/paper_tables/predictions.py` (data in the script, from `experiments/phase3_*.md`) | every prediction written before its runs and its outcome; also writes `predictions_preview.png` (approximate, for checking without LaTeX). Update the PullCube row after session 37. |
 
 Colours are fixed per condition across all figures: true labels near-black, anchored labels (ours) blue, raw IDM
@@ -61,6 +62,21 @@ Checked for colour-vision deficiency (see `style.py`).
   numbers: mean advantage of anchored over raw IDM labels (paired exact tests, p ≤ 0.001 at each of the nine
   N-seed pairs). Dashed: true labels on all 1000 demos. Below N = 100 the IDMs use LeakyReLU instead of ReLU, because
   the ReLU IDM failed to train on 25 demos.
+
+- `fig_method`: Overview. (a) 100 labelled demos (frames and actions) and 900 action-free demos (frames only).
+  (b) Raw labels come from an inverse dynamics model (IDM) that predicts each action from two consecutive frames;
+  anchored labels fuse the IDM's motion with the gripper position a CNN reads from each frame (Kalman / RTS smoother).
+  (c) The gripper path implied by each label set on one action-free demo, seen from above: small per-step IDM errors
+  add up to an 8 cm miss at the end, while the anchored path stays within 2 cm of the true one (demo chosen by its
+  median raw-IDM end-point error). (d) Success of the ACT policy trained on each label set, 100 test scenes, mean of
+  three seeds.
+
+## Palette
+
+Indigo #3b4ba8 (anchored, ours), copper #b5683e (raw IDM), teal #3d9c8c (random noise), ochre #d1b259 (structured
+errors), ink #262626 (true labels), grey #c9c8c1 (references); set once in `scripts/paper_figs/style.py`. Chosen
+2026-12-02 to replace a generic chart palette; colour-blind check (OKLab, Machado 2009) worst pair 10.1, distinct in
+grey print.
 
 ## Optional later
 
