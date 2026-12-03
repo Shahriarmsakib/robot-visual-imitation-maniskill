@@ -87,3 +87,34 @@ Next sessions: not decided yet. The planned follow-up (sessions 38–40: `fusion
 for anchoring to recover; with raw IDM labels level with the upper bound there is little to recover, so the design is
 revisited with the user before more GPU time is spent.
 
+## Follow-up: seeds 1 and 2, and anchored labels (plan and prediction written 2026-12-03, before these runs)
+
+Decided with the user after session 37: PullCube becomes the paper's second task, reported as a **boundary
+condition** (short episodes, accurate IDM labels) rather than as a second test of anchoring. Same settings as
+session 37 (`TASK=PullCube-v1 DEMO_TYPE=rl MAX_STEPS=50`, N = 100, 12k steps, CPU failure analysis, 100 scenes, scene
+seed 10000). `fusion_i60` = the anchored labeller with the 60k IDM (ReLU, as on PickCube at N = 100).
+
+| Session | Account | GPU 0 | GPU 1 | When |
+|---|---|---|---|---|
+| 38 | third | `pl_upper`, seed 1 | `pl_idm60k_wl`, seed 1 | now |
+| 39 | third | `pl_upper`, seed 2 | `pl_idm60k_wl`, seed 2 | now |
+| 40 | third | `pl_fusion_i60_s0` (seed 0) | `pl_fusion_i60_s1` (seed 1) | now (after 38–39 if Kaggle queues it) |
+| 41 | main or second | `pl_fusion_i60`, seed 2 | – | after the quota reset on 2026-12-05 |
+
+Session 40 runs two seeds of one condition in one kernel (`SEED=0 SEED2=1`: the runner's TAG2 uses `SEED2`). Mac smoke
+test (2026-12-03, 60 steps): two labellers (seeds 0 and 1) and two runs, separate splits and outputs, exit 0.
+Estimated GPU time: sessions 38 and 39 about 4.2 h each (as session 37), session 40 about 5 h; about 13.5 h of the
+third account's remaining ~16 h.
+
+Prediction:
+4. **Raw IDM labels stay level with true labels**: on the three-seed mean, raw IDM labels are within 10 episodes of
+   the upper bound (session 37: 79 vs 83).
+5. **Anchoring is safe where raw labels already work**: on the three-seed mean, `fusion_i60` is no more than 10
+   episodes below raw IDM labels. Pushing gave less exact position-rebuilt labels (PushCube R² 0.94 / 0.86 / 0.83,
+   because the cube resists the gripper), so a small loss is possible (on PullCube's labelled demos the position-to-action fit is better, R² 0.98 / 0.95 /
+   0.97, Mac smoke test 2026-12-03); more than 10 below means anchoring can cost
+   success when raw labels are already good, and the paper says so.
+
+Seed spread with mildly noisy labels has been up to ~22 episodes on PickCube, so both are read on the three-seed
+means and per-seed paired tests.
+

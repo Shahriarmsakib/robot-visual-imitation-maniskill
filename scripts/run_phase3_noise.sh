@@ -25,6 +25,7 @@ set -euo pipefail
 
 N="${N:-100}"
 SEED="${SEED:-0}"
+SEED2="${SEED2:-$SEED}"  # seed of TAG2 (default: same as TAG1); lets one session run two seeds of one condition
 NOISE_SEED="${NOISE_SEED:-0}"
 DEMO_COUNT="${DEMO_COUNT:-1000}"
 MAX_FREE="${MAX_FREE:-}"
@@ -150,7 +151,9 @@ train() {  # $1 tag, $2 gpu, $3 episodes
 
 stamp "labels and datasets: $TAG1 [$ARGS1]${TAG2:+, $TAG2 [$ARGS2]}"
 NE1=$(build "$TAG1" "$ARGS1")
-[ -n "$TAG2" ] && NE2=$(build "$TAG2" "$ARGS2")
+[ -n "$TAG2" ] && NE2=$(SEED="$SEED2"; SPLIT="$OUT/splits/N${N}_seed${SEED2}.json"
+  python -c "from src.action_free.data import save_split; save_split('$SPLIT', $N, $SEED2)" >&2
+  build "$TAG2" "$ARGS2")
 
 # The loader resizes frames on access (keeps two 1,000-demo runs within the machine's RAM); stop here if that
 # ever differs from the old up-front resize on this machine's torch build.
@@ -168,10 +171,10 @@ if command -v nvidia-smi >/dev/null; then
 fi
 export PYTHONUNBUFFERED=1  # a crashed run's log keeps its last lines
 
-stamp "training: $TAG1 ($NE1 episodes) on GPU 0${TAG2:+, $TAG2 ($NE2 episodes) on GPU 1}, $ITERS steps each"
+stamp "training: $TAG1 seed $SEED ($NE1 episodes) on GPU 0${TAG2:+, $TAG2 seed $SEED2 ($NE2 episodes) on GPU 1}, $ITERS steps each"
 set +e
 train "$TAG1" 0 "$NE1" & P1=$!
-[ -n "$TAG2" ] && { train "$TAG2" 1 "$NE2" & P2=$!; }
+[ -n "$TAG2" ] && { ( SEED="$SEED2"; train "$TAG2" 1 "$NE2" ) & P2=$!; }
 wait $P1; R1=$?
 R2=0; [ -n "$TAG2" ] && { wait $P2; R2=$?; }
 set -e
