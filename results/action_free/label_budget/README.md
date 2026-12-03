@@ -182,10 +182,63 @@ Reading: at N = 50 anchored labels keep almost all of their N = 100 success (see
 lose most of theirs (6 vs 17). At N = 25 anchored labels beat raw labels at both seeds so far (12 vs 1, 18 vs 2) but
 stay low. One seed at N = 50, two at N = 25.
 
-## Summary so far (CPU success at end, LeakyReLU IDMs below N = 100)
+## Sessions 34, 35 and 36: N = 25 (seed 2) and N = 50 (seeds 1 and 2), LeakyReLU in both IDMs
 
-| N | Seed | Raw IDM labels | Anchored labels | True labels (any N) |
+Same recipe as sessions 31–33. Session 34: main account, `shahriarmsakib/phase3-n25leaky-seed2-s34`, code `fee1a22`
+(finished in 4.3 h although the account had 3.5 GPU-hours left). Sessions 35 and 36: third account,
+`snigdhashahriar/phase3-n50leaky-seed1-s35` and `…-seed2-s36`, code `76609b1`. Kernel logs:
+`runs/session34_kernel_summary.txt` to `runs/session36_kernel_summary.txt`; labels: `labels/s34/` to `labels/s36/`.
+All six IDMs trained (final loss below 1e-6, no collapse).
+
+Label quality on the 900 action-free demos:
+
+| Labels | x R² | y R² | z R² | Gripper (majority 54.6%) |
 |---|---|---|---|---|
-| 100 | 0 / 1 / 2 | 17 / 24 / 31 | 64 / 86 / 78 | 95 / 97 / 96 |
-| 50 | 0 | 6 | 59 | |
-| 25 | 0 / 1 | 1 / 2 | 12 / 18 | |
+| N = 25, seed 2: raw IDM | 0.14 | 0.69 | 0.84 | 92.9% |
+| N = 25, seed 2: anchored | 0.56 | 0.78 | 0.86 | 85.3% |
+| N = 50, seed 1: raw IDM | 0.53 | 0.85 | 0.90 | 95.8% |
+| N = 50, seed 1: anchored | 0.88 | 0.95 | 0.96 | 91.7% |
+| N = 50, seed 2: raw IDM | 0.53 | 0.84 | 0.91 | 94.4% |
+| N = 50, seed 2: anchored | 0.87 | 0.94 | 0.95 | 94.1% |
+
+CPU failure analysis (100 test scenes, scene seed 10000), raw / anchored and paired exact tests (anchored only vs raw
+only):
+
+| Stage | N = 25 s2 | paired | N = 50 s1 | paired | N = 50 s2 | paired |
+|---|---|---|---|---|---|---|
+| Reached the cube | 90 / 86 | 5 vs 9, p = 0.42 | 84 / 94 | 12 vs 2, p = 0.01 | 81 / 99 | 18 vs 0, p = 8e-6 |
+| Grasped | 95 / 84 | 4 vs 15, p = 0.02 | 88 / 91 | 8 vs 5, p = 0.58 | 89 / 100 | 11 vs 0, p = 0.001 |
+| Stable lift | 76 / 78 | 14 vs 12, p = 0.85 | 64 / 83 | 24 vs 5, p = 5e-4 | 67 / 89 | 24 vs 2, p = 1e-5 |
+| Reached target | 11 / 37 | 29 vs 3, p = 3e-6 | 23 / 70 | 47 vs 0, p = 1e-14 | 22 / 73 | 51 vs 0, p = 9e-16 |
+| **Success at end** | **7 / 28** | 22 vs 1, p = 6e-6 | **13 / 54** | 41 vs 0, p = 9e-13 | **12 / 60** | 48 vs 0, p = 7e-15 |
+
+GPU (training-time) success at end at 4k / 8k / 12k: N = 25 seed 2 raw 4 / 2 / 3, anchored 9 / 8 / 11; N = 50 seed 1
+raw 6 / 4 / 4, anchored 23 / 28 / 18; N = 50 seed 2 raw 3 / 7 / 8, anchored 18 / 20 / 24.
+
+At N = 25 seed 2 the raw-label policy grasped more often than the anchored one (95 vs 84, p = 0.02). The anchored
+gripper labels come from the labeller's own IDM, which trains on 20 demos instead of 25 and reached 85.3% gripper
+accuracy here against 92.9% for the raw-label IDM. The anchored policy still finished far more episodes (28 vs 7).
+
+Comparisons across N (same seed, same test scenes), success at end:
+
+| Comparison | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| Anchored, N = 100 vs N = 50 | 64 vs 59 (19 vs 14, p = 0.49) | 86 vs 54 (36 vs 4, p = 2e-7) | 78 vs 60 (23 vs 5, p = 9e-4) |
+| Raw IDM, N = 100 vs N = 50 | 17 vs 6 (13 vs 2, p = 0.007) | 24 vs 13 (14 vs 3, p = 0.01) | 31 vs 12 (24 vs 5, p = 5e-4) |
+| Anchored, N = 50 vs N = 25 | 59 vs 12 (48 vs 1, p = 2e-13) | 54 vs 18 (40 vs 4, p = 2e-8) | 60 vs 28 (33 vs 1, p = 4e-9) |
+
+Reading: with three seeds at each N, anchored labels beat raw IDM labels in all nine paired runs. Seed 0 suggested
+that anchored labels keep almost all of their N = 100 success at N = 50; seeds 1 and 2 do not (mean 76 at N = 100,
+58 at N = 50). Relative to N = 100, anchored labels keep 76% of their success at N = 50 and 25% at N = 25; raw IDM
+labels keep 43% and 14%. The N = 100 IDMs use ReLU and the N = 25 and 50 IDMs LeakyReLU, so the comparison across N
+also changes this one detail of the recipe.
+
+## Summary (CPU success at end, three seeds; LeakyReLU IDMs below N = 100)
+
+| N | Raw IDM labels, seeds 0 / 1 / 2 | Mean | Anchored labels, seeds 0 / 1 / 2 | Mean | Mean advantage |
+|---|---|---|---|---|---|
+| 100 | 17 / 24 / 31 | 24.0 | 64 / 86 / 78 | 76.0 | 52.0 |
+| 50 | 6 / 13 / 12 | 10.3 | 59 / 54 / 60 | 57.7 | 47.3 |
+| 25 | 1 / 2 / 7 | 3.3 | 12 / 18 / 28 | 19.3 | 16.0 |
+
+True labels (1000 demos, three seeds): 95 / 97 / 96.

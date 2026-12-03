@@ -488,6 +488,54 @@
    "success_once": 38,
    "final_success": 18
   },
+  "N25lIs2": {
+   "approached": 90,
+   "ever_grasped": 95,
+   "stable_lift": 76,
+   "reached_target": 11,
+   "success_once": 11,
+   "final_success": 7
+  },
+  "N25lFs2": {
+   "approached": 86,
+   "ever_grasped": 84,
+   "stable_lift": 78,
+   "reached_target": 37,
+   "success_once": 37,
+   "final_success": 28
+  },
+  "N50lIs1": {
+   "approached": 84,
+   "ever_grasped": 88,
+   "stable_lift": 64,
+   "reached_target": 23,
+   "success_once": 22,
+   "final_success": 13
+  },
+  "N50lFs1": {
+   "approached": 94,
+   "ever_grasped": 91,
+   "stable_lift": 83,
+   "reached_target": 70,
+   "success_once": 70,
+   "final_success": 54
+  },
+  "N50lIs2": {
+   "approached": 81,
+   "ever_grasped": 89,
+   "stable_lift": 67,
+   "reached_target": 22,
+   "success_once": 22,
+   "final_success": 12
+  },
+  "N50lFs2": {
+   "approached": 99,
+   "ever_grasped": 100,
+   "stable_lift": 89,
+   "reached_target": 73,
+   "success_once": 73,
+   "final_success": 60
+  },
   "SC30U": {
    "approached": 77,
    "ever_grasped": 79,
@@ -6926,5 +6974,275 @@
   13,
   2,
   0.00738525390625
+ ],
+ "N25lFs2_vs_N25lIs2_approached": [
+  5,
+  9,
+  0.4239501953125
+ ],
+ "N25lFs2_vs_N25lIs2_ever_grasped": [
+  4,
+  15,
+  0.0192108154296875
+ ],
+ "N25lFs2_vs_N25lIs2_stable_lift": [
+  14,
+  12,
+  0.8450189828872681
+ ],
+ "N25lFs2_vs_N25lIs2_reached_target": [
+  29,
+  3,
+  2.5560148060321808e-06
+ ],
+ "N25lFs2_vs_N25lIs2_success_once": [
+  29,
+  3,
+  2.5560148060321808e-06
+ ],
+ "N25lFs2_vs_N25lIs2_final_success": [
+  22,
+  1,
+  5.7220458984375e-06
+ ],
+ "N50lFs1_vs_N50lIs1_approached": [
+  12,
+  2,
+  0.012939453125
+ ],
+ "N50lFs1_vs_N50lIs1_ever_grasped": [
+  8,
+  5,
+  0.5810546875
+ ],
+ "N50lFs1_vs_N50lIs1_stable_lift": [
+  24,
+  5,
+  0.0005461126565933228
+ ],
+ "N50lFs1_vs_N50lIs1_reached_target": [
+  47,
+  0,
+  1.4210854715202004e-14
+ ],
+ "N50lFs1_vs_N50lIs1_success_once": [
+  48,
+  0,
+  7.105427357601002e-15
+ ],
+ "N50lFs1_vs_N50lIs1_final_success": [
+  41,
+  0,
+  9.094947017729282e-13
+ ],
+ "N50lFs2_vs_N50lIs2_approached": [
+  18,
+  0,
+  7.62939453125e-06
+ ],
+ "N50lFs2_vs_N50lIs2_ever_grasped": [
+  11,
+  0,
+  0.0009765625
+ ],
+ "N50lFs2_vs_N50lIs2_stable_lift": [
+  24,
+  2,
+  1.049041748046875e-05
+ ],
+ "N50lFs2_vs_N50lIs2_reached_target": [
+  51,
+  0,
+  8.881784197001252e-16
+ ],
+ "N50lFs2_vs_N50lIs2_success_once": [
+  51,
+  0,
+  8.881784197001252e-16
+ ],
+ "N50lFs2_vs_N50lIs2_final_success": [
+  48,
+  0,
+  7.105427357601002e-15
+ ],
+ "FI60s1_vs_N50lFs1_approached": [
+  6,
+  0,
+  0.03125
+ ],
+ "FI60s1_vs_N50lFs1_ever_grasped": [
+  9,
+  0,
+  0.00390625
+ ],
+ "FI60s1_vs_N50lFs1_stable_lift": [
+  13,
+  1,
+  0.0018310546875
+ ],
+ "FI60s1_vs_N50lFs1_reached_target": [
+  25,
+  1,
+  8.046627044677734e-07
+ ],
+ "FI60s1_vs_N50lFs1_success_once": [
+  25,
+  1,
+  8.046627044677734e-07
+ ],
+ "FI60s1_vs_N50lFs1_final_success": [
+  36,
+  4,
+  1.8570244719740003e-07
+ ],
+ "FI60s2_vs_N50lFs2_approached": [
+  1,
+  0,
+  1.0
+ ],
+ "FI60s2_vs_N50lFs2_ever_grasped": [
+  0,
+  0,
+  1.0
+ ],
+ "FI60s2_vs_N50lFs2_stable_lift": [
+  6,
+  3,
+  0.5078125
+ ],
+ "FI60s2_vs_N50lFs2_reached_target": [
+  17,
+  4,
+  0.007197380065917969
+ ],
+ "FI60s2_vs_N50lFs2_success_once": [
+  17,
+  4,
+  0.007197380065917969
+ ],
+ "FI60s2_vs_N50lFs2_final_success": [
+  23,
+  5,
+  0.0009122341871261597
+ ],
+ "I60WLs1_vs_N50lIs1_approached": [
+  12,
+  1,
+  0.00341796875
+ ],
+ "I60WLs1_vs_N50lIs1_ever_grasped": [
+  9,
+  3,
+  0.14599609375
+ ],
+ "I60WLs1_vs_N50lIs1_stable_lift": [
+  22,
+  4,
+  0.0005335211753845215
+ ],
+ "I60WLs1_vs_N50lIs1_reached_target": [
+  13,
+  5,
+  0.09625244140625
+ ],
+ "I60WLs1_vs_N50lIs1_success_once": [
+  13,
+  5,
+  0.09625244140625
+ ],
+ "I60WLs1_vs_N50lIs1_final_success": [
+  14,
+  3,
+  0.012725830078125
+ ],
+ "I60WLs2_vs_N50lIs2_approached": [
+  18,
+  0,
+  7.62939453125e-06
+ ],
+ "I60WLs2_vs_N50lIs2_ever_grasped": [
+  10,
+  0,
+  0.001953125
+ ],
+ "I60WLs2_vs_N50lIs2_stable_lift": [
+  24,
+  5,
+  0.0005461126565933228
+ ],
+ "I60WLs2_vs_N50lIs2_reached_target": [
+  24,
+  3,
+  4.9233436584472656e-05
+ ],
+ "I60WLs2_vs_N50lIs2_success_once": [
+  24,
+  3,
+  4.9233436584472656e-05
+ ],
+ "I60WLs2_vs_N50lIs2_final_success": [
+  24,
+  5,
+  0.0005461126565933228
+ ],
+ "N50lFs1_vs_N25lFs1_approached": [
+  21,
+  4,
+  0.0009105205535888672
+ ],
+ "N50lFs1_vs_N25lFs1_ever_grasped": [
+  22,
+  7,
+  0.008130058646202087
+ ],
+ "N50lFs1_vs_N25lFs1_stable_lift": [
+  25,
+  10,
+  0.016673847800120715
+ ],
+ "N50lFs1_vs_N25lFs1_reached_target": [
+  35,
+  3,
+  6.677873898297548e-08
+ ],
+ "N50lFs1_vs_N25lFs1_success_once": [
+  35,
+  3,
+  6.677873898297548e-08
+ ],
+ "N50lFs1_vs_N25lFs1_final_success": [
+  40,
+  4,
+  1.7051434042514302e-08
+ ],
+ "N50lFs2_vs_N25lFs2_approached": [
+  13,
+  0,
+  0.000244140625
+ ],
+ "N50lFs2_vs_N25lFs2_ever_grasped": [
+  16,
+  0,
+  3.0517578125e-05
+ ],
+ "N50lFs2_vs_N25lFs2_stable_lift": [
+  13,
+  2,
+  0.00738525390625
+ ],
+ "N50lFs2_vs_N25lFs2_reached_target": [
+  38,
+  2,
+  1.4933903003111482e-09
+ ],
+ "N50lFs2_vs_N25lFs2_success_once": [
+  38,
+  2,
+  1.4933903003111482e-09
+ ],
+ "N50lFs2_vs_N25lFs2_final_success": [
+  33,
+  1,
+  4.0745362639427185e-09
  ]
 }

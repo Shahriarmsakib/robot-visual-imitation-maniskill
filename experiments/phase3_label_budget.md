@@ -158,3 +158,28 @@ anchored 18** (18 vs 2, p = 4e-4). All four IDMs trained.
 
 Fallback clause: fusion at N = 25 averages 15 over two seeds (12, 18), at the bar of 15; seed 2 decides. Remaining:
 N = 25 seed 2, N = 50 seeds 1 and 2.
+
+## Outcome (sessions 34, 35 and 36, 2026-12-02)
+
+Ran as designed (session 34 code fee1a22, sessions 35 and 36 code 76609b1). Results:
+[`results/action_free/label_budget/README.md`](../results/action_free/label_budget/README.md#sessions-34-35-and-36-n--25-seed-2-and-n--50-seeds-1-and-2-leakyrelu-in-both-idms).
+
+CPU success at end, raw / anchored: **N = 25 seed 2: 7 / 28** (22 vs 1, p = 6e-6); **N = 50 seed 1: 13 / 54** (41 vs
+0, p = 9e-13); **N = 50 seed 2: 12 / 60** (48 vs 0, p = 7e-15). All six IDMs trained.
+
+Three-seed means, raw / anchored: N = 100: 24.0 / 76.0; N = 50: 10.3 / 57.7; N = 25: 3.3 / 19.3.
+
+1. **Held** in all nine runs (three seeds at each of N = 25, 50, 100).
+2. **Held as stated**: both fall as N falls, and raw IDM labels average 3.3 at N = 25, below 15. Raw labels fall
+   faster in relative terms (they keep 43% and 14% of their N = 100 success at N = 50 and 25, anchored labels 76% and
+   25%), but anchored labels lose more episodes in absolute terms (57 vs 21 from N = 100 to N = 25).
+3. **Held**: the mean advantage is 47.3 at N = 50 and 16.0 at N = 25, both at least 15. At N = 25 it is close to the
+   bar (per seed 11, 16, 21).
+
+Fallback clause: anchored labels at N = 25 average 19.3 (12, 18, 28), not below 15, so the clause is not triggered and
+the method's range is not restricted to N ≥ 50. At N = 25 anchored labels are still low in absolute terms (19 of 100
+against 96 for true labels).
+
+The label-budget study is complete as planned. A policy trained on the N labelled demos alone remains an optional
+later reference.
+
