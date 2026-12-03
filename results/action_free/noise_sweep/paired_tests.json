@@ -536,6 +536,22 @@
    "success_once": 73,
    "final_success": 60
   },
+  "PLU": {
+   "approached": 5,
+   "ever_grasped": 0,
+   "stable_lift": 0,
+   "reached_target": 90,
+   "success_once": 90,
+   "final_success": 83
+  },
+  "PLI": {
+   "approached": 5,
+   "ever_grasped": 0,
+   "stable_lift": 0,
+   "reached_target": 89,
+   "success_once": 89,
+   "final_success": 79
+  },
   "SC30U": {
    "approached": 77,
    "ever_grasped": 79,
@@ -7244,5 +7260,35 @@
   33,
   1,
   4.0745362639427185e-09
+ ],
+ "PLU_vs_PLI_approached": [
+  5,
+  5,
+  1.0
+ ],
+ "PLU_vs_PLI_ever_grasped": [
+  0,
+  0,
+  1.0
+ ],
+ "PLU_vs_PLI_stable_lift": [
+  0,
+  0,
+  1.0
+ ],
+ "PLU_vs_PLI_reached_target": [
+  4,
+  3,
+  1.0
+ ],
+ "PLU_vs_PLI_success_once": [
+  4,
+  3,
+  1.0
+ ],
+ "PLU_vs_PLI_final_success": [
+  14,
+  10,
+  0.5412561893463135
  ]
 }

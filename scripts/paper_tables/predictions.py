@@ -3,7 +3,7 @@
 One data source, two outputs: paper/tables/predictions.tex (IEEE, booktabs, the deliverable) and
 paper/tables/predictions_preview.png (an approximate matplotlib rendering for checking without LaTeX).
 Numbers are CPU success at end on 100 test scenes unless stated; each row cites its plan file in a comment.
-Outcome words: Held, Partly held, Not held, Reversed, Inconclusive, Not testable, Pending.
+Outcome words: Held, Partly held, Not held, Reversed, Inconclusive, Not testable, No gap (a rule's reading), Pending.
 """
 import textwrap
 from pathlib import Path
@@ -50,7 +50,9 @@ GROUPS = [
         ("PushCube true-label policy is usable", "≥ 70", "24", "Not held", "phase3_pushcube.md"),
         ("PushCube raw IDM labels fall well below it", "≥ 20", "49 vs 24 ($p = 0.0003$)", "Reversed",
          "phase3_pushcube.md"),
-        ("PullCube true-label policy is usable", "≥ 70", "session 37 running", "Pending", "phase3_pullcube.md"),
+        ("PullCube true-label policy is usable", "≥ 70", "83", "Held", "phase3_pullcube.md"),
+        ("PullCube raw IDM labels: ≥ 20 below means the effect carries over, < 10 that it is tolerated", "rule", "79 vs 83 ($p = 0.54$)", "No gap",
+         "phase3_pullcube.md"),
     ]),
 ]
 NEGATIVE = {"Not held", "Reversed"}

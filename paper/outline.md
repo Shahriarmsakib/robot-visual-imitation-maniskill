@@ -55,7 +55,7 @@ Total about 8.0 pages. If space is short: move `fig_stages` to the appendix of t
      per-step size do not (49, 25 vs 94).
    - F3 the measure: accumulated (10-step) error predicts success, ρ = −0.86 vs +0.56 for per-step R².
    - F4 the fix: image-anchored labels, 76 / 100 (three seeds), still ahead at 25 and 50 labelled demos.
-   - A pre-registered protocol: 16 predictions with outcomes, failures included (Table I).
+   - A pre-registered protocol: 17 predictions with outcomes, failures included (Table I).
 5. Pointer to `fig_method`.
 
 ## II. Related work (0.4 page; every citation checked before writing)
@@ -143,11 +143,15 @@ IDMs); ACT (Zhao et al. 2023); ManiSkill 3.
 
 ## VIII. How far the findings hold (0.6 page)
 
-- Table I (`paper/tables/predictions.tex`): 16 predictions, outcomes: held, partly held, not held, reversed,
+- Table I (`paper/tables/predictions.tex`): 17 predictions, outcomes: held, partly held, not held, reversed,
   inconclusive, not testable, pending.
 - Second tasks, reported as attempted: StackCube upper bound 36 (12k) and 15 (30k); PushCube 24, where raw IDM labels
-  score higher (49); PullCube (session 37, result pending). None reached the bar of 70 set beforehand, so the label
-  findings are tested on one task. Update this paragraph after session 37.
+  score higher (49); PullCube (session 37, RL demos, 50-step episodes) is usable: upper bound 83, and raw IDM labels
+  come level with it (79, p = 0.54; step R² 0.94 / 0.94 / 0.97). By the rule fixed beforehand, PullCube tolerates
+  the IDM's errors. Discussion point (interpretation): the PullCube episodes reach the target at step 6, so label
+  errors have few steps to accumulate, consistent with F3; on PushCube the IDM labels are also accurate (R² ≈ 0.9).
+  One seed per second task (`results/action_free/pullcube/README.md`).
+- Seeds 1 and 2 of PullCube and the anchored labeller there: decision pending.
 
 ## IX. Limitations and conclusion (0.5 page)
 
@@ -166,5 +170,5 @@ GPU vs CPU evaluation gap; full paired-test list; code and data availability.
 
 - Verify every citation (Section II).
 - Choose the title.
-- Session 37 (PullCube): update Table I and Section VIII.
+- PullCube follow-up sessions: decide (seeds 1–2; anchored labels).
 - Decide whether `fig_stages` stays in the 8-page version.

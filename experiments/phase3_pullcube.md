@@ -63,3 +63,27 @@ seeds 1 and 2 of the upper bound, raw IDM labels and `fusion_i60`.
    and none reached a usable upper bound with this policy recipe, as a limitation.
 
 Success once is reported alongside success at end.
+
+## Outcome (session 37, 2026-12-03)
+
+Ran as designed (third account, `snigdhashahriar/phase3-pull-s37`, code 130fa92; the first push stayed queued for
+hours and was cancelled, version 2 ran in about 4.2 h). 796 of 1,000 demos converted. Results:
+[`results/action_free/pullcube/README.md`](../results/action_free/pullcube/README.md).
+
+CPU success at end: upper bound **83 / 100**, raw `idm60k_wl` labels **79 / 100** (paired 14/10, p = 0.54). Raw IDM
+labels: step R² x 0.94, y 0.94, z 0.97, gripper 97.5%. GPU at the end of training: 33 and 36 (success once 96, 93).
+
+1. **Held.** The upper bound (83) passes the bar of 70.
+2. **Within 10 episodes (4 below, not significant): by the rule fixed beforehand, PullCube tolerates the IDM's
+   errors**, and that is reported as the result. The label-error effect found on PickCube does not appear on this
+   task at one seed.
+3. Not triggered (the upper bound passed).
+
+Failures of both policies: about 10 episodes never move the cube; 7 and 10 pull it into the target and then past
+its centre, ending just outside the 10 cm radius (median 11.0 / 11.7 cm). The RL demos stop at first success, at
+a median of 12.5 steps.
+
+Next sessions: not decided yet. The planned follow-up (sessions 38–40: `fusion_i60`, then seeds 1 and 2) assumed a gap
+for anchoring to recover; with raw IDM labels level with the upper bound there is little to recover, so the design is
+revisited with the user before more GPU time is spent.
+
