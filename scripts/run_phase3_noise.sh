@@ -35,6 +35,7 @@ MAX_HOURS="${MAX_HOURS:-6.0}"
 LABELLER_STEPS="${LABELLER_STEPS:-3000}"
 TASK="${TASK:-PickCube-v1}"        # another ManiSkill task with motion-planning demos, e.g. StackCube-v1
 MAX_STEPS="${MAX_STEPS:-100}"      # evaluation episode length
+DEMO_TYPE="${DEMO_TYPE:-motionplanning}"  # or rl (tasks without motion-planning demos, e.g. PullCube-v1)
 LABELLER_IDM_STEPS="${LABELLER_IDM_STEPS:-60000}"
 OUT="${OUT:-results/phase3_noise}"
 SKIP_SETUP="${SKIP_SETUP:-0}"
@@ -54,11 +55,21 @@ CONV=data/action_free/conversion
 [ "$TASK" = "PickCube-v1" ] || CONV="data/action_free/conversion_$TASK"
 export ACTION_FREE_H5="$CONV/trajectory.rgb.pd_ee_delta_pos.physx_cpu.h5"
 if [ ! -f "$CONV/trajectory.rgb.pd_ee_delta_pos.physx_cpu.h5" ]; then
-  [ -f "data/demos/$TASK/motionplanning/trajectory.h5" ] || python -m mani_skill.utils.download_demo "$TASK" -o data/demos
+  if [ "$DEMO_TYPE" = "rl" ]; then
+    # Tasks without motion-planning demos (PullCube-v1): ManiSkill's RL demos recorded with pd_ee_delta_pos on the
+    # GPU simulator, replayed on physx_cpu (episodes that fail on replay are dropped). The bundled RL checkpoints
+    # (*.pt) are never loaded.
+    SRC="data/demos/$TASK/rl/trajectory.none.pd_ee_delta_pos.physx_cuda"
+  else
+    SRC="data/demos/$TASK/motionplanning/trajectory"
+  fi
+  [ -f "$SRC.h5" ] || python -m mani_skill.utils.download_demo "$TASK" -o data/demos
   mkdir -p "$CONV"
-  cp "data/demos/$TASK/motionplanning/trajectory.h5" "data/demos/$TASK/motionplanning/trajectory.json" "$CONV/"
+  cp "$SRC.h5" "$CONV/trajectory.h5"; cp "$SRC.json" "$CONV/trajectory.json"
   python -m mani_skill.trajectory.replay_trajectory --traj-path "$CONV/trajectory.h5" --use-first-env-state \
     -c pd_ee_delta_pos -o rgb --save-traj -b physx_cpu --count "$DEMO_COUNT" 2>&1 | grep -E "Replayed|Error" || true
+  # RL demos store the policy's raw outputs (beyond [-1, 1]); the controller clips them, so store what it executes.
+  [ "$DEMO_TYPE" != "rl" ] || python scripts/clip_actions.py "$CONV/trajectory.rgb.pd_ee_delta_pos.physx_cpu.h5"
   # Keep only the cameras the policy is given (StackCube-v1: drop the wrist camera; see POLICY_CAMERAS)
   CAMS=$(python -c "from src.evaluation.envs import POLICY_CAMERAS as P; print(' '.join(P.get('$TASK', ())))")
   [ -z "$CAMS" ] || python scripts/keep_cameras.py "$CONV/trajectory.rgb.pd_ee_delta_pos.physx_cpu.h5" --keep $CAMS

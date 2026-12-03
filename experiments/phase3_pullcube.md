@@ -1,0 +1,65 @@
+# Second task, third try: PullCube-v1 (plan and prediction, written before the runs)
+
+## Why
+
+StackCube-v1 (sessions 26, 28) and PushCube-v1 (session 27) were not usable: their true-label upper bounds (36 and 15;
+24) stayed far below the bar of 70 at the PickCube training recipe, so neither tested the label findings. On PushCube
+the failed episodes do not run out of time: in the upper-bound policy's 76 failures the cube stops moving at a median
+12.9 cm from the target, and it moves more than 1 cm in the last 20 steps in only 1 of them (Mac check on the session 27
+time series, 2026-12-02). The policy stops pushing early.
+
+## Candidates checked on the Mac (2026-12-02)
+
+Of the ManiSkill tasks with downloadable demos, only PickCube, StackCube and PushCube have motion-planning demos;
+PullCube-v1 and LiftPegUpright-v1 have RL demos only (recorded on the GPU simulator by a PPO policy).
+
+- **LiftPegUpright-v1: not usable with this pipeline.** Its demos exist only with `pd_ee_delta_pose` and
+  `pd_joint_delta_pos`, and ManiSkill's replay tool cannot convert either to `pd_ee_delta_pos` (it raises
+  `NotImplementedError` / an assertion). Standing the peg up needs wrist rotation, which `pd_ee_delta_pos` cannot
+  command, so the task does not fit the 4-D action space every result here uses.
+- **PullCube-v1: usable.** Same robot (`panda`), the same single 128 × 128 base camera, demos recorded with
+  `pd_ee_delta_pos` itself. Replayed on `physx_cpu`, 24 of the first 30 demos succeed (80%; the others are dropped, as
+  for every task). Converted demos are short: 8–50 steps, median 12.5. The cube starts 20 cm from the target and must
+  end within 10 cm of it (xy), as on PushCube, but the robot pulls it towards its base instead of pushing it away.
+
+Differences from the other tasks, fixed before any PullCube policy:
+- **RL demos, not motion planning.** They are faster and more decisive: in the 24 converted demos the raw x, y, z
+  commands go beyond the ±1 limit in 33%, 13% and 28% of steps.
+- **Actions clipped to [−1, 1].** RL demos store the policy's raw outputs, which go beyond the normalised range (the
+  gripper value is beyond ±1 in 91% of steps and reaches about ±2.6); the controller clips them before execution. `scripts/clip_actions.py` stores the
+  clipped values, which are the commands actually executed. This applies to every condition (true labels, the IDM's
+  training targets, the labelled demos).
+- **50-step evaluation episodes** (the task's default; every demo fits).
+- **Fewer action-free demos:** about 80% of 1,024 demos survive replay, so about 720 action-free demos (PickCube 900).
+
+## Mac smoke test (2026-12-02)
+
+`DEMO_COUNT=130`, 100 training steps, both conditions: 103 of 130 demos replayed (79%), 41.3% of all action values
+clipped, IDM and both policies trained, evaluation and the failure analysis ran on PullCube (exit 0). No success is
+expected at 100 steps (0 / 10).
+
+## Design
+
+Runner `scripts/run_phase3_noise.sh` with `TASK=PullCube-v1 DEMO_TYPE=rl MAX_STEPS=50`, otherwise the PickCube settings:
+ACT RGB, 12k steps, N = 100 labelled demos (0–99), CPU failure analysis on 100 scenes (scene seed 10000), paired exact
+McNemar tests. Stages as on PushCube: "cube moved" (≥ 2 cm), "reached target", success.
+
+| Session | Account | Seed | GPU 0 | GPU 1 |
+|---|---|---|---|---|
+| 37 | third | 0 | `pl_upper` (true labels) | `pl_idm60k_wl` (raw 60k-IDM labels, ReLU, as at N = 100 on PickCube) |
+
+If the upper bound passes, sessions 38–40 (after the weekly quota reset on 2026-12-05): `fusion_i60` at seed 0, then
+seeds 1 and 2 of the upper bound, raw IDM labels and `fusion_i60`.
+
+## Prediction (written 2026-12-02, before any PullCube policy was trained)
+
+1. The upper bound is **usable** if CPU success at end is at least 70 / 100 (the bar used for StackCube and PushCube).
+   We expect it to pass, with less confidence than we had for PushCube: the demos come from a policy that pulls
+   decisively, and a policy that stops pulling early, as on PushCube, would fail the 10 cm radius.
+2. Raw 60k-IDM labels: if they fall at least 20 episodes below the upper bound, the PickCube label-error effect
+   carries over to a second task. If they come within 10 episodes, this task tolerates the IDM's errors (as PushCube
+   suggested), and that is reported as the result. Between 10 and 20: inconclusive at one seed.
+3. Decision: below 70, no more second-task sessions are spent; the paper reports that three second tasks were tried
+   and none reached a usable upper bound with this policy recipe, as a limitation.
+
+Success once is reported alongside success at end.
