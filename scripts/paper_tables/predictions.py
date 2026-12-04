@@ -55,8 +55,8 @@ GROUPS = [
          "phase3_pullcube.md"),
         ("PullCube raw IDM labels stay within 10 of true labels (three-seed mean)", "< 10", "80.3 vs 78.3", "Held",
          "phase3_pullcube.md"),
-        ("PullCube anchored labels no more than 10 below raw IDM labels (three-seed mean)", "≤ 10", "82, 84 vs 79, 82; seed 2 to run",
-         "Pending", "phase3_pullcube.md"),
+        ("PullCube anchored labels no more than 10 below raw IDM labels (three-seed mean)", "≤ 10", "83.3 vs 80.3",
+         "Held", "phase3_pullcube.md"),
     ]),
 ]
 NEGATIVE = {"Not held", "Reversed"}

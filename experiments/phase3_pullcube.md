@@ -99,7 +99,7 @@ seed 10000). `fusion_i60` = the anchored labeller with the 60k IDM (ReLU, as on 
 | 38 | third | `pl_upper`, seed 1 | `pl_idm60k_wl`, seed 1 | now |
 | 39 | third | `pl_upper`, seed 2 | `pl_idm60k_wl`, seed 2 | now |
 | 40 | third | `pl_fusion_i60_s0` (seed 0) | `pl_fusion_i60_s1` (seed 1) | now (after 38–39 if Kaggle queues it) |
-| 41 | main or second | `pl_fusion_i60`, seed 2 | – | after the quota reset on 2026-12-05 |
+| 41 | main or second | `pl_fusion_i60`, seed 2 | – | after the quota reset on 2026-12-05 (ran on the third account on 2026-12-03, which had 4.5 h left) |
 
 Session 40 runs two seeds of one condition in one kernel (`SEED=0 SEED2=1`: the runner's TAG2 uses `SEED2`). Mac smoke
 test (2026-12-03, 60 steps): two labellers (seeds 0 and 1) and two runs, separate splits and outputs, exit 0.
@@ -136,3 +136,12 @@ Anchored labels are slightly more accurate than raw IDM labels here (x R² 0.96 
 
 5. Still pending (read on the three-seed mean; seed 2 is session 41). Two-seed mean 83.0 against 80.5 for raw IDM
    labels at the same seeds: no sign of a loss so far.
+
+## Outcome: anchored labels, seed 2 (session 41, 2026-12-03)
+
+Ran on the third account, not after the reset as planned: the user found 4.5 h left on it. Same settings as session 40,
+one run (`SEED=2`), training capped at 3.7 h to fit the quota (not reached: 12,000 steps, exit 0; code 6a34033).
+CPU success at end **84** (raw IDM labels 80, paired 10 / 6, p = 0.45; true labels 77).
+
+5. **Held.** Three-seed means: anchored **83.3**, raw IDM labels 80.3, true labels 78.3. Anchored labels are 3.0 above
+   raw IDM labels, not below them. No paired difference is significant at any seed.

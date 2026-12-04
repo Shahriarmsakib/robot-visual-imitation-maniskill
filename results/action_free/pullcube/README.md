@@ -1,4 +1,4 @@
-# Second task, third try: PullCube-v1 (sessions 37–40)
+# Second task, third try: PullCube-v1 (sessions 37–41)
 
 Plan and prediction: [`experiments/phase3_pullcube.md`](../../../experiments/phase3_pullcube.md).
 
@@ -74,7 +74,7 @@ Reading:
 - The seed spread of the upper bound (75–83) is larger than the gap between conditions.
 - Anchored labels (`fusion_i60`, prediction 5): see below.
 
-## Anchored labels, seeds 0 and 1 (session 40)
+## Anchored labels, seeds 0, 1 and 2 (sessions 40, 41)
 
 Plan and prediction 5: [`experiments/phase3_pullcube.md`](../../../experiments/phase3_pullcube.md). `fusion_i60` (the
 anchored labeller with the 60k IDM, ReLU) at seeds 0 and 1 in one kernel (`SEED=0 SEED2=1`; third account,
@@ -98,7 +98,7 @@ CPU success at end (100 scenes, scene seed 10000):
 |---|---|---|---|
 | True actions (upper bound) | 83 | 75 | 77 |
 | Raw IDM labels | 79 | 82 | 80 |
-| **Anchored labels** | **82** | **84** | session 41 |
+| **Anchored labels** | **82** | **84** | **84** |
 
 Paired (only first / only second succeeds): anchored vs raw IDM, seed 0 8 / 5 (p = 0.58), seed 1 10 / 8 (p = 0.82);
 upper vs anchored, seed 0 10 / 9 (p = 1), seed 1 9 / 18 (p = 0.12). None significant.
@@ -110,3 +110,27 @@ once 96, 94).
 Reading: at seeds 0 and 1 anchored labels are level with raw IDM labels (82 vs 79, 84 vs 82) and with true labels.
 Anchoring does not cost success on a task where raw labels already work, so far. Prediction 5 is read on the
 three-seed mean and waits for seed 2 (session 41).
+
+### Seed 2 (session 41) and the three-seed reading
+
+`fusion_i60` at seed 2, one run (third account, `snigdhashahriar/phase3-pull-fusion-s41`, code 6a34033, about 3.7 h;
+training capped at 3.7 h to fit the account's remaining quota, not reached: 12,000 steps, exit 0). Kernel log:
+`runs/session41_kernel_summary.txt`; evaluations: `runs/session41_evals.csv`; labeller summary:
+`labels/noise_pl_fusion_i60_s2.json`. Label R² x / y / z: raw IDM 0.91 / 0.94 / 0.97, position CNN 0.92 / 0.94 / 0.94,
+anchored 0.96 / 0.94 / 0.97; gripper 98.2%.
+
+CPU success at end 84 / 100. Paired: anchored vs raw IDM labels 10 / 6 (p = 0.45); upper vs anchored 6 / 13 (p = 0.17).
+Stages: cube moved 95, reached target 88, never reached the cube 12, reached and lost 4 (median 11.6 cm from the
+centre at the end). GPU at the end of training 36 (success once 96).
+
+| Labels | Seed 0 | Seed 1 | Seed 2 | **Mean** |
+|---|---|---|---|---|
+| True actions (upper bound) | 83 | 75 | 77 | **78.3** |
+| Raw IDM labels | 79 | 82 | 80 | **80.3** |
+| Anchored labels | 82 | 84 | 84 | **83.3** |
+
+- **Prediction 5 held: anchored labels are not more than 10 below raw IDM labels on the three-seed mean; they are
+  3.0 above.** Anchoring costs nothing on a task where raw labels already work.
+- No paired difference is significant at any seed, for any pair of conditions. The three conditions are level; the
+  order of the means (anchored > raw IDM > true labels) is within the seed spread (true labels 75–83) and is not read
+  as a ranking.
