@@ -552,6 +552,54 @@
    "success_once": 89,
    "final_success": 79
   },
+  "PLUs1": {
+   "approached": 7,
+   "ever_grasped": 0,
+   "stable_lift": 0,
+   "reached_target": 86,
+   "success_once": 86,
+   "final_success": 75
+  },
+  "PLIs1": {
+   "approached": 7,
+   "ever_grasped": 0,
+   "stable_lift": 0,
+   "reached_target": 92,
+   "success_once": 92,
+   "final_success": 82
+  },
+  "PLF": {
+   "approached": 3,
+   "ever_grasped": 0,
+   "stable_lift": 0,
+   "reached_target": 87,
+   "success_once": 87,
+   "final_success": 82
+  },
+  "PLFs1": {
+   "approached": 9,
+   "ever_grasped": 0,
+   "stable_lift": 0,
+   "reached_target": 92,
+   "success_once": 92,
+   "final_success": 84
+  },
+  "PLUs2": {
+   "approached": 10,
+   "ever_grasped": 0,
+   "stable_lift": 0,
+   "reached_target": 91,
+   "success_once": 91,
+   "final_success": 77
+  },
+  "PLIs2": {
+   "approached": 9,
+   "ever_grasped": 0,
+   "stable_lift": 0,
+   "reached_target": 90,
+   "success_once": 90,
+   "final_success": 80
+  },
   "SC30U": {
    "approached": 77,
    "ever_grasped": 79,
@@ -7290,5 +7338,335 @@
   14,
   10,
   0.5412561893463135
+ ],
+ "PLUs2_vs_PLIs2_approached": [
+  5,
+  4,
+  1.0
+ ],
+ "PLUs2_vs_PLIs2_ever_grasped": [
+  0,
+  0,
+  1.0
+ ],
+ "PLUs2_vs_PLIs2_stable_lift": [
+  0,
+  0,
+  1.0
+ ],
+ "PLUs2_vs_PLIs2_reached_target": [
+  3,
+  2,
+  1.0
+ ],
+ "PLUs2_vs_PLIs2_success_once": [
+  3,
+  2,
+  1.0
+ ],
+ "PLUs2_vs_PLIs2_final_success": [
+  10,
+  13,
+  0.6776394844055176
+ ],
+ "PLU_vs_PLUs2_approached": [
+  3,
+  8,
+  0.2265625
+ ],
+ "PLU_vs_PLUs2_ever_grasped": [
+  0,
+  0,
+  1.0
+ ],
+ "PLU_vs_PLUs2_stable_lift": [
+  0,
+  0,
+  1.0
+ ],
+ "PLU_vs_PLUs2_reached_target": [
+  2,
+  3,
+  1.0
+ ],
+ "PLU_vs_PLUs2_success_once": [
+  2,
+  3,
+  1.0
+ ],
+ "PLU_vs_PLUs2_final_success": [
+  14,
+  8,
+  0.28627872467041016
+ ],
+ "PLI_vs_PLIs2_approached": [
+  2,
+  6,
+  0.2890625
+ ],
+ "PLI_vs_PLIs2_ever_grasped": [
+  0,
+  0,
+  1.0
+ ],
+ "PLI_vs_PLIs2_stable_lift": [
+  0,
+  0,
+  1.0
+ ],
+ "PLI_vs_PLIs2_reached_target": [
+  3,
+  4,
+  1.0
+ ],
+ "PLI_vs_PLIs2_success_once": [
+  3,
+  4,
+  1.0
+ ],
+ "PLI_vs_PLIs2_final_success": [
+  9,
+  10,
+  1.0
+ ],
+ "PLUs1_vs_PLIs1_approached": [
+  7,
+  7,
+  1.0
+ ],
+ "PLUs1_vs_PLIs1_ever_grasped": [
+  0,
+  0,
+  1.0
+ ],
+ "PLUs1_vs_PLIs1_stable_lift": [
+  0,
+  0,
+  1.0
+ ],
+ "PLUs1_vs_PLIs1_reached_target": [
+  1,
+  7,
+  0.0703125
+ ],
+ "PLUs1_vs_PLIs1_success_once": [
+  1,
+  7,
+  0.0703125
+ ],
+ "PLUs1_vs_PLIs1_final_success": [
+  8,
+  15,
+  0.21003961563110352
+ ],
+ "PLU_vs_PLUs1_approached": [
+  4,
+  6,
+  0.75390625
+ ],
+ "PLU_vs_PLUs1_ever_grasped": [
+  0,
+  0,
+  1.0
+ ],
+ "PLU_vs_PLUs1_stable_lift": [
+  0,
+  0,
+  1.0
+ ],
+ "PLU_vs_PLUs1_reached_target": [
+  5,
+  1,
+  0.21875
+ ],
+ "PLU_vs_PLUs1_success_once": [
+  5,
+  1,
+  0.21875
+ ],
+ "PLU_vs_PLUs1_final_success": [
+  16,
+  8,
+  0.15158963203430176
+ ],
+ "PLI_vs_PLIs1_approached": [
+  3,
+  5,
+  0.7265625
+ ],
+ "PLI_vs_PLIs1_ever_grasped": [
+  0,
+  0,
+  1.0
+ ],
+ "PLI_vs_PLIs1_stable_lift": [
+  0,
+  0,
+  1.0
+ ],
+ "PLI_vs_PLIs1_reached_target": [
+  1,
+  4,
+  0.375
+ ],
+ "PLI_vs_PLIs1_success_once": [
+  1,
+  4,
+  0.375
+ ],
+ "PLI_vs_PLIs1_final_success": [
+  10,
+  13,
+  0.6776394844055176
+ ],
+ "PLF_vs_PLI_approached": [
+  3,
+  5,
+  0.7265625
+ ],
+ "PLF_vs_PLI_ever_grasped": [
+  0,
+  0,
+  1.0
+ ],
+ "PLF_vs_PLI_stable_lift": [
+  0,
+  0,
+  1.0
+ ],
+ "PLF_vs_PLI_reached_target": [
+  0,
+  2,
+  0.5
+ ],
+ "PLF_vs_PLI_success_once": [
+  0,
+  2,
+  0.5
+ ],
+ "PLF_vs_PLI_final_success": [
+  8,
+  5,
+  0.5810546875
+ ],
+ "PLU_vs_PLF_approached": [
+  4,
+  2,
+  0.6875
+ ],
+ "PLU_vs_PLF_ever_grasped": [
+  0,
+  0,
+  1.0
+ ],
+ "PLU_vs_PLF_stable_lift": [
+  0,
+  0,
+  1.0
+ ],
+ "PLU_vs_PLF_reached_target": [
+  6,
+  3,
+  0.5078125
+ ],
+ "PLU_vs_PLF_success_once": [
+  6,
+  3,
+  0.5078125
+ ],
+ "PLU_vs_PLF_final_success": [
+  10,
+  9,
+  1.0
+ ],
+ "PLFs1_vs_PLIs1_approached": [
+  8,
+  6,
+  0.79052734375
+ ],
+ "PLFs1_vs_PLIs1_ever_grasped": [
+  0,
+  0,
+  1.0
+ ],
+ "PLFs1_vs_PLIs1_stable_lift": [
+  0,
+  0,
+  1.0
+ ],
+ "PLFs1_vs_PLIs1_reached_target": [
+  2,
+  2,
+  1.0
+ ],
+ "PLFs1_vs_PLIs1_success_once": [
+  2,
+  2,
+  1.0
+ ],
+ "PLFs1_vs_PLIs1_final_success": [
+  10,
+  8,
+  0.8145294189453125
+ ],
+ "PLUs1_vs_PLFs1_approached": [
+  5,
+  7,
+  0.7744140625
+ ],
+ "PLUs1_vs_PLFs1_ever_grasped": [
+  0,
+  0,
+  1.0
+ ],
+ "PLUs1_vs_PLFs1_stable_lift": [
+  0,
+  0,
+  1.0
+ ],
+ "PLUs1_vs_PLFs1_reached_target": [
+  2,
+  8,
+  0.109375
+ ],
+ "PLUs1_vs_PLFs1_success_once": [
+  2,
+  8,
+  0.109375
+ ],
+ "PLUs1_vs_PLFs1_final_success": [
+  9,
+  18,
+  0.12207812070846558
+ ],
+ "PLF_vs_PLFs1_approached": [
+  3,
+  9,
+  0.14599609375
+ ],
+ "PLF_vs_PLFs1_ever_grasped": [
+  0,
+  0,
+  1.0
+ ],
+ "PLF_vs_PLFs1_stable_lift": [
+  0,
+  0,
+  1.0
+ ],
+ "PLF_vs_PLFs1_reached_target": [
+  3,
+  8,
+  0.2265625
+ ],
+ "PLF_vs_PLFs1_success_once": [
+  3,
+  8,
+  0.2265625
+ ],
+ "PLF_vs_PLFs1_final_success": [
+  8,
+  10,
+  0.8145294189453125
  ]
 }

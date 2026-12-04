@@ -118,3 +118,21 @@ Prediction:
 Seed spread with mildly noisy labels has been up to ~22 episodes on PickCube, so both are read on the three-seed
 means and per-seed paired tests.
 
+
+## Outcome: seeds 1 and 2 (sessions 38, 39, 2026-12-03)
+
+Ran as designed (code 6663723). CPU success at end, upper bound / raw IDM labels: seed 1 75 / 82 (paired 8 / 15,
+p = 0.21), seed 2 77 / 80 (10 / 13, p = 0.68); with seed 0 (83 / 79) the three-seed means are **78.3 / 80.3**.
+Results: [`results/action_free/pullcube/README.md`](../results/action_free/pullcube/README.md).
+
+4. **Held.** Raw IDM labels are within 10 of the upper bound on the three-seed mean (2 above).
+5. Pending (session 40 running: `fusion_i60` seeds 0 and 1; seed 2 is session 41).
+
+## Outcome: anchored labels, seeds 0 and 1 (session 40, 2026-12-03)
+
+Ran as designed (code 6663723; one kernel, `SEED=0 SEED2=1`). CPU success at end: `fusion_i60` **82** (seed 0) and
+**84** (seed 1), against raw IDM labels 79 and 82 (paired 8 / 5, p = 0.58; 10 / 8, p = 0.82) and true labels 83 and 75.
+Anchored labels are slightly more accurate than raw IDM labels here (x R² 0.96 / 0.95 vs 0.92 / 0.91).
+
+5. Still pending (read on the three-seed mean; seed 2 is session 41). Two-seed mean 83.0 against 80.5 for raw IDM
+   labels at the same seeds: no sign of a loss so far.

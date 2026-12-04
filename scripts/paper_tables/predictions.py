@@ -42,7 +42,7 @@ GROUPS = [
         ("Raw IDM labels collapse at N = 25", "< 15", "mean 3.3", "Held", "phase3_label_budget.md"),
         ("Anchored advantage at N = 25 and 50", "≥ 15", "16.0 and 47.3", "Held", "phase3_label_budget.md"),
     ]),
-    (("Second task", "1 seed each"), [
+    (("Second task", "1 seed; PullCube 3"), [
         ("StackCube true-label policy is usable (12k steps)", "≥ 70", "36", "Not held", "phase3_stackcube.md"),
         ("StackCube raw IDM labels fall well below it", "≥ 30", "0; upper bound too low", "Not testable",
          "phase3_stackcube.md"),
@@ -53,6 +53,10 @@ GROUPS = [
         ("PullCube true-label policy is usable", "≥ 70", "83", "Held", "phase3_pullcube.md"),
         ("PullCube raw IDM labels: ≥ 20 below means the effect carries over, < 10 that it is tolerated", "rule", "79 vs 83 ($p = 0.54$)", "No gap",
          "phase3_pullcube.md"),
+        ("PullCube raw IDM labels stay within 10 of true labels (three-seed mean)", "< 10", "80.3 vs 78.3", "Held",
+         "phase3_pullcube.md"),
+        ("PullCube anchored labels no more than 10 below raw IDM labels (three-seed mean)", "≤ 10", "82, 84 vs 79, 82; seed 2 to run",
+         "Pending", "phase3_pullcube.md"),
     ]),
 ]
 NEGATIVE = {"Not held", "Reversed"}

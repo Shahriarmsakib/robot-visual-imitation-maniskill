@@ -1,4 +1,4 @@
-# Second task, third try: PullCube-v1 (session 37)
+# Second task, third try: PullCube-v1 (sessions 37–40)
 
 Plan and prediction: [`experiments/phase3_pullcube.md`](../../../experiments/phase3_pullcube.md).
 
@@ -38,3 +38,75 @@ Reading:
   tolerates the IDM's errors, and that is the result. Two differences from PickCube fit the account of the paper
   (an interpretation, not tested here): the IDM labels are more accurate on x (R² 0.94 vs 0.75), and episodes are
   very short (success at step 6), so label errors have few steps to accumulate. One seed.
+
+## Seeds 1 and 2 (sessions 38, 39)
+
+Plan and prediction 4: [`experiments/phase3_pullcube.md`](../../../experiments/phase3_pullcube.md) (follow-up section,
+written before these runs). Same settings as session 37, seeds 1 and 2 (third account,
+`snigdhashahriar/phase3-pull-seed1-s38` version 4 and `-seed2-s39` version 3, after earlier pushes stayed queued and
+were cancelled; code 6663723; about 3.6 h each). 796 of 1,000 demos converted in both, as in session 37. Kernel logs:
+`runs/session38_kernel_summary.txt`, `runs/session39_kernel_summary.txt`; training-time evaluations:
+`runs/session38_evals.csv`, `runs/session39_evals.csv`.
+
+Raw 60k-IDM labels (`labels/noise_pl_idm60k_wl_seed{1,2}_idm_metrics.csv`): step R² x / y / z 0.91 / 0.91 / 0.97
+(seed 1) and 0.92 / 0.94 / 0.97 (seed 2); gripper 97.4% and 97.7%.
+
+CPU failure analysis, success at end (100 scenes, scene seed 10000):
+
+| Labels on the action-free demos | Seed 0 | Seed 1 | Seed 2 | **Mean** |
+|---|---|---|---|---|
+| True actions (upper bound) | 83 | 75 | 77 | **78.3** |
+| Raw IDM labels, 60k steps (`idm60k_wl`) | 79 | 82 | 80 | **80.3** |
+
+Paired (only upper / only IDM succeeds): seed 0 14 / 10 (p = 0.54), seed 1 8 / 15 (p = 0.21), seed 2 10 / 13
+(p = 0.68). None significant; the raw IDM labels are ahead at seeds 1 and 2.
+
+Stages per seed (upper / IDM): cube moved ≥ 2 cm 92 / 93, 91 / 96, 95 / 95; reached target 90 / 89, 86 / 92, 91 / 90;
+never reached the cube 10 / 11, 14 / 8, 9 / 10; reached the target and lost it 7 / 10, 11 / 10, 14 / 10. The lost
+episodes end a median 11.0–11.5 cm (upper) and 11.7–15.6 cm (IDM) from the target centre, past it, as at seed 0.
+
+GPU at the end of training (12k): seed 1 26 (upper) and 44 (IDM), seed 2 32 and 36; success once 92–97. As at seed 0,
+much lower than the CPU analysis, which stays the measure.
+
+Reading:
+- **Prediction 4 held: on the three-seed mean, raw IDM labels are within 10 of the upper bound (80.3 vs 78.3; 2
+  above).** PullCube tolerates the IDM's errors at three seeds, not only at seed 0.
+- The seed spread of the upper bound (75–83) is larger than the gap between conditions.
+- Anchored labels (`fusion_i60`, prediction 5): see below.
+
+## Anchored labels, seeds 0 and 1 (session 40)
+
+Plan and prediction 5: [`experiments/phase3_pullcube.md`](../../../experiments/phase3_pullcube.md). `fusion_i60` (the
+anchored labeller with the 60k IDM, ReLU) at seeds 0 and 1 in one kernel (`SEED=0 SEED2=1`; third account,
+`snigdhashahriar/phase3-pull-fusion-s40`, code 6663723, about 4.4 h). Kernel log: `runs/session40_kernel_summary.txt`;
+evaluations: `runs/session40_evals.csv`; labeller summaries: `labels/noise_pl_fusion_i60_s{0,1}.json`.
+
+Label accuracy on the 696 action-free demos (step R² x / y / z), seed 0 then seed 1:
+
+| Labels | Seed 0 | Seed 1 |
+|---|---|---|
+| Raw IDM | 0.92 / 0.94 / 0.97 | 0.91 / 0.92 / 0.97 |
+| Position CNN (rebuilt from positions alone) | 0.93 / 0.93 / 0.94 | 0.91 / 0.93 / 0.94 |
+| Anchored (`fusion`) | 0.96 / 0.94 / 0.97 | 0.95 / 0.94 / 0.97 |
+
+(The IDM inside the labeller is trained separately from the one in sessions 37–38, so its R² differs slightly.)
+Position-to-action fit on the labelled demos: 0.98 / 0.95 / 0.97. Gripper 97.8% and 97.7%.
+
+CPU success at end (100 scenes, scene seed 10000):
+
+| Labels | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| True actions (upper bound) | 83 | 75 | 77 |
+| Raw IDM labels | 79 | 82 | 80 |
+| **Anchored labels** | **82** | **84** | session 41 |
+
+Paired (only first / only second succeeds): anchored vs raw IDM, seed 0 8 / 5 (p = 0.58), seed 1 10 / 8 (p = 0.82);
+upper vs anchored, seed 0 10 / 9 (p = 1), seed 1 9 / 18 (p = 0.12). None significant.
+
+Stages (seed 0 / seed 1): cube moved 93 / 97, reached target 87 / 92, never reached the cube 13 / 8, reached the target
+and lost it 5 / 8 (median 12.4 / 13.1 cm from the centre at the end). GPU at the end of training: 39 and 45 (success
+once 96, 94).
+
+Reading: at seeds 0 and 1 anchored labels are level with raw IDM labels (82 vs 79, 84 vs 82) and with true labels.
+Anchoring does not cost success on a task where raw labels already work, so far. Prediction 5 is read on the
+three-seed mean and waits for seed 2 (session 41).

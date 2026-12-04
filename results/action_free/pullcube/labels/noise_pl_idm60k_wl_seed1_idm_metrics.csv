@@ -1,0 +1,2 @@
+n_labelled,seed,train_transitions,final_loss,offsets,arch,batch,lr,schedule,loss,grad_clip,act,res,train_seconds,x_mae,y_mae,z_mae,x_r2,y_r2,z_r2,xyz_mae,xyz_zero_baseline_mae,gripper_acc,gripper_majority_baseline_acc
+100,1,1637,4.5607148280168985e-08,"[0, 1, 2]",small,64,0.001,warmup_linear,mse,,relu,,1267.7,0.10325045138597488,0.10440193116664886,0.06300223618745804,0.9116068482398987,0.9124546647071838,0.9715141654014587,0.0902182012796402,0.4176468849182129,0.9736072762709111,0.6666395972064317
