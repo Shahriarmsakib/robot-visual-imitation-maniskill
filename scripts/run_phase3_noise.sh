@@ -18,6 +18,7 @@
 # The same IDM's labels rescaled per axis by variance matching: give the IDM condition "--rescale-varmatch" and set
 #   the other condition to "idmvm:<that tag>", e.g.
 #   TAG1=idm60k_wl ARGS1="idm:... --rescale-varmatch" TAG2=idm60k_wl_vm ARGS2="idmvm:idm60k_wl" (TAG1 must be the IDM)
+# The N labelled demos alone, no action-free demos (arm A of scripts/run_phase3_pair.sh): ARGS1="labelled"
 # All 1,000 demos with true actions (the upper bound, same data file and command as scripts/run_phase3_upper.sh): ARGS1="true"
 # SEED sets the policy's training seed and the labellers' seed; with N = 100 the labelled split is demos 0-99 for every seed.
 # Smoke test: DEMO_COUNT=130 MAX_FREE=30 ITERS=100 EVAL_FREQ=50 EVAL_EPS=10 (LABELLER_STEPS=50 for labellers)
@@ -79,12 +80,19 @@ fi
 SPLIT="$OUT/splits/N${N}_seed${SEED}.json"
 python -c "from src.action_free.data import save_split; print('labelled ids:', len(save_split('$SPLIT', $N, $SEED)))"
 
-build() {  # $1 tag, $2 corruption args or "labeller:<name>" -> prints the number of episodes
+build() {  # $1 tag, $2 corruption args, "labeller:<name>", "true" or "labelled" -> prints the number of episodes
   local labels="data/action_free/pseudo_labels/noise_${1}.npz" set="data/action_free/sets/noise_${1}_N${N}_seed${SEED}.h5"
   if [ "$2" = "true" ]; then
     # Upper bound: train on the converted file itself, exactly as scripts/run_phase3_upper.sh does.
     mkdir -p "$(dirname "$set")"; ln -sf "$PWD/$CONV/trajectory.rgb.pd_ee_delta_pos.physx_cpu.h5" "$set"
     ln -sf "$PWD/$CONV/trajectory.rgb.pd_ee_delta_pos.physx_cpu.json" "${set%.h5}.json"
+    python -c "import json; print(len(json.load(open('${set%.h5}.json'))['episodes']))"
+    return
+  fi
+  if [ "$2" = "labelled" ]; then
+    # Labelled demos only (no action-free demos): the N labelled demos of this split with their true actions, as arm A
+    # of scripts/run_phase3_pair.sh; same split, steps and evaluation as the labeller conditions at this N and seed.
+    python scripts/build_pseudo_dataset.py --split "$SPLIT" --out "$set" >&2
     python -c "import json; print(len(json.load(open('${set%.h5}.json'))['episodes']))"
     return
   fi
@@ -159,7 +167,7 @@ NE1=$(build "$TAG1" "$ARGS1")
 # ever differs from the old up-front resize on this machine's torch build.
 stamp "check: resize-on-access matches the old loader"
 python scripts/check_lazy_resize.py --demo-path "data/action_free/sets/noise_${TAG1}_N${N}_seed${SEED}.h5" \
-  --num-demos 50 2>&1 | tail -3
+  --num-demos "$(( NE1 < 50 ? NE1 : 50 ))" 2>&1 | tail -3  # labelled-only sets at N = 25 have fewer than 50
 [ "${PIPESTATUS[0]}" = "0" ] || { stamp "resize check failed, not training"; exit 1; }
 
 # SAPIEN downloads the PhysX GPU library on first use and unzips it over any copy already there. Two runs starting
