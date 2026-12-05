@@ -28,6 +28,11 @@ Study & Prediction (written before the runs) & Bar & Observed & Outcome \\
 \textcolor{black!55}{N = 25, 50; 3 seeds} & Raw IDM labels collapse at N = 25 & $<$ 15 & mean 3.3 & Held \\  % phase3_label_budget.md
  & Anchored advantage at N = 25 and 50 & $\ge$ 15 & 16.0 and 47.3 & Held \\  % phase3_label_budget.md
 \midrule
+\textbf{Labelled demos only} & Labelled demos alone stay low at N = 25 and 50 & $\le$ 10 & means 0.3 and 0.0 & Held \\  % phase3_labelled_only.md
+\textcolor{black!55}{N = 25, 50; 3 seeds} & Anchored labels beat labelled demos alone at every N and seed & +10, +30 & 6 of 6; +19.0 and +57.7 & Held \\  % phase3_labelled_only.md
+ & Raw IDM labels at least as high as labelled demos alone at N = 50 & $\ge$ & 10.3 vs 0.0 & Held \\  % phase3_labelled_only.md
+ & At N = 25: inconclusive if both are below 10 (floor) & $<$ 10 & 3.3 vs 0.3 & Inconclusive \\  % phase3_labelled_only.md
+\midrule
 \textbf{Second task} & StackCube true-label policy is usable (12k steps) & $\ge$ 70 & 36 & \textit{Not held} \\  % phase3_stackcube.md
 \textcolor{black!55}{1 seed; PullCube 3} & StackCube raw IDM labels fall well below it & $\ge$ 30 & 0; upper bound too low & Not testable \\  % phase3_stackcube.md
  & StackCube usable with the official 30k steps & $\ge$ 70 & 15 & \textit{Not held} \\  % phase3_stackcube.md

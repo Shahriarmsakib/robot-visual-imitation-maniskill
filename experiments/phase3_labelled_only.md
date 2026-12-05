@@ -57,3 +57,17 @@ else changes.
 
 If labelled demos alone come within 15 of anchored labels on the mean at N = 50, the action-free demos add little at
 that N, and the paper says so.
+
+## Outcome (sessions 42–45, 2026-12-05)
+
+Ran as designed (code 324c167; versions 3, 3, 2, 3 after earlier pushes stayed queued and were cancelled; all 12,000
+steps, exit 0). CPU success at end, labelled demos only: N = 25 **0 / 0 / 1** (mean 0.3), N = 50 **0 / 0 / 0** (0.0).
+Results: [`results/action_free/labelled_only/README.md`](../results/action_free/labelled_only/README.md).
+
+1. **Held.** Both means are at most 10.
+2. **Held.** Anchored labels are ahead at all 6 N and seed pairs (p ≤ 0.0005 each), by 19.0 (N = 25) and 57.7
+   (N = 50) on the mean.
+3. N = 50: **held** (raw IDM labels 10.3 vs 0.0; p ≤ 0.03 at each seed). N = 25: **inconclusive** (both below 10:
+   3.3 vs 0.3), as the rule fixed beforehand says.
+
+The labelled-only policies grasp and lift (56–85 of 100) but rarely reach the target (0–6).

@@ -42,6 +42,16 @@ GROUPS = [
         ("Raw IDM labels collapse at N = 25", "< 15", "mean 3.3", "Held", "phase3_label_budget.md"),
         ("Anchored advantage at N = 25 and 50", "≥ 15", "16.0 and 47.3", "Held", "phase3_label_budget.md"),
     ]),
+    (("Labelled demos only", "N = 25, 50; 3 seeds"), [
+        ("Labelled demos alone stay low at N = 25 and 50", "≤ 10", "means 0.3 and 0.0", "Held",
+         "phase3_labelled_only.md"),
+        ("Anchored labels beat labelled demos alone at every N and seed", "+10, +30", "6 of 6; +19.0 and +57.7",
+         "Held", "phase3_labelled_only.md"),
+        ("Raw IDM labels at least as high as labelled demos alone at N = 50", "≥", "10.3 vs 0.0", "Held",
+         "phase3_labelled_only.md"),
+        ("At N = 25: inconclusive if both are below 10 (floor)", "< 10", "3.3 vs 0.3", "Inconclusive",
+         "phase3_labelled_only.md"),
+    ]),
     (("Second task", "1 seed; PullCube 3"), [
         ("StackCube true-label policy is usable (12k steps)", "≥ 70", "36", "Not held", "phase3_stackcube.md"),
         ("StackCube raw IDM labels fall well below it", "≥ 30", "0; upper bound too low", "Not testable",

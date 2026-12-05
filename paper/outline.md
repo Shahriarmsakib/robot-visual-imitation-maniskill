@@ -55,7 +55,7 @@ Total about 8.0 pages. If space is short: move `fig_stages` to the appendix of t
      per-step size do not (49, 25 vs 94).
    - F3 the measure: accumulated (10-step) error predicts success, ρ = −0.86 vs +0.56 for per-step R².
    - F4 the fix: image-anchored labels, 76 / 100 (three seeds), still ahead at 25 and 50 labelled demos.
-   - A pre-registered protocol: 19 predictions with outcomes, failures included (Table I).
+   - A pre-registered protocol: 23 predictions with outcomes, failures included (Table I).
 5. Pointer to `fig_method`.
 
 ## II. Related work (0.4 page; every citation checked before writing)
@@ -138,12 +138,15 @@ IDMs); ACT (Zhao et al. 2023); ManiSkill 3.
   17, 24, 31 (paired p ≤ 2e-11 at each seed); true labels 95–97. A gap of about 20 to the upper bound remains.
 - Label budget (`results/action_free/label_budget/README.md`): means raw / anchored at N = 100: 24 / 76; N = 50:
   10.3 / 57.7; N = 25: 3.3 / 19.3; anchored ahead in 9 of 9 paired runs (p ≤ 0.001 each). Recipe note: IDMs use
-  LeakyReLU below N = 100.
+  LeakyReLU below N = 100. Labelled demos alone (sessions 42–45, `results/action_free/labelled_only/README.md`):
+  N = 50: 0 / 0 / 0, N = 25: 0 / 0 / 1 (N = 100: 3 / 13 / 3); anchored ahead of them in 6 of 6 pairs. The
+  labelled-only policies grasp and lift (56–85) but rarely reach the target (0–6): the anchored policy's success
+  comes from the action-free demos.
 - Figure: `fig_label_budget`.
 
 ## VIII. How far the findings hold (0.6 page)
 
-- Table I (`paper/tables/predictions.tex`): 19 predictions, outcomes: held, partly held, not held, reversed,
+- Table I (`paper/tables/predictions.tex`): 23 predictions, outcomes: held, partly held, not held, reversed,
   inconclusive, not testable, no gap (a rule's reading); none pending.
 - Second tasks, reported as attempted: StackCube upper bound 36 (12k) and 15 (30k); PushCube 24, where raw IDM labels
   score higher (49); PullCube (sessions 37–39, RL demos, 50-step episodes, three seeds) is usable: upper bound

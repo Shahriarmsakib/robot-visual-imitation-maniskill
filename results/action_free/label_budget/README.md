@@ -242,3 +242,6 @@ also changes this one detail of the recipe.
 | 25 | 1 / 2 / 7 | 3.3 | 12 / 18 / 28 | 19.3 | 16.0 |
 
 True labels (1000 demos, three seeds): 95 / 97 / 96.
+
+Labelled demos alone (no action-free demos) at N = 25 and 50: [`../labelled_only/README.md`](../labelled_only/README.md)
+(sessions 42–45; means 0.3 and 0.0).
