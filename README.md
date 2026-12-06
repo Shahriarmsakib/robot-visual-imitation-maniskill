@@ -168,6 +168,11 @@ third_party/    unmodified ManiSkill ACT baseline (Apache-2.0)
 
 Large files (demonstrations, checkpoints) are never committed; every dataset has a regeneration command.
 
+## License
+
+MIT ([LICENSE](LICENSE)), except the vendored ACT baseline in `third_party/maniskill_act/`, which keeps its
+Apache-2.0 license.
+
 ## Acknowledgements
 
 Built on [ManiSkill 3](https://github.com/haosulab/ManiSkill) (tag `v3.0.1`) and its ACT baseline (Apache-2.0, vendored in `third_party/maniskill_act/`). ACT: Zhao et al., "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware", RSS 2023.
