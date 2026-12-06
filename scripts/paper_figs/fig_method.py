@@ -2,9 +2,10 @@
 path implied by the labels on one action-free demo, (d) policy success.
 
 Everything shown is real: camera frames from the converted demos; in (c) the cumulative commanded displacement
-(x, y; seen from above) of one Mac run of the seed-0 labeller (data/action_free/pseudo_labels/labeller_idm60k/idm60k/: its IDM,
-its position CNN and the fused labels; same code as the policies' labels, whose Kaggle copy differs slightly through
-GPU nondeterminism) on demo traj_478, the demo fig_trajectories picks by its median raw-IDM end-point error;
+(x, y; seen from above) of the seed-0 raw IDM and anchored labels the policies were trained on (Kaggle output,
+runs/kaggle_s25/labels/, the same files as fig_trajectories) on demo traj_478, the demo fig_trajectories picks by its
+median raw-IDM end-point error. The position dots come from a Mac run of the same labeller code
+(data/action_free/pseudo_labels/labeller_idm60k/idm60k/pos_cnn.npz): the Kaggle kernel did not save the CNN's positions;
 (d) mean CPU success over three seeds from paired_tests.json. Run from the repo root (needs the local h5 and labels).
 """
 import sys
@@ -27,7 +28,10 @@ with h5py.File(ROOT / DEFAULT_H5, "r") as f:
     true = f[DEMO]["actions"][:, :3].astype(float)
     rgb_free = f[DEMO]["obs"]["sensor_data"]["base_camera"]["rgb"][:]
     rgb_lab = f[LABELLED]["obs"]["sensor_data"]["base_camera"]["rgb"][:]
-lab = {k: np.load(LAB / f"{k}.npz")[DEMO][:, :3].astype(float) for k in ("idm", "pos_cnn", "fusion")}
+KG = ROOT / "runs/kaggle_s25/labels"
+lab = {"idm": np.load(KG / "noise_idm60k_wl.npz")[DEMO][:, :3].astype(float),
+       "fusion": np.load(KG / "noise_fusion_i60.npz")[DEMO][:, :3].astype(float),
+       "pos_cnn": np.load(LAB / "pos_cnn.npz")[DEMO][:, :3].astype(float)}
 path = lambda a: CM * np.vstack([np.zeros(3), np.cumsum(a, 0)])
 P = {"true": path(true), **{k: path(v) for k, v in lab.items()}}
 off = {k: float(np.linalg.norm(P[k][-1, :2] - P["true"][-1, :2])) for k in ("idm", "fusion")}  # top view (x, y)
@@ -84,7 +88,7 @@ bg.text(0.04, 0.2, "frames only", fontsize=7, va="center", color=INK2)
 # (b) two ways to label
 x0 = 1.62
 title(x0, "(b) Labelling the action-free demos")
-box(x0, 1.5, 0.98, 0.46, "IDM", C["idm"], "action from 2 frames")
+box(x0, 1.5, 0.98, 0.46, "IDM", C["idm"], "action from 3 frames")
 box(x0, 0.5, 0.98, 0.46, "Position CNN", C["fusion"], "gripper in each frame")
 box(x0 + 1.14, 0.5, 0.8, 0.46, "Smoother", C["fusion"], "Kalman / RTS")
 arrow((x0 + 0.98, 0.73), (x0 + 1.14, 0.73), C["fusion"])

@@ -17,7 +17,7 @@ OUT = ROOT / "paper" / "tables"
 # (study, runs) -> rows of (prediction, bar, observed, outcome, plan file)
 GROUPS = [
     (("IDM training", "3 seeds"), [
-        ("Well-trained IDM labels lift success above 25 and above the ×0.7-shrink condition",
+        ("Trained IDM labels exceed 25 and the ×0.7 shrink",
          "> 25", "27–39 in 5 of 6 runs; level with ×0.7", "Partly held",
          "phase3_idm_budget.md"),
         ("They stay below true labels at most seeds", "< 90", "24–39 (true labels 95–97)", "Held",
@@ -26,7 +26,7 @@ GROUPS = [
          "phase3_idm_budget.md"),
     ]),
     (("Rescaled labels", "1 seed"), [
-        ("Undoing the shrinkage gives ≥ 80, 45–55 or ≈ 30 (three hypotheses)", "≥ 30",
+        ("Undoing the shrinkage gives ≥ 80, 45–55 or ≈ 30", "≥ 30",
          "10 vs 24 unscaled ($p = 0.007$)", "Not held", "phase3_idm_rescale.md"),
     ]),
     (("Anchored labels", "3 seeds"), [
@@ -45,11 +45,11 @@ GROUPS = [
     (("Labelled demos only", "N = 25, 50; 3 seeds"), [
         ("Labelled demos alone stay low at N = 25 and 50", "≤ 10", "means 0.3 and 0.0", "Held",
          "phase3_labelled_only.md"),
-        ("Anchored labels beat labelled demos alone at every N and seed", "+10, +30", "6 of 6; +19.0 and +57.7",
+        ("Anchored beat labelled demos alone, every N and seed", "+10, +30", "6 of 6; +19.0 and +57.7",
          "Held", "phase3_labelled_only.md"),
-        ("Raw IDM labels at least as high as labelled demos alone at N = 50", "≥", "10.3 vs 0.0", "Held",
+        ("Raw IDM labels ≥ labelled demos alone at N = 50", "≥", "10.3 vs 0.0", "Held",
          "phase3_labelled_only.md"),
-        ("At N = 25: inconclusive if both are below 10 (floor)", "< 10", "3.3 vs 0.3", "Inconclusive",
+        ("At N = 25: inconclusive if both below 10", "< 10", "3.3 vs 0.3", "Inconclusive",
          "phase3_labelled_only.md"),
     ]),
     (("Second task", "1 seed; PullCube 3"), [
@@ -61,11 +61,11 @@ GROUPS = [
         ("PushCube raw IDM labels fall well below it", "≥ 20", "49 vs 24 ($p = 0.0003$)", "Reversed",
          "phase3_pushcube.md"),
         ("PullCube true-label policy is usable", "≥ 70", "83", "Held", "phase3_pullcube.md"),
-        ("PullCube raw IDM labels: ≥ 20 below means the effect carries over, < 10 that it is tolerated", "rule", "79 vs 83 ($p = 0.54$)", "No gap",
+        ("PullCube raw IDM: ≥ 20 below carries over, < 10 tolerated", "rule", "79 vs 83 ($p = 0.54$)", "No gap",
          "phase3_pullcube.md"),
-        ("PullCube raw IDM labels stay within 10 of true labels (three-seed mean)", "< 10", "80.3 vs 78.3", "Held",
+        ("PullCube raw IDM within 10 of true labels (mean)", "< 10", "80.3 vs 78.3", "Held",
          "phase3_pullcube.md"),
-        ("PullCube anchored labels no more than 10 below raw IDM labels (three-seed mean)", "≤ 10", "83.3 vs 80.3",
+        ("PullCube anchored ≤ 10 below raw IDM (mean)", "≤ 10", "83.3 vs 80.3",
          "Held", "phase3_pullcube.md"),
     ]),
 ]
@@ -94,14 +94,13 @@ def write_tex():
         "% Needs \\usepackage{booktabs,tabularx,xcolor} in the preamble.",
         "\\begin{table*}[t]",
         "\\centering",
-        "\\caption{Every prediction we wrote down before its runs, and what happened. Success is the number of",
-        "successful episodes out of 100 test scenes at the end of the episode (CPU simulation, 100 labelled demos",
-        "unless stated); Bar is the threshold fixed beforehand; paired exact McNemar tests. Failed predictions are",
-        "kept and set in italics. The exploratory label-noise sweep had no written prediction and is not listed.}",
+        "\\caption{Every prediction written before its runs, and its outcome. Successes out of 100 test scenes (CPU, 100",
+        "labelled demos unless stated); Bar: threshold fixed beforehand; paired exact McNemar tests. Failed predictions",
+        "in italics. The exploratory label-noise sweep had no written prediction and is not listed.}",
         "\\label{tab:predictions}",
         "\\footnotesize",
         "\\setlength{\\tabcolsep}{4pt}",
-        "\\renewcommand{\\arraystretch}{1.12}",
+        "\\renewcommand{\\arraystretch}{1.05}",
         "\\begin{tabularx}{\\textwidth}{@{}l X c l l@{}}",
         "\\toprule",
         "Study & Prediction (written before the runs) & Bar & Observed & Outcome \\\\",

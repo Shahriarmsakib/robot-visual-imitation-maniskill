@@ -28,7 +28,7 @@ for i in range(1, len(ends)):
 for y, lab, col in ends:
     ax.text(x[-1] + 0.12, y, lab, va="center", ha="left", fontsize=7.5, color=INK)
 ax.set_xticks(x, [s[1] for s in stages])
-ax.tick_params(axis="x", length=0)
+ax.tick_params(axis="x", length=0, pad=5)
 ax.set_xlim(-0.15, x[-1] + 1.15)
 ax.set_ylim(0, 105)
 ax.set_yticks([0, 25, 50, 75, 100])

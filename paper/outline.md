@@ -5,11 +5,26 @@ table lets the reader check. Every number below is copied from the result file n
 Seeds: three wherever a mean is given, unless stated. Success = CPU success at end on 100 test scenes (scene seed
 10000); paired exact McNemar tests (`results/action_free/noise_sweep/paired_tests.json`).
 
-## Working title (pick later)
+## Working title (chosen 2026-12-05)
+
+**Beyond Per-Step Accuracy: Diagnosing and Reducing Structured Pseudo-Label Errors in Label-Efficient Robot Visual
+Imitation**
+
+"Reducing", not "fixing": anchoring removes most shrinkage and halves the 10-step drift, but errors still persist
+(lag-1 autocorrelation 0.74–0.77 vs 0.81–0.84) and a gap of ~20 to true labels remains. "Label-efficient": 100 of
+1,000 demos labelled (10%), plus N = 25 and 50; the introduction should state this early. Shorter fallback: drop
+"Robot".
+
+Earlier candidates:
 
 1. *Accurate Pseudo-Labels Can Still Fail: How Error Accumulation Breaks Imitation from Action-Free Video*
 2. *Beyond Per-Step Accuracy: Label Errors That Accumulate Break Visual Imitation, and Anchoring Fixes Them*
 3. *Why Inverse-Dynamics Pseudo-Labels Fail Visual Imitation, and How Image Anchoring Recovers It*
+
+## Authors (decided 2026-12-05)
+
+Shahriar M. Sakib (corresponding) and Khandaker Nusaiba Hafiz, University of California, Riverside, Riverside, CA,
+USA. Emails and ORCIDs are kept outside this public repo. Independent research: no funding acknowledgment.
 
 ## Abstract (draft skeleton, ~150 words)
 
@@ -75,14 +90,19 @@ IDMs); ACT (Zhao et al. 2023); ManiSkill 3.
 
 ## III. Setup and notation (0.6 page)
 
-- Task and policy: ManiSkill 3 `PickCube-v1`, Panda, one 128 × 128 RGB camera, ACT, `pd_ee_delta_pos` (action 1.0 =
-  10 cm), 12k training steps, 1,000 motion-planning demos: N = 100 labelled (0–99), 900 action-free (100–999).
+- Task and policy: ManiSkill 3 `PickCube-v1`, Panda, one 128 × 128 RGB camera, ACT, `pd_ee_delta_pos` (action 1.0
+  commands a 10 cm target offset; the motion executed per step is smaller and lags the command), 12k training steps, 1,000 motion-planning demos: N = 100 labelled (0–99), 900 action-free (100–999).
 - Evaluation: CPU simulation, 100 test scenes, success at end; three training seeds; paired exact McNemar tests;
   failure stages (grasp, stable lift, goal reached).
 - Pre-registration: each experiment's plan and prediction committed before its run (`experiments/phase3_*.md`).
 - Equations:
-  - (1) pseudo-label $\hat a_t = f_\theta(o_t, o_{t+1})$, label error $e_t = \hat a_t - a_t$.
-  - (2) path implied by the labels $\hat p_t = p_0 + \kappa \sum_{s<t} \hat a_s$, $\kappa$ = 10 cm.
+  - (1) pseudo-label $\hat a_t = f_\theta(o_t, o_{t+1}, o_{t+2})$, label error $e_t = \hat a_t - a_t$. Our IDM takes
+    three consecutive frames (offsets 0, 1, 2): the 3k and 60k IDMs whose raw labels train policies, the IDM inside
+    the anchored labeller, PullCube and the label budget. Two frames (0, 1) only for the recipe of Morin et al. and
+    for the 3k IDM inside the labeller (the "better IDM inside the anchored labeller" comparison). (`idm_metrics.csv`, column `offsets`; `scripts/run_phase3_noise.sh`.)
+  - (2) commanded path implied by the labels $\hat p_t = p_0 + \kappa \sum_{s<t} \hat a_s$ with the controller's
+    nominal scale $\kappa$ = 10 cm per action unit. Used only for display (`fig_method` (c), `fig_trajectories` (a));
+    it is the commanded, not the executed, path. All label-error measures are in action units (no $\kappa$).
   - (3) label-quality measures: per-step R², slope $\beta$ (least-squares fit of $\hat a$ on $a$), lag-1 error
     autocorrelation $\rho$, $h$-step drift $E_h$ (defined in (4)).
 
@@ -104,10 +124,10 @@ IDMs); ACT (Zhao et al. 2023); ManiSkill 3.
 - Rescaling the IDM labels to undo the shrinkage makes them worse: 10 vs 24 (p = 0.007, one seed), because it also
   enlarges their persistent errors (`experiments/phase3_idm_rescale.md`).
 - Equations:
-  - (4) accumulated error $E_h = \kappa \sum_{s=t}^{t+h-1} e_s$.
-  - (5) for stationary errors with autocorrelation $r_k$: $\mathrm{Var}(E_h) = \kappa^2 \sigma^2 \big(h + 2\sum_{k=1}^{h-1}(h-k)\,r_k\big)$;
-    for independent errors this is $h\sigma^2\kappa^2$, so $E_h$ grows as $\sqrt h$; correlated errors grow faster,
-    and a slope $\beta < 1$ adds a systematic term $(1-\beta)\,\kappa \sum \hat a$ that never averages out.
+  - (4) accumulated error $E_h = \sum_{s=t}^{t+h-1} e_s$ (action units, as computed in `error_metrics.py`).
+  - (5) for stationary errors with autocorrelation $r_k$: $\mathrm{Var}(E_h) = \sigma^2 \big(h + 2\sum_{k=1}^{h-1}(h-k)\,r_k\big)$;
+    for independent errors this is $h\sigma^2$, so $E_h$ grows as $\sqrt h$; correlated errors grow faster,
+    and a slope $\beta < 1$ adds a systematic term $(1-\beta) \sum a$ that never averages out.
 - Check against the data (all from `error_metrics.json`, 10-step drift / 1-step error): random noise 3.15–3.17
   (= √10, as independence predicts); persistent noise 8.5; shrink × 0.7 9.9; raw 60k-IDM labels 8.1–8.4; anchored
   labels 6.0–6.8, with the smallest absolute 10-step drift of all learned labels (0.10–0.11 vs 0.20–0.23 action
@@ -118,7 +138,8 @@ IDMs); ACT (Zhao et al. 2023); ManiSkill 3.
 
 - 33 label sets (synthetic, IDM, anchored), Spearman correlation with success, bootstrap 95% CI
   (`results/action_free/error_metrics/`): per-step R² +0.56 [+0.18, +0.84]; 10-step drift −0.86 [−0.95, −0.68];
-  slope +0.84 [+0.62, +0.98]; error autocorrelation −0.77 [−0.93, −0.49]. Correlation peaks at 10–20 steps; ACT
+  slope +0.84 [+0.62, +0.98]; error autocorrelation −0.77 [−0.93, −0.49]. Figure: measures ranked by |ρ| (a) and success vs 10-step error with random vs persistent noise highlighted
+  (same per-step R², 94 vs 49) (b). Correlation peaks at 10–20 steps; ACT
   predicts chunks of 30.
 - Caveat stated in the text: shrink × 0.7 and random CNN-level noise have nearly the same 10-step drift (0.155 vs
   0.156) but 25 vs 92.5 success, so drift is not the whole story; slope (systematic shrinkage) matters on its own.
@@ -132,13 +153,20 @@ IDMs); ACT (Zhao et al. 2023); ManiSkill 3.
 
 ## VII. F4: Anchoring the labels to the images recovers most of the gap (1.3 pages)
 
-- Method (one paragraph plus equations): a position CNN reads the gripper position from each frame; a Kalman / RTS
-  smoother fuses it with the IDM's motion; labels are the smoothed position differences; gripper from the IDM.
-  Trained on 80% of the labelled demos, noise variances fitted on the other 20%; no true action of an action-free
-  demo is used.
-  - (7) motion model $p_{t+1} = p_t + \kappa \hat a_t + w_t$, $w_t \sim \mathcal N(0, Q)$.
-  - (8) measurement $y_t = p_t + v_t$, $v_t \sim \mathcal N(0, R)$; $Q, R$ from the calibration demos.
-  - (9) labels $\tilde a_t = (\tilde p_{t+1} - \tilde p_t)/\kappa$ from the RTS-smoothed positions $\tilde p$.
+- Method (one paragraph plus equations; as in `scripts/labeller_smoke.py`): a position CNN reads the gripper
+  position from each frame; a Kalman / RTS smoother (per axis) fuses it with the motion the IDM's actions imply;
+  the smoothed positions are mapped back to actions; gripper from the IDM. The IDM and the position CNN train on 80%
+  of the labelled demos (0–79), the noise variances Q, R are fitted on the other 20% (80–99); the two linear maps
+  below are fitted on all labelled demos, from their recorded gripper positions and true actions. No true action or
+  recorded position of an action-free demo is used.
+  - (7) motion model $p_{t+1} = p_t + M\,[\hat a_t, \hat a_{t-1}, \hat a_{t-2}, 1] + w_t$, $w_t \sim \mathcal N(0, Q)$;
+    $M$ a ridge fit of the displacement on the current and two previous commands (the controller lags), not a fixed
+    scale (fit R² in `labeller_*calibration*.json`, key `action_to_motion_fit_r2`).
+  - (8) measurement $y_t = p_t + v_t$, $v_t \sim \mathcal N(0, R)$, $y_t$ the CNN's position; $Q, R$ from the
+    calibration demos.
+  - (9) labels $\tilde a_t = \mathrm{clip}_{[-1,1]}\big(W [\tilde d_{t-1}, \tilde d_t, \tilde d_{t+1}, \tilde d_{t+2}, 1]\big)$,
+    $\tilde d_t = \tilde p_{t+1} - \tilde p_t$ from the RTS-smoothed positions; $W$ a ridge fit of the action on
+    the surrounding displacements (key `pos_to_action_fit_r2`). Not a plain difference divided by a scale.
 - Results (`results/action_free/labeller_idm60k/README.md`, `paired_tests.json`): 64, 86, 78 (mean 76) vs raw IDM
   17, 24, 31 (paired p ≤ 2e-11 at each seed); true labels 95–97. A gap of about 20 to the upper bound remains.
 - Label budget (`results/action_free/label_budget/README.md`): means raw / anchored at N = 100: 24 / 76; N = 50:

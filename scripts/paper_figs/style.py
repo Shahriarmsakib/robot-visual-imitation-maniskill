@@ -34,6 +34,7 @@ def setup():
         "axes.edgecolor": MUTED, "axes.linewidth": 0.6, "axes.labelcolor": INK, "text.color": INK,
         "xtick.color": INK2, "ytick.color": INK2, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
         "xtick.major.size": 2.5, "ytick.major.size": 2.5,
+        "axes.labelpad": 2.0, "xtick.major.pad": 2.0, "ytick.major.pad": 2.0,  # tight label gaps (chosen 2026-12-05)
         "axes.spines.top": False, "axes.spines.right": False,
         "axes.grid": True, "axes.grid.axis": "y", "grid.color": GRID, "grid.linewidth": 0.5,
         "axes.axisbelow": True, "legend.frameon": False,
@@ -45,6 +46,12 @@ def setup():
 def counts():
     """Per-condition stage counts (CPU failure analysis, 100 scenes) from the paired-test output."""
     return json.load(open(ROOT / "results/action_free/noise_sweep/paired_tests.json"))["counts"]
+
+
+def bigger():
+    """Larger text for full-width figures with many panels (fig_success, fig_trajectories)."""
+    mpl.rcParams.update({"font.size": 9, "axes.titlesize": 9, "axes.labelsize": 9, "xtick.labelsize": 8.5,
+                         "ytick.labelsize": 8.5, "legend.fontsize": 8.5})
 
 
 def save(fig, name):

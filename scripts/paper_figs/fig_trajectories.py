@@ -9,12 +9,13 @@ import sys
 import h5py
 import numpy as np
 import matplotlib.pyplot as plt
-from style import C, INK, INK2, MUTED, FULL, ROOT, setup, save
+from style import C, INK, INK2, MUTED, FULL, ROOT, setup, bigger, save
 
 sys.path.insert(0, str(ROOT))
 from src.action_free.data import ACTION_FREE_POOL, DEFAULT_H5  # noqa: E402
 
 setup()
+bigger()
 CM = 10.0  # pd_ee_delta_pos: action 1.0 commands 0.1 m = 10 cm (ManiSkill Panda, normalised action)
 idm = np.load(ROOT / "runs/kaggle_s25/labels/noise_idm60k_wl.npz")
 fus = np.load(ROOT / "runs/kaggle_s25/labels/noise_fusion_i60.npz")
@@ -27,7 +28,7 @@ demo = order[len(order) // 2]
 print(f"demo {demo}: end-point error IDM {e_idm[demo]:.2f} cm, anchored {endpoint(fus, demo):.2f} cm; "
       f"median over 900: IDM {np.median(list(e_idm.values())):.2f} cm, anchored {np.median([endpoint(fus, k) for k in true]):.2f} cm")
 
-fig = plt.figure(figsize=(FULL, 2.3))
+fig = plt.figure(figsize=(FULL, 2.55))
 gs = fig.add_gridspec(1, 4, width_ratios=[1, 1, 1, 1.55], wspace=0.42)
 series = [("True", true, C["true"], "-"), ("IDM", idm, C["idm"], "-"), ("Anchored", fus, C["fusion"], "-")]
 for j, axis in enumerate("xyz"):
@@ -35,16 +36,16 @@ for j, axis in enumerate("xyz"):
     for lab, src, col, ls in series:
         y = CM * np.concatenate([[0], np.cumsum(src[demo][:, j].astype(np.float64))])
         ax.plot(y, color=col, lw=1.5 if lab != "True" else 1.8, ls=ls, zorder=3 if lab == "True" else 2)
-    ax.set_title(f"{axis}", loc="center", fontsize=8)
+    ax.set_title(f"{axis}", loc="center", fontsize=9)
     ax.set_xlabel("Step")
     ax.grid(axis="x", visible=False)
     if j == 0:
         ax.set_ylabel("Commanded displacement (cm)")
-        ax.text(-0.42, 1.12, "(a) Labels on one action-free demo", transform=ax.transAxes, fontweight="bold", fontsize=8)
-    if j == 1:
+        ax.text(-0.42, 1.12, "(a) Labels on one action-free demo", transform=ax.transAxes, fontweight="bold", fontsize=9)
+    if j == 0:
         from matplotlib.lines import Line2D
         ax.legend(handles=[Line2D([], [], color=col, lw=1.6, label=lab)
-                           for lab, _, col, _ in series], loc="upper left", handlelength=1.4, borderaxespad=0.1)
+                           for lab, _, col, _ in series], loc="upper left", handlelength=1.0, handletextpad=0.4, borderaxespad=0.2, fontsize=7.5, labelspacing=0.3)
 
 ax = fig.add_subplot(gs[0, 3])
 M = ROOT / "results/action_free"
@@ -66,12 +67,12 @@ for lab, col, files in runs:
     ax.plot(t, med, color=col, lw=1.6)
     print(f"{lab}: median cube-to-goal at step 99: {med[-1]:.2f} cm")
 ax.axhline(2.5, color=MUTED, lw=0.7, ls=(0, (3, 2)))
-ax.text(3, 2.6, "goal tolerance", fontsize=6.8, color=INK2, va="bottom")
+ax.text(3, 2.6, "goal tolerance", fontsize=8, color=INK2, va="bottom")
 ax.set_yscale("log"); ax.set_ylim(0.5, 40)
 ax.set_yticks([0.5, 1, 2.5, 5, 10, 20], ["0.5", "1", "2.5", "5", "10", "20"]); ax.minorticks_off()
 ax.set_xlim(0, 100); ax.set_xticks([0, 25, 50, 75, 100])
 ax.legend([plt.Line2D([], [], color=c, lw=1.6) for _, c, _ in runs], ["True", "Anchored", "Shrunk ×0.7", "IDM"], loc="lower left",
-          handlelength=1.4, borderaxespad=0.2)
+          handlelength=1.2, borderaxespad=0.2, fontsize=7.5, labelspacing=0.3)
 ax.set_xlabel("Step")
 ax.set_ylabel("Cube-to-goal distance (cm)")
 ax.grid(axis="x", visible=False)

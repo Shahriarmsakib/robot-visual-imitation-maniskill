@@ -1,78 +1,67 @@
-"""Which label-error measure predicts policy success? Per-step R² vs error accumulated over 10 steps, and the rank
-correlation as a function of the horizon. Data: results/action_free/error_metrics/error_metrics.json (exploratory)."""
+"""Which label-error measure predicts policy success? (a) Every measure ranked by its rank correlation with success,
+with a 95% bootstrap interval; (b) success against the error accumulated over 10 steps, with two label sets of the
+same per-step R² highlighted (random vs persistent noise). PickCube only, 33 label sets.
+Data: results/action_free/error_metrics/error_metrics.json (exploratory)."""
 import json
-import numpy as np
+
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from style import C, INK, INK2, MUTED, FULL, ROOT, setup, save
+
+from style import C, INK, INK2, GRID, FULL, ROOT, setup, save
 
 setup()
 d = json.load(open(ROOT / "results/action_free/error_metrics/error_metrics.json"))
-G = {  # group: (legend name, colour, marker, filled)
-    "true": ("True labels", C["true"], "o", True),
-    "random": ("Random noise", C["random"], "o", True),
-    "struct": ("Shrinkage / persistent noise", C["struct"], "D", True),
-    "idm_under": ("IDM, undertrained", C["other"], "v", True),
-    "idm": ("IDM", C["idm"], "^", True),
-    "fusion": ("Anchored (ours)", C["fusion"], "s", True),
-    "fusion_tg": ("Anchored, true gripper", C["fusion"], "s", False),
-}
 rows = d["sets"]
-fig, axes = plt.subplots(1, 3, figsize=(FULL, 2.55), gridspec_kw={"width_ratios": [1, 1, 1.05], "wspace": 0.36})
+GRP = {"true": "ok", "random": "ok", "struct": "struct", "idm_under": "idm", "idm": "idm", "fusion": "fusion",
+       "fusion_tg": "fusion"}
+G4 = {"ok": ("True labels / random noise", C["random"]), "struct": ("Structured noise", C["struct"]),
+      "idm": ("Raw IDM", C["idm"]), "fusion": ("Anchored (ours)", C["fusion"])}
+HL = {"random xy, R² 0.25": "random noise", "persistent xy (AR 0.9)": "persistent noise"}  # same per-step R² (0.50)
+M = [("Per-step R²", "step_r2"), ("Per-step RMSE", "step_rmse"), ("Gripper accuracy", "gripper_acc"),
+     ("Error persistence", "err_autocorr"), ("Slope (shrinkage)", "slope"),
+     ("5-step error", "drift5_rmse"), ("10-step error", "drift10_rmse"), ("30-step error", "drift30_rmse")]
+FOCUS = {"drift10_rmse": C["fusion"], "step_r2": C["idm"]}
 
+fig, (fa, fb) = plt.subplots(1, 2, figsize=(FULL, 2.55), gridspec_kw={"width_ratios": [1.05, 1], "wspace": 0.55})
 
-def scatter(ax, key, xlabel, rho_key, tx, ty, ha):
-    for g, (lab, col, m, filled) in G.items():
-        r = [x for x in rows if x["group"] == g]
-        ax.scatter([x[key] for x in r], [x["success"] for x in r], s=22, marker=m, zorder=3,
-                   color=col if filled else "white", edgecolor="white" if filled else col, linewidth=0.6 if filled else 1.1)
-    rho, ci = d["all"][rho_key]["rho"], d["all"][rho_key]["ci95"]
-    ax.text(tx, ty, f"Spearman ρ = {rho:+.2f}\n95% CI [{ci[0]:+.2f}, {ci[1]:+.2f}]", transform=ax.transAxes, ha=ha, va="top",
-            fontsize=7.5, color=INK, linespacing=1.3)
-    ax.set_xlabel(xlabel)
-    ax.set_ylim(-4, 104); ax.set_yticks([0, 25, 50, 75, 100])
-    ax.grid(axis="x", visible=False)
+# (a) |rho| of each measure with its 95% interval (sign folded: higher = better predictor)
+for i, (lab, k) in enumerate(M):
+    rho, (lo, hi) = d["all"][k]["rho"], d["all"][k]["ci95"]
+    if rho < 0:
+        rho, lo, hi = -rho, -hi, -lo
+    col = FOCUS.get(k, INK2)
+    fa.plot([lo, hi], [i, i], color=col, lw=1.4, solid_capstyle="round")
+    fa.scatter([rho], [i], s=34, color=col, edgecolor="white", zorder=3)
+    fa.text(1.02, i, f"{rho:.2f}", va="center", fontsize=7, color=col, fontweight="bold" if k in FOCUS else "normal")
+fa.set_yticks(range(len(M)), [m[0] for m in M])
+for t, (_, k) in zip(fa.get_yticklabels(), M):
+    if k in FOCUS:
+        t.set_color(FOCUS[k]); t.set_fontweight("bold")
+fa.set_xlim(0, 1); fa.set_ylim(-0.6, len(M) - 0.4)
+fa.grid(axis="y", visible=False); fa.grid(axis="x", visible=True, color=GRID, lw=0.5)
+fa.set_xlabel("|Spearman ρ| with success (95% CI)")
+fa.set_title("(a) How well each label measure predicts success", loc="left")
 
+# (b) success vs 10-step error
+for g4, (lab, col) in G4.items():
+    r = [x for x in rows if GRP[x["group"]] == g4 and x["name"] not in HL]
+    fb.scatter([x["drift10_rmse"] for x in r], [x["success"] for x in r], s=24, color=col, alpha=0.85,
+               edgecolor="white", lw=0.5, zorder=3)
+for name, lab in HL.items():
+    x = next(r for r in rows if r["name"] == name)
+    fb.scatter([x["drift10_rmse"]], [x["success"]], s=70, color=G4[GRP[x["group"]]][1], edgecolor=INK, lw=1.0, zorder=5)
+    fb.annotate(lab, (x["drift10_rmse"], x["success"]), xytext=(8, 0), textcoords="offset points", va="center",
+                fontsize=7, color=INK, fontweight="bold")
+rho, ci = d["all"]["drift10_rmse"]["rho"], d["all"]["drift10_rmse"]["ci95"]
+fb.text(0.97, 0.80, f"ρ = {rho:+.2f}  [{ci[0]:+.2f}, {ci[1]:+.2f}]", transform=fb.transAxes, ha="right", va="top",
+        fontsize=7.5, fontweight="bold", color=INK)
+fb.text(0.97, 0.69, "random and persistent noise:\nsame per-step R² (0.50)", transform=fb.transAxes, ha="right",
+        va="top", fontsize=6.8, color=INK2)
+fb.set_xlim(-0.03, 0.95); fb.set_ylim(-5, 105); fb.set_yticks([0, 25, 50, 75, 100]); fb.grid(axis="x", visible=False)
+fb.set_xlabel("10-step error (RMSE, action units)"); fb.set_ylabel("Success (%)")
+fb.set_title("(b) Success vs 10-step error", loc="left")
 
-def note(ax, name, key, text, dx, dy, ha="left"):
-    r = next(x for x in rows if x["name"] == name)
-    ax.annotate(text, (r[key], r["success"]), xytext=(dx, dy), textcoords="offset points", fontsize=6.8, color=INK2,
-                ha=ha, va="center", arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.5, shrinkA=0, shrinkB=2.5))
-
-
-scatter(axes[0], "step_r2", "Per-step R² of the labels", "step_r2", 0.03, 0.66, "left")
-axes[0].set_xlim(-0.05, 1.05)
-axes[0].set_ylabel("Success rate (%)")
-axes[0].set_title("(a) Per-step accuracy", loc="left")
-note(axes[0], "random xy, R² 0.25", "step_r2", "random noise", 0, -14, "center")
-note(axes[0], "shrunk ×0.7", "step_r2", "shrunk ×0.7", -10, -10, "right")
-
-scatter(axes[1], "drift10_rmse", "10-step error (RMSE, action units)", "drift10_rmse", 0.97, 0.80, "right")
-axes[1].set_xlim(-0.03, 0.95)
-axes[1].set_title("(b) Error accumulated over 10 steps", loc="left")
-note(axes[1], "random xy, R² 0.25", "drift10_rmse", "random noise", 22, 0)
-note(axes[1], "shrunk ×0.7", "drift10_rmse", "shrunk ×0.7", 12, 4)
-note(axes[1], "persistent xy (AR 0.9)", "drift10_rmse", "persistent noise", 8, 9)
-
-ax = axes[2]
-ks = [1, 2, 5, 10, 20, 30]
-for scope, ls, lab in (("all", "-", f"all (n = {len(rows)})"),
-                       ("true_gripper_only", (0, (3, 2)), f"true gripper (n = {sum(r['gripper_acc'] == 1 for r in rows)})")):
-    r = np.array([-d[scope][f"drift{k}_rmse"]["rho"] for k in ks])
-    lo = np.array([-d[scope][f"drift{k}_rmse"]["ci95"][1] for k in ks]); hi = np.array([-d[scope][f"drift{k}_rmse"]["ci95"][0] for k in ks])
-    if scope == "all":
-        ax.fill_between(ks, lo, hi, color=INK, alpha=0.08, lw=0)
-    ax.plot(ks, r, color=INK, lw=1.5, ls=ls, marker="o", ms=3.5, mec="white", mew=0.6, label=lab)
-ax.set_xscale("log"); ax.set_xticks(ks, [str(k) for k in ks]); ax.minorticks_off()
-ax.set_xlabel("Horizon (steps)")
-ax.set_ylabel("|ρ|, error vs success")
-ax.set_ylim(0, 1); ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
-ax.axvline(30, color=MUTED, lw=0.6, ls=":")
-ax.text(29, 0.04, "ACT chunk", ha="right", fontsize=6.8, color=INK2)
-ax.set_title("(c) Correlation vs horizon", loc="left")
-ax.legend(loc="lower right", bbox_to_anchor=(1.0, 0.1), handlelength=2.0, borderaxespad=0.2)
-
-handles = [Line2D([], [], ls="", marker=m, ms=5, color=col if f else "white", markeredgecolor="white" if f else col,
-                  markeredgewidth=0.6 if f else 1.1, label=lab) for lab, col, m, f in G.values()]
-fig.legend(handles=handles, loc="lower center", ncol=7, bbox_to_anchor=(0.5, -0.17), handletextpad=0.2, columnspacing=1.1)
+h = [Line2D([], [], ls="", marker="o", ms=5.5, color=c, mec="white", label=l) for l, c in G4.values()]
+h.append(Line2D([], [], ls="", marker="o", ms=7, color="white", mec=INK, mew=1.0, label="highlighted example"))
+fig.legend(handles=h, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.10), handletextpad=0.2, columnspacing=1.4)
 save(fig, "fig_error_metrics")
