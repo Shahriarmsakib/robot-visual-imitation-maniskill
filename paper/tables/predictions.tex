@@ -2,45 +2,39 @@
 % Needs \usepackage{booktabs,tabularx,xcolor} in the preamble.
 \begin{table*}[t]
 \centering
-\caption{Every prediction written before its runs, and its outcome. Successes out of 100 test scenes (CPU, 100
-labelled demos unless stated); Bar: threshold fixed beforehand; paired exact McNemar tests. Failed predictions
-in italics. The exploratory label-noise sweep had no written prediction and is not listed.}
+\caption{Predictions written before their runs and their outcomes. The 23 predictions are grouped by study
+(\#: predictions per row; the full list with thresholds and plan files is in the code repository). Success out of
+100 test scenes (CPU, $N = 100$ unless stated); threshold fixed beforehand; paired exact McNemar tests. Outcomes
+that went against the prediction in italics. The exploratory label-noise sweep and accumulated-error analysis had
+no written prediction and are not listed.}
 \label{tab:predictions}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.05}
-\begin{tabularx}{\textwidth}{@{}l X c l l@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}X c c >{\raggedright\arraybackslash}p{4.3cm} l@{}}
 \toprule
-Study & Prediction (written before the runs) & Bar & Observed & Outcome \\
+Study & Hypothesis (written before the runs) & \# & Threshold & Observed & Outcome \\
 \midrule
-\textbf{IDM training} & Trained IDM labels exceed 25 and the $\times$0.7 shrink & $>$ 25 & 27--39 in 5 of 6; level with $\times$0.7 & Partly held \\  % phase3_idm_budget.md
-\textcolor{black!55}{3 seeds} & They stay below true labels at most seeds & $<$ 90 & 24--39 (true labels 95--97) & Held \\  % phase3_idm_budget.md
- & A 6$\times$ costlier IDM recipe is at least as good & $\ge$ & 27, 29, 39 vs 30, 24, 31 & Inconclusive \\  % phase3_idm_budget.md
+\textbf{IDM training}\newline\textcolor{black!55}{3 seeds} & Well-trained IDM labels exceed 25 and the $\times$0.7 shrink, but stay below true labels & 2 & $>$ 25; $<$ 90 & 24--39 (true 95--97); level with $\times$0.7 & Partly supported \\
+ & A 6$\times$ costlier IDM recipe is at least as good & 1 & $\ge$ & 27, 29, 39 vs 30, 24, 31 & Inconclusive \\
 \midrule
-\textbf{Rescaled labels} & Undoing the shrinkage gives $\ge$ 80, 45--55 or $\approx$ 30 & $\ge$ 30 & 10 vs 24 unscaled ($p = 0.007$) & \textit{Not held} \\  % phase3_idm_rescale.md
+\textbf{Action rescaling}\newline\textcolor{black!55}{1 seed} & Undoing the shrinkage raises success ($\ge$ 80, 45--55 or $\approx$ 30) & 1 & $\ge$ 30 & 10 vs 24 ($p = 0.007$) & \textit{Not supported} \\
 \midrule
-\textbf{Anchored labels} & Anchored beat raw IDM labels at every seed & +15 & +47, +62, +47 ($p \le 2\times10^{-11}$) & Held \\  % phase3_fusion_idm60k.md
-\textcolor{black!55}{3 seeds} & Better IDM helps inside the labeller & $\ge$ & mean 76 vs 71; seed 1: 86 vs 87 & Partly held \\  % phase3_fusion_idm60k.md
- & Anchored labels stay below true labels & $<$ 90 & 64, 86, 78 & Held \\  % phase3_fusion_idm60k.md
+\textbf{Position anchoring}\newline\textcolor{black!55}{3 seeds} & Anchored labels beat raw IDM labels at every seed, but stay below true labels & 2 & +15; $<$ 90 & 64, 86, 78 vs 17, 24, 31 & Supported \\
+ & A better IDM helps inside the labeller & 1 & $\ge$ & mean 76 vs 71; seed 1: 86 vs 87 & Partly supported \\
 \midrule
-\textbf{Label budget} & Anchored beat raw IDM, every N and seed & all & 9 of 9 pairs ($p \le 0.001$) & Held \\  % phase3_label_budget.md
-\textcolor{black!55}{N = 25, 50; 3 seeds} & Raw IDM labels collapse at N = 25 & $<$ 15 & mean 3.3 & Held \\  % phase3_label_budget.md
- & Anchored advantage at N = 25 and 50 & $\ge$ 15 & 16.0 and 47.3 & Held \\  % phase3_label_budget.md
+\textbf{Label budget}\newline\textcolor{black!55}{N = 25, 50; 3 seeds} & Anchoring beats raw IDM labels at every N and seed; raw IDM labels collapse at N = 25 & 3 & $\ge$ 15; $<$ 15 & +16.0 and +47.3 (9 of 9 pairs); raw 3.3 & Supported \\
 \midrule
-\textbf{Labelled demos only} & Labelled demos alone stay low at N = 25 and 50 & $\le$ 10 & means 0.3 and 0.0 & Held \\  % phase3_labelled_only.md
-\textcolor{black!55}{N = 25, 50; 3 seeds} & Anchored beat labelled-only, every N and seed & +10, +30 & 6 of 6; +19.0 and +57.7 & Held \\  % phase3_labelled_only.md
- & Raw IDM $\ge$ labelled-only at N = 50 & $\ge$ & 10.3 vs 0.0 & Held \\  % phase3_labelled_only.md
- & At N = 25: inconclusive if both below 10 & $<$ 10 & 3.3 vs 0.3 & Inconclusive \\  % phase3_labelled_only.md
+\textbf{Labelled demos only}\newline\textcolor{black!55}{N = 25, 50; 3 seeds} & Labelled demos alone stay low, and anchored labels beat them at every N and seed & 2 & $\le$ 10; +10, +30 & means 0.3, 0.0; 6 of 6 & Supported \\
+ & Raw IDM labels at least match labelled demos alone & 2 & $\ge$ & N = 50: 10.3 vs 0.0; N = 25: 3.3 vs 0.3 & Supported; N = 25 inconcl. \\
 \midrule
-\textbf{Second task} & StackCube true-label policy is usable (12k steps) & $\ge$ 70 & 36 & \textit{Not held} \\  % phase3_stackcube.md
-\textcolor{black!55}{1 seed; PullCube 3} & StackCube raw IDM labels fall well below it & $\ge$ 30 & 0; upper bound too low & Not testable \\  % phase3_stackcube.md
- & StackCube usable with the official 30k steps & $\ge$ 70 & 15 & \textit{Not held} \\  % phase3_stackcube.md
- & PushCube true-label policy is usable & $\ge$ 70 & 24 & \textit{Not held} \\  % phase3_pushcube.md
- & PushCube raw IDM labels fall well below it & $\ge$ 20 & 49 vs 24 ($p = 0.0003$) & \textit{Reversed} \\  % phase3_pushcube.md
- & PullCube true-label policy is usable & $\ge$ 70 & 83 & Held \\  % phase3_pullcube.md
- & PullCube raw IDM: $\ge$ 20 below = carries over & rule & 79 vs 83 ($p = 0.54$) & No gap \\  % phase3_pullcube.md
- & PullCube raw IDM within 10 of true (mean) & $<$ 10 & 80.3 vs 78.3 & Held \\  % phase3_pullcube.md
- & PullCube anchored $\le$ 10 below raw IDM (mean) & $\le$ 10 & 83.3 vs 80.3 & Held \\  % phase3_pullcube.md
+\textbf{StackCube}\newline\textcolor{black!55}{1 seed} & The true-label policy is usable (12k and 30k steps), so raw IDM labels can be compared & 3 & $\ge$ 70 & 36 and 15 & \textit{Not supported} \\
+\midrule
+\textbf{PushCube}\newline\textcolor{black!55}{1 seed} & The true-label policy is usable, and raw IDM labels fall well below it & 2 & $\ge$ 70; $\ge$ 20 & 24; raw IDM 49 ($p = 0.0003$) & \textit{Not supported} \\
+\midrule
+\textbf{PullCube}\newline\textcolor{black!55}{3 seeds} & The true-label policy is usable & 1 & $\ge$ 70 & 83; mean 78.3 & Supported \\
+ & Raw IDM labels: $\ge$ 20 below means the gap carries over, $<$ 10 that it is tolerated & 2 & rule; $<$ 10 & 79 vs 83 ($p = 0.54$); mean 80.3 & Tolerated (no gap) \\
+ & Anchored labels no more than 10 below raw IDM labels & 1 & $\le$ 10 & 83.3 vs 80.3 & Supported \\
 \bottomrule
 \end{tabularx}
 \end{table*}

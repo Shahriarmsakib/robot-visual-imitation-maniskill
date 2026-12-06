@@ -179,8 +179,8 @@ IDMs); ACT (Zhao et al. 2023); ManiSkill 3.
 
 ## VIII. How far the findings hold (0.6 page)
 
-- Table I (`paper/tables/predictions.tex`): 23 predictions, outcomes: held, partly held, not held, reversed,
-  inconclusive, not testable, no gap (a rule's reading); none pending.
+- Table I (`paper/tables/predictions.tex`): 23 predictions in 13 grouped rows, outcomes: supported, partly supported, not supported, reversed,
+  inconclusive, not testable, tolerated (no gap; a rule's reading); none pending. Full list: `paper/tables/predictions_full.md`.
 - Second tasks, reported as attempted: StackCube upper bound 36 (12k) and 15 (30k); PushCube 24, where raw IDM labels
   score higher (49); PullCube (sessions 37–39, RL demos, 50-step episodes, three seeds) is usable: upper bound
   83 / 75 / 77 (mean 78.3), and raw IDM labels come level with it (79 / 82 / 80, mean 80.3; no seed significant;

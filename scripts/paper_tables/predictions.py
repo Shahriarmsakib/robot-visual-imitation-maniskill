@@ -1,15 +1,14 @@
-"""Table of every prediction written before its runs (experiments/phase3_*.md) and what happened.
+"""Prediction tables: every prediction written before its runs (experiments/phase3_*.md) and what happened.
 
-One data source, two outputs: paper/tables/predictions.tex (IEEE, booktabs, the deliverable) and
-paper/tables/predictions_preview.png (an approximate matplotlib rendering for checking without LaTeX).
-Numbers are CPU success at end on 100 test scenes unless stated; each row cites its plan file in a comment.
-Outcome words: Held, Partly held, Not held, Reversed, Inconclusive, Not testable, No gap (a rule's reading), Pending.
+One data source, two outputs:
+- paper/tables/predictions.tex: Table I of the paper, the 23 predictions grouped into 13 rows (SUMMARY);
+- paper/tables/predictions_full.md: the full record, one row per prediction with its plan file (GROUPS).
+Numbers are CPU success at end on 100 test scenes unless stated.
+Outcome words: Supported, Partly supported, Not supported, Reversed, Inconclusive, Not testable,
+Tolerated (no gap; a prewritten rule's reading).
 """
-import textwrap
 from pathlib import Path
 
-import matplotlib as mpl
-import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "paper" / "tables"
@@ -18,58 +17,101 @@ OUT = ROOT / "paper" / "tables"
 GROUPS = [
     (("IDM training", "3 seeds"), [
         ("Trained IDM labels exceed 25 and the ×0.7 shrink",
-         "> 25", "27–39 in 5 of 6; level with ×0.7", "Partly held",
+         "> 25", "27–39 in 5 of 6; level with ×0.7", "Partly supported",
          "phase3_idm_budget.md"),
-        ("They stay below true labels at most seeds", "< 90", "24–39 (true labels 95–97)", "Held",
+        ("They stay below true labels at most seeds", "< 90", "24–39 (true labels 95–97)", "Supported",
          "phase3_idm_budget.md"),
         ("A 6× costlier IDM recipe is at least as good", "≥", "27, 29, 39 vs 30, 24, 31", "Inconclusive",
          "phase3_idm_budget.md"),
     ]),
     (("Rescaled labels", "1 seed"), [
         ("Undoing the shrinkage gives ≥ 80, 45–55 or ≈ 30", "≥ 30",
-         "10 vs 24 unscaled ($p = 0.007$)", "Not held", "phase3_idm_rescale.md"),
+         "10 vs 24 unscaled ($p = 0.007$)", "Not supported", "phase3_idm_rescale.md"),
     ]),
     (("Anchored labels", "3 seeds"), [
-        ("Anchored beat raw IDM labels at every seed", "+15", "+47, +62, +47 ($p \\le 2\\times10^{-11}$)", "Held",
+        ("Anchored beat raw IDM labels at every seed", "+15", "+47, +62, +47 ($p \\le 2\\times10^{-11}$)", "Supported",
          "phase3_fusion_idm60k.md"),
-        ("Better IDM helps inside the labeller", "≥", "mean 76 vs 71; seed 1: 86 vs 87", "Partly held",
+        ("Better IDM helps inside the labeller", "≥", "mean 76 vs 71; seed 1: 86 vs 87", "Partly supported",
          "phase3_fusion_idm60k.md"),
-        ("Anchored labels stay below true labels", "< 90", "64, 86, 78", "Held", "phase3_fusion_idm60k.md"),
+        ("Anchored labels stay below true labels", "< 90", "64, 86, 78", "Supported", "phase3_fusion_idm60k.md"),
     ]),
     (("Label budget", "N = 25, 50; 3 seeds"), [
-        ("Anchored beat raw IDM, every N and seed", "all", "9 of 9 pairs ($p \\le 0.001$)", "Held",
+        ("Anchored beat raw IDM, every N and seed", "all", "9 of 9 pairs ($p \\le 0.001$)", "Supported",
          "phase3_label_budget.md"),
-        ("Raw IDM labels collapse at N = 25", "< 15", "mean 3.3", "Held", "phase3_label_budget.md"),
-        ("Anchored advantage at N = 25 and 50", "≥ 15", "16.0 and 47.3", "Held", "phase3_label_budget.md"),
+        ("Raw IDM labels collapse at N = 25", "< 15", "mean 3.3", "Supported", "phase3_label_budget.md"),
+        ("Anchored advantage at N = 25 and 50", "≥ 15", "16.0 and 47.3", "Supported", "phase3_label_budget.md"),
     ]),
     (("Labelled demos only", "N = 25, 50; 3 seeds"), [
-        ("Labelled demos alone stay low at N = 25 and 50", "≤ 10", "means 0.3 and 0.0", "Held",
+        ("Labelled demos alone stay low at N = 25 and 50", "≤ 10", "means 0.3 and 0.0", "Supported",
          "phase3_labelled_only.md"),
         ("Anchored beat labelled-only, every N and seed", "+10, +30", "6 of 6; +19.0 and +57.7",
-         "Held", "phase3_labelled_only.md"),
-        ("Raw IDM ≥ labelled-only at N = 50", "≥", "10.3 vs 0.0", "Held",
+         "Supported", "phase3_labelled_only.md"),
+        ("Raw IDM ≥ labelled-only at N = 50", "≥", "10.3 vs 0.0", "Supported",
          "phase3_labelled_only.md"),
         ("At N = 25: inconclusive if both below 10", "< 10", "3.3 vs 0.3", "Inconclusive",
          "phase3_labelled_only.md"),
     ]),
     (("Second task", "1 seed; PullCube 3"), [
-        ("StackCube true-label policy is usable (12k steps)", "≥ 70", "36", "Not held", "phase3_stackcube.md"),
+        ("StackCube true-label policy is usable (12k steps)", "≥ 70", "36", "Not supported", "phase3_stackcube.md"),
         ("StackCube raw IDM labels fall well below it", "≥ 30", "0; upper bound too low", "Not testable",
          "phase3_stackcube.md"),
-        ("StackCube usable with the official 30k steps", "≥ 70", "15", "Not held", "phase3_stackcube.md"),
-        ("PushCube true-label policy is usable", "≥ 70", "24", "Not held", "phase3_pushcube.md"),
+        ("StackCube usable with the official 30k steps", "≥ 70", "15", "Not supported", "phase3_stackcube.md"),
+        ("PushCube true-label policy is usable", "≥ 70", "24", "Not supported", "phase3_pushcube.md"),
         ("PushCube raw IDM labels fall well below it", "≥ 20", "49 vs 24 ($p = 0.0003$)", "Reversed",
          "phase3_pushcube.md"),
-        ("PullCube true-label policy is usable", "≥ 70", "83", "Held", "phase3_pullcube.md"),
-        ("PullCube raw IDM: ≥ 20 below = carries over", "rule", "79 vs 83 ($p = 0.54$)", "No gap",
+        ("PullCube true-label policy is usable", "≥ 70", "83", "Supported", "phase3_pullcube.md"),
+        ("PullCube raw IDM: ≥ 20 below = carries over", "rule", "79 vs 83 ($p = 0.54$)", "Tolerated (no gap)",
          "phase3_pullcube.md"),
-        ("PullCube raw IDM within 10 of true (mean)", "< 10", "80.3 vs 78.3", "Held",
+        ("PullCube raw IDM within 10 of true (mean)", "< 10", "80.3 vs 78.3", "Supported",
          "phase3_pullcube.md"),
         ("PullCube anchored ≤ 10 below raw IDM (mean)", "≤ 10", "83.3 vs 80.3",
-         "Held", "phase3_pullcube.md"),
+         "Supported", "phase3_pullcube.md"),
     ]),
 ]
-NEGATIVE = {"Not held", "Reversed"}
+NEGATIVE = {"Not supported", "Reversed"}
+
+# Table I: (study, runs) -> rows of (hypothesis, number of predictions, threshold, observed, outcome)
+SUMMARY = [
+    (("IDM training", "3 seeds"), [
+        ("Well-trained IDM labels exceed 25 and the ×0.7 shrink, but stay below true labels", 2, "> 25; < 90",
+         "24–39 (true 95–97); level with ×0.7", "Partly supported"),
+        ("A 6× costlier IDM recipe is at least as good", 1, "≥", "27, 29, 39 vs 30, 24, 31", "Inconclusive"),
+    ]),
+    (("Action rescaling", "1 seed"), [
+        ("Undoing the shrinkage raises success (≥ 80, 45–55 or ≈ 30)", 1, "≥ 30", "10 vs 24 ($p = 0.007$)",
+         "Not supported"),
+    ]),
+    (("Position anchoring", "3 seeds"), [
+        ("Anchored labels beat raw IDM labels at every seed, but stay below true labels", 2, "+15; < 90",
+         "64, 86, 78 vs 17, 24, 31", "Supported"),
+        ("A better IDM helps inside the labeller", 1, "≥", "mean 76 vs 71; seed 1: 86 vs 87", "Partly supported"),
+    ]),
+    (("Label budget", "N = 25, 50; 3 seeds"), [
+        ("Anchoring beats raw IDM labels at every N and seed; raw IDM labels collapse at N = 25", 3, "≥ 15; < 15",
+         "+16.0 and +47.3 (9 of 9 pairs); raw 3.3", "Supported"),
+    ]),
+    (("Labelled demos only", "N = 25, 50; 3 seeds"), [
+        ("Labelled demos alone stay low, and anchored labels beat them at every N and seed", 2, "≤ 10; +10, +30",
+         "means 0.3, 0.0; 6 of 6", "Supported"),
+        ("Raw IDM labels at least match labelled demos alone", 2, "≥", "N = 50: 10.3 vs 0.0; N = 25: 3.3 vs 0.3",
+         "Supported; N = 25 inconcl."),
+    ]),
+    (("StackCube", "1 seed"), [
+        ("The true-label policy is usable (12k and 30k steps), so raw IDM labels can be compared", 3, "≥ 70",
+         "36 and 15", "Not supported"),
+    ]),
+    (("PushCube", "1 seed"), [
+        ("The true-label policy is usable, and raw IDM labels fall well below it", 2, "≥ 70; ≥ 20",
+         "24; raw IDM 49 ($p = 0.0003$)", "Not supported"),
+    ]),
+    (("PullCube", "3 seeds"), [
+        ("The true-label policy is usable", 1, "≥ 70", "83; mean 78.3", "Supported"),
+        ("Raw IDM labels: ≥ 20 below means the gap carries over, < 10 that it is tolerated", 2, "rule; < 10",
+         "79 vs 83 ($p = 0.54$); mean 80.3", "Tolerated (no gap)"),
+        ("Anchored labels no more than 10 below raw IDM labels", 1, "≤ 10", "83.3 vs 80.3", "Supported"),
+    ]),
+]
+assert sum(r[1] for _, rs in SUMMARY for r in rs) == sum(len(rs) for _, rs in GROUPS) == 23
 
 TEX_ESC = {">": "$>$", "<": "$<$", "≈": "$\\approx$", "≥": "$\\ge$", "≤": "$\\le$", "×": "$\\times$", "–": "--", "−": "$-$", "%": "\\%"}
 
@@ -94,25 +136,29 @@ def write_tex():
         "% Needs \\usepackage{booktabs,tabularx,xcolor} in the preamble.",
         "\\begin{table*}[t]",
         "\\centering",
-        "\\caption{Every prediction written before its runs, and its outcome. Successes out of 100 test scenes (CPU, 100",
-        "labelled demos unless stated); Bar: threshold fixed beforehand; paired exact McNemar tests. Failed predictions",
-        "in italics. The exploratory label-noise sweep had no written prediction and is not listed.}",
+        "\\caption{Predictions written before their runs and their outcomes. The 23 predictions are grouped by study",
+        "(\\#: predictions per row; the full list with thresholds and plan files is in the code repository). Success out of",
+        "100 test scenes (CPU, $N = 100$ unless stated); threshold fixed beforehand; paired exact McNemar tests. Outcomes",
+        "that went against the prediction in italics. The exploratory label-noise sweep and accumulated-error analysis had",
+        "no written prediction and are not listed.}",
         "\\label{tab:predictions}",
         "\\footnotesize",
         "\\setlength{\\tabcolsep}{3pt}",
         "\\renewcommand{\\arraystretch}{1.05}",
-        "\\begin{tabularx}{\\textwidth}{@{}l X c l l@{}}",
+        "\\begin{tabularx}{\\textwidth}{@{}>{\\raggedright\\arraybackslash}p{2.1cm} >{\\raggedright\\arraybackslash}X c c "
+        ">{\\raggedright\\arraybackslash}p{4.3cm} l@{}}",
         "\\toprule",
-        "Study & Prediction (written before the runs) & Bar & Observed & Outcome \\\\",
+        "Study & Hypothesis (written before the runs) & \\# & Threshold & Observed & Outcome \\\\",
         "\\midrule",
     ]
-    for gi, ((study, runs), rows) in enumerate(GROUPS):
+    for gi, ((study, runs), rows) in enumerate(SUMMARY):
         if gi:
             L.append("\\midrule")
-        for ri, (pred, bar, obs, outcome, plan) in enumerate(rows):
-            first = {0: f"\\textbf{{{tex(study)}}}", 1: f"\\textcolor{{black!55}}{{{tex(runs)}}}"}.get(ri, "")
+        for ri, (hyp, n, thr, obs, outcome) in enumerate(rows):
+            # Study name in bold, its seeds / label budget in grey underneath, on the group's first row only.
+            first = (f"\\textbf{{{tex(study)}}}\\newline\\textcolor{{black!55}}{{{tex(runs)}}}" if ri == 0 else "")
             o = f"\\textit{{{outcome}}}" if outcome in NEGATIVE else outcome
-            L.append(f"{first} & {tex(pred)} & {tex(bar)} & {tex(obs)} & {o} \\\\  % {plan}")
+            L.append(f"{first} & {tex(hyp)} & {n} & {tex(thr)} & {tex(obs)} & {o} \\\\")
     L += ["\\bottomrule", "\\end{tabularx}", "\\end{table*}", ""]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "predictions.tex").write_text("\n".join(L))
@@ -121,50 +167,21 @@ def write_tex():
 
 def plain(s):
     return (s.replace("$p = ", "p = ").replace("$p \\le ", "p ≤ ").replace("2\\times10^{-11}", "2e-11")
-            .replace("$", ""))
+            .replace("$\\ge$", "≥").replace("$", ""))
 
 
-def write_preview():
-    mpl.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Times", "DejaVu Serif"],
-                         "font.size": 7.5})
-    cols = [0.0, 0.15, 0.56, 0.62, 0.875]  # x of each column (fraction of width)
-    W = 64  # prediction column wrap width (characters), close to the LaTeX X column at \\footnotesize
-    n = sum(len(textwrap.wrap(r[0], W)) for _, rs in GROUPS for r in rs)
-    rh = 0.034
-    h = 0.12 + rh * (n + 1) + 0.012 * len(GROUPS)
-    fig = plt.figure(figsize=(7.16, 7.16 * h * 0.62))
-    ax = fig.add_axes([0.02, 0.02, 0.96, 0.96]); ax.axis("off")
-    ax.set_xlim(0, 1); ax.set_ylim(h, 0)
-    y = 0.02
-    ax.axhline(y, color="k", lw=0.9)
-    y += rh * 0.85
-    for x, t in zip(cols, ["Study", "Prediction (written before the runs)", "Bar", "Observed", "Outcome"]):
-        ax.text(x, y, t, va="center", ha="center" if t == "Bar" else "left")
-    y += rh * 0.75
-    ax.axhline(y, color="k", lw=0.5)
-    for gi, ((study, runs), rows) in enumerate(GROUPS):
-        if gi:
-            ax.axhline(y, color="k", lw=0.5)
-        y += 0.006
-        for ri, (pred, bar, obs, outcome, _) in enumerate(rows):
-            lines = textwrap.wrap(pred, W)
-            y += rh * 0.6
-            if ri == 0:
-                ax.text(cols[0], y, study, va="center", fontweight="bold")
-            if ri == 1:
-                ax.text(cols[0], y, runs, va="center", color="#777")
-            for li, line in enumerate(lines):
-                ax.text(cols[1], y + li * rh * 0.9, line, va="center")
-            ax.text(cols[2] + 0.025, y, bar, va="center", ha="center")
-            ax.text(cols[3], y, plain(obs), va="center")
-            ax.text(cols[4], y, outcome, va="center", style="italic" if outcome in NEGATIVE else "normal")
-            y += rh * 0.4 + (len(lines) - 1) * rh * 0.9
-        y += 0.006
-    ax.axhline(y, color="k", lw=0.9)
-    fig.savefig(OUT / "predictions_preview.png", dpi=220, bbox_inches="tight", pad_inches=0.03)
-    print("wrote", OUT / "predictions_preview.png")
+def write_full():
+    L = ["# All predictions written before their runs (full record behind Table I)", "",
+         "Generated by `scripts/paper_tables/predictions.py`. Success out of 100 test scenes (CPU, N = 100 unless stated);",
+         "Bar: threshold fixed beforehand; paired exact McNemar tests. Plan and outcome of each: `experiments/<plan file>`.",
+         "", "| Study | Runs | Prediction | Bar | Observed | Outcome | Plan file |", "|---|---|---|---|---|---|---|"]
+    for (study, runs), rows in GROUPS:
+        for pred, bar, obs, outcome, plan in rows:
+            L.append(f"| {study} | {runs} | {pred} | {bar} | {plain(obs)} | {outcome} | `{plan}` |")
+    (OUT / "predictions_full.md").write_text("\n".join(L) + "\n")
+    print("wrote", OUT / "predictions_full.md")
 
 
 if __name__ == "__main__":
     write_tex()
-    write_preview()
+    write_full()
