@@ -116,7 +116,7 @@ IDMs); ACT (Zhao et al. 2023); ManiSkill 3.
   and lifts stably in 83 vs 96, but reaches the goal in only 32 vs 97 (`fig_stages`).
 - Figure: `fig_success` (b).
 
-## V. F2: Structured errors degrade policy performance, random ones do not (0.9 page)
+## V. F2: Structured errors degrade policy performance more than random errors (0.9 page)
 
 - Controlled errors added to the true labels (three seeds; `paired_tests.json`):
   random x, y noise at the 3k IDM's size 93, 95, 93 (mean 94); persistent noise (AR(1), ρ = 0.9) 52, 48, 47
