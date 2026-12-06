@@ -16,8 +16,9 @@ Seeds: three wherever a mean is given, unless stated. Success = CPU success at e
 Problem: learning a visuomotor policy from many action-free demos labelled by an inverse dynamics model (IDM).
 Finding: labels with high per-step accuracy (step R² ≈ 0.86–0.89) still give 24 / 100 success against 96 with true
 labels. Controlled label errors of matched size show why: random errors are harmless (94), errors that persist or
-shrink the motion are not (49, 25). Across 33 label sets, the error accumulated over 10 steps predicts success
-(Spearman ρ = −0.86) far better than per-step R² (ρ = +0.56). Fix: anchoring the labels to the gripper position read
+shrink the motion are not (49, 25). Across 33 label sets on one task, the error accumulated over 10 steps ranks
+success (Spearman ρ = −0.86) far better than per-step R² (ρ = +0.56); on a second task, the level of drift a policy
+tolerates is much higher. Fix: anchoring the labels to the gripper position read
 from each frame (Kalman / RTS fusion) raises success to 76, and keeps an advantage down to 25 labelled demos. Every
 prediction was written before its run; failed ones are reported. Simulation only (ManiSkill PickCube, ACT).
 
@@ -30,7 +31,7 @@ prediction was written before its run; failed ones are reported. Simulation only
 | III | Setup and notation | 0.6 | – | (1)–(3) |
 | IV | F1: IDM labels fail despite high per-step accuracy | 0.6 | `fig_success` (b) | – |
 | V | F2: Structured errors break the policy, random ones do not | 0.9 | `fig_success` (a), `fig_stages` | (4)–(5) |
-| VI | F3: Accumulated error predicts success, per-step accuracy does not | 0.8 | `fig_error_metrics`, `fig_trajectories` | (6) |
+| VI | F3: Within a task, accumulated error predicts success, per-step accuracy does not | 0.8 | `fig_error_metrics`, `fig_trajectories` | (6) |
 | VII | F4: Anchoring the labels to the images recovers most of the gap | 1.3 | `fig_label_budget` | (7)–(9) |
 | VIII | How far the findings hold | 0.6 | `tab:predictions` | – |
 | IX | Limitations and conclusion | 0.5 | – | – |
@@ -53,7 +54,8 @@ Total about 8.0 pages. If space is short: move `fig_stages` to the appendix of t
    - F1 the gap: accurate-looking IDM labels fail (24 vs 96).
    - F2 the cause: errors that persist over time or shrink the motion break the policy; random errors of the same
      per-step size do not (49, 25 vs 94).
-   - F3 the measure: accumulated (10-step) error predicts success, ρ = −0.86 vs +0.56 for per-step R².
+   - F3 the measure: within a task, accumulated (10-step) error ranks label sets by success, ρ = −0.86 vs +0.56 for
+     per-step R²; the drift a policy tolerates depends on the task (PullCube, Section VIII).
    - F4 the fix: image-anchored labels, 76 / 100 (three seeds), still ahead at 25 and 50 labelled demos.
    - A pre-registered protocol: 23 predictions with outcomes, failures included (Table I).
 5. Pointer to `fig_method`.
@@ -112,7 +114,7 @@ IDMs); ACT (Zhao et al. 2023); ManiSkill 3.
   units). Do **not** quote the long-horizon factor (1+ρ)/(1−ρ): it overstates the growth seen at 10 steps.
 - Figures: `fig_success` (a), `fig_stages`.
 
-## VI. F3: Accumulated error predicts success, per-step accuracy does not (0.8 page)
+## VI. F3: Within a task, accumulated error predicts success, per-step accuracy does not (0.8 page)
 
 - 33 label sets (synthetic, IDM, anchored), Spearman correlation with success, bootstrap 95% CI
   (`results/action_free/error_metrics/`): per-step R² +0.56 [+0.18, +0.84]; 10-step drift −0.86 [−0.95, −0.68];
@@ -121,6 +123,9 @@ IDMs); ACT (Zhao et al. 2023); ManiSkill 3.
 - Caveat stated in the text: shrink × 0.7 and random CNN-level noise have nearly the same 10-step drift (0.155 vs
   0.156) but 25 vs 92.5 success, so drift is not the whole story; slope (systematic shrinkage) matters on its own.
   Exploratory analysis (no written prediction).
+- Scope stated in the text: the 33 sets are all PickCube, so the claim is a ranking within one task. The level of
+  drift that breaks a policy is task-specific: PullCube's raw IDM labels drift more than PickCube's and still work
+  (Section VIII). Do not present a drift threshold as task-independent.
 - One demo made concrete: `fig_trajectories` (a) the labels' commanded displacement on one action-free demo,
   (b) cube-to-goal distance at test time (medians: true 1.0, anchored 1.5, shrunk × 0.7 4.3, IDM 4.7 cm).
 - Equation (6): the 10-step drift measure as computed (RMSE of $E_{10}$ over all windows and demos).
@@ -151,18 +156,30 @@ IDMs); ACT (Zhao et al. 2023); ManiSkill 3.
 - Second tasks, reported as attempted: StackCube upper bound 36 (12k) and 15 (30k); PushCube 24, where raw IDM labels
   score higher (49); PullCube (sessions 37–39, RL demos, 50-step episodes, three seeds) is usable: upper bound
   83 / 75 / 77 (mean 78.3), and raw IDM labels come level with it (79 / 82 / 80, mean 80.3; no seed significant;
-  step R² x 0.91–0.94, y 0.91–0.94, z 0.97). By the rule fixed beforehand, PullCube tolerates the IDM's errors. Discussion point (interpretation): the PullCube episodes reach the target at step 6, so label
-  errors have few steps to accumulate, consistent with F3; on PushCube the IDM labels are also accurate (R² ≈ 0.9).
+  step R² x 0.91–0.94, y 0.91–0.94, z 0.97). By the rule fixed beforehand, PullCube tolerates the IDM's errors.
   One seed for StackCube and PushCube, three for PullCube (`results/action_free/pullcube/README.md`).
+- PullCube and F3 (exploratory, `results/action_free/error_metrics/README.md`, `pullcube_error_metrics.json`): the
+  raw IDM labels drift 0.70–0.83 action units over 10 steps, about three times PickCube's raw IDM labels (0.20–0.23,
+  success 17–31), yet reach true-label success; anchoring halves the drift (0.37–0.38) and success barely moves
+  (80.3 → 83.3). So a drift level that breaks one task need not break another: F3 ranks label sets within a task.
+  Do **not** write that PullCube errors "have few steps to accumulate" or that PullCube is "consistent with F3"; this
+  check contradicts it. What does differ (description, not explanation): PullCube's per-step errors are ~4× larger in
+  absolute terms (larger RL actions; 40% clipped), and relative to that they grow less over 10 steps (6.4–6.9× vs
+  8.1–8.4×), shrink the motion less (slope 0.95 vs 0.87) and persist less (0.3 vs 0.8). Possible reasons for the
+  tolerance, stated as untested: short episodes (median 12 steps), commands saturating at ±1, a generous 10 cm target.
+  Caveat: true actions from a CPU replay on the Mac; 671–686 of 696 episodes matched per file.
 - Anchored labels on PullCube (sessions 40–41; prediction 5, held): 82 / 84 / 84, mean 83.3, against raw IDM 80.3
   and true labels 78.3; no paired difference significant. Anchoring costs nothing where raw labels already work.
 
 ## IX. Limitations and conclusion (0.5 page)
 
-- Limitations: simulation only; one task with a usable upper bound; one policy class (ACT) and one action space
+- Limitations: simulation only; one task where raw IDM labels leave a gap (PullCube has none); the accumulated-error
+  measure ranks label sets within a task, and how much drift a policy tolerates differs between tasks (Section VIII),
+  so a task-independent threshold is open; one policy class (ACT) and one action space
   (end-effector position deltas); anchoring needs the gripper visible; a gap of ~20 remains; GPU vs CPU evaluation
   differences (CPU reported throughout).
-- Conclusion: judge pseudo-labels by the error they accumulate over the policy's horizon, not by per-step accuracy;
+- Conclusion: within a task, judge pseudo-labels by the error they accumulate over the policy's horizon, not by
+  per-step accuracy;
   anchoring labels to what the images show removes most of that error.
 
 ## Appendix / supplementary (arXiv only)

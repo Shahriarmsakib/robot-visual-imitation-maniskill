@@ -37,7 +37,9 @@ Reading:
 - **Raw IDM labels come within 10 episodes of it (79 vs 83, p = 0.54)**. By the rule fixed beforehand, this task
   tolerates the IDM's errors, and that is the result. Two differences from PickCube fit the account of the paper
   (an interpretation, not tested here): the IDM labels are more accurate on x (R² 0.94 vs 0.75), and episodes are
-  very short (success at step 6), so label errors have few steps to accumulate. One seed.
+  very short (success at step 6), so label errors have few steps to accumulate. One seed. (Later check,
+  2026-12-05: the second reading does not hold. These labels drift more over 10 steps than PickCube's; see the last
+  section.)
 
 ## Seeds 1 and 2 (sessions 38, 39)
 
@@ -134,3 +136,12 @@ centre at the end). GPU at the end of training 36 (success once 96).
 - No paired difference is significant at any seed, for any pair of conditions. The three conditions are level; the
   order of the means (anchored > raw IDM > true labels) is within the seed spread (true labels 75–83) and is not read
   as a ranking.
+
+## Label error over 10 steps (exploratory, 2026-12-05)
+
+The PickCube label-quality measures applied to these six label sets
+([`../error_metrics/README.md`](../error_metrics/README.md#does-it-carry-over-to-pullcube-exploratory-2026-12-05)):
+raw IDM labels drift 0.70–0.83 action units over 10 steps, about three times PickCube's raw IDM labels (0.20–0.23),
+yet match true-label success here; anchored labels halve the drift (0.37–0.38) with no change in success. PullCube
+tolerates the IDM's errors, and the accumulated-error measure does not explain why: it ranks label sets within a
+task, not across tasks.

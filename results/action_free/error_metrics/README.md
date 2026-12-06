@@ -36,3 +36,42 @@ noise on x and y (per-step R² 0.25 there, 0.50 averaged over x, y, z) gives 94%
 - Exploratory and post hoc: the label sets were not designed for this test, they are not independent (same demos,
   related recipes, several seeds of one labeller), and their success values come from 1–3 training seeds. The
   intervals are wide, especially for the 14 true-gripper sets.
+
+## Does it carry over to PullCube? (exploratory, 2026-12-05)
+
+Post-hoc, no new training. Script: `scripts/paper_figs/pullcube_error_metrics.py`; numbers:
+[`pullcube_error_metrics.json`](pullcube_error_metrics.json). The same measures for the six PullCube label sets that
+policies were trained on (raw 60k-IDM labels and anchored labels, seeds 0–2; sessions 37–41). The Kaggle kernels did
+not keep their converted demos, so the true actions come from a CPU replay of the same 1,000 RL demos on the Mac
+(797 kept, Kaggle 796; actions clipped to [−1, 1] as on Kaggle). Label episodes are matched to replayed ones by an
+order-preserving alignment: 671–686 of 696 per file; the rest are left out. On the matched episodes the raw-IDM
+per-step R² (seed 0: x 0.948, y 0.948, z 0.978) is within about 0.01 of what the Kaggle kernel reported
+(0.936, 0.945, 0.974).
+
+| Labels (PullCube) | Success | Per-step RMSE | Slope | Error autocorr. | 10-step drift | Drift growth (10-step / 1-step) |
+|---|---|---|---|---|---|---|
+| Raw IDM, seeds 0 / 1 / 2 | 79 / 82 / 80 | 0.109 / 0.119 / 0.112 | 0.95–0.96 | 0.29–0.34 | 0.703 / 0.827 / 0.710 | 6.4–6.9 |
+| Anchored, seeds 0 / 1 / 2 | 82 / 84 / 84 | 0.110 / 0.115 / 0.110 | 0.92–0.93 | −0.02 to −0.01 | 0.378 / 0.380 / 0.366 | 3.3–3.4 |
+| *PickCube raw IDM (60k), seeds 0 / 1 / 2* | *17 / 24 / 31* | *0.026 / 0.028 / 0.025* | *0.86–0.88* | *0.81–0.84* | *0.218 / 0.229 / 0.200* | *8.1–8.4* |
+| *PickCube anchored, seeds 0 / 1 / 2* | *64 / 86 / 78* | *0.016* | *0.95–0.97* | *0.74–0.77* | *0.099 / 0.096 / 0.111* | *6.1–6.8* |
+
+PickCube rows from `error_metrics.json`. Random errors would give a growth of √10 ≈ 3.2.
+
+**Reading.**
+- **The drift level does not carry over between tasks.** PullCube's raw IDM labels drift about three times as much
+  over 10 steps as PickCube's (0.70–0.83 vs 0.20–0.23 action units), yet their policies reach true-label success
+  (80.3 vs 78.3, three-seed means). Anchoring halves PullCube's drift (to 0.37–0.38) and success barely moves (83.3).
+  A drift level that breaks one task need not break another, so the 10-step drift ranks label sets *within* a task;
+  it is not a threshold that holds across tasks.
+- PullCube's per-step errors are about four times larger in absolute terms than PickCube's (its RL actions are
+  larger: 40% of action values were clipped on Kaggle), which accounts for much of the larger drift. Relative to the
+  per-step error, raw IDM errors on PullCube grow less over 10 steps (6.4–6.9×) than on PickCube (8.1–8.4×), they
+  shrink the motion less (slope 0.95 vs 0.87) and persist less (0.3 vs 0.8); anchored errors grow about as random
+  ones would (3.3×).
+- Why PullCube tolerates this much drift is not tested. Candidates: short episodes (median 12 steps, so a 10-step
+  window spans most of an episode), commands that saturate at the ±1 limit (so summed commands overstate the motion
+  actually executed), and a target radius (10 cm) that is generous for the motion involved.
+
+**What it does not show.** One training seed per label file; true actions from a Mac replay rather than the Kaggle
+conversion (about 2–4% of episodes unmatched per file); six label sets from two labellers, too few for a correlation
+within PullCube.
