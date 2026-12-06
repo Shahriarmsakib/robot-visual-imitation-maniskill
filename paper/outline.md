@@ -106,7 +106,7 @@ IDMs); ACT (Zhao et al. 2023); ManiSkill 3.
   - (3) label-quality measures: per-step R², slope $\beta$ (least-squares fit of $\hat a$ on $a$), lag-1 error
     autocorrelation $\rho$, $h$-step drift $E_h$ (defined in (4)).
 
-## IV. F1: IDM labels fail despite high per-step accuracy (0.6 page)
+## IV. F1: High per-step accuracy does not ensure policy success (0.6 page)
 
 - Labelled demos only (no action-free data): 3, 13, 3 (mean 6). IDM trained 3k steps: 0, 0, 0. IDM trained 60k
   steps: 17, 24, 31 (mean 24); the costlier recipe of Morin et al.: 27, 29, 39. True labels on all 1,000: 95, 97, 96.
@@ -116,7 +116,7 @@ IDMs); ACT (Zhao et al. 2023); ManiSkill 3.
   and lifts stably in 83 vs 96, but reaches the goal in only 32 vs 97 (`fig_stages`).
 - Figure: `fig_success` (b).
 
-## V. F2: Structured errors break the policy, random ones do not (0.9 page)
+## V. F2: Structured errors degrade policy performance, random ones do not (0.9 page)
 
 - Controlled errors added to the true labels (three seeds; `paired_tests.json`):
   random x, y noise at the 3k IDM's size 93, 95, 93 (mean 94); persistent noise (AR(1), ρ = 0.9) 52, 48, 47
@@ -134,7 +134,7 @@ IDMs); ACT (Zhao et al. 2023); ManiSkill 3.
   units). Do **not** quote the long-horizon factor (1+ρ)/(1−ρ): it overstates the growth seen at 10 steps.
 - Figures: `fig_success` (a), `fig_stages`.
 
-## VI. F3: Within a task, accumulated error predicts success, per-step accuracy does not (0.8 page)
+## VI. F3: Accumulated error as a within-task indicator of policy success (0.8 page)
 
 - 33 label sets (synthetic, IDM, anchored), Spearman correlation with success, bootstrap 95% CI
   (`results/action_free/error_metrics/`): per-step R² +0.56 [+0.18, +0.84]; 10-step drift −0.86 [−0.95, −0.68];
@@ -177,7 +177,7 @@ IDMs); ACT (Zhao et al. 2023); ManiSkill 3.
   comes from the action-free demos.
 - Figure: `fig_label_budget`.
 
-## VIII. How far the findings hold (0.6 page)
+## VIII. Task-dependent error sensitivity (Table I moved to the end of III) (0.6 page)
 
 - Table I (`paper/tables/predictions.tex`): 23 predictions in 13 grouped rows, outcomes: supported, partly supported, not supported, reversed,
   inconclusive, not testable, tolerated (no gap; a rule's reading); none pending. Full list: `paper/tables/predictions_full.md`.

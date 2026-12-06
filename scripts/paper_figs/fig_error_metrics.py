@@ -1,4 +1,4 @@
-"""Which label-error measure predicts policy success? (a) Every measure ranked by its rank correlation with success,
+"""Which label-error measure tracks policy success? (a) Every measure ranked by its rank correlation with success,
 with a 95% bootstrap interval; (b) success against the error accumulated over 10 steps, with two label sets of the
 same per-step R² highlighted (random vs persistent noise). PickCube only, 33 label sets.
 Data: results/action_free/error_metrics/error_metrics.json (exploratory)."""
@@ -24,7 +24,7 @@ FOCUS = {"drift10_rmse": C["fusion"], "step_r2": C["idm"]}
 
 fig, (fa, fb) = plt.subplots(1, 2, figsize=(FULL, 2.55), gridspec_kw={"width_ratios": [1.05, 1], "wspace": 0.55})
 
-# (a) |rho| of each measure with its 95% interval (sign folded: higher = better predictor)
+# (a) |rho| of each measure with its 95% interval (sign folded: higher = stronger association)
 for i, (lab, k) in enumerate(M):
     rho, (lo, hi) = d["all"][k]["rho"], d["all"][k]["ci95"]
     if rho < 0:
@@ -40,7 +40,7 @@ for t, (_, k) in zip(fa.get_yticklabels(), M):
 fa.set_xlim(0, 1); fa.set_ylim(-0.6, len(M) - 0.4)
 fa.grid(axis="y", visible=False); fa.grid(axis="x", visible=True, color=GRID, lw=0.5)
 fa.set_xlabel("|Spearman ρ| with success (95% CI)")
-fa.set_title("(a) How well each label measure predicts success", loc="left")
+fa.set_title("(a) How closely each label measure tracks success", loc="left")
 
 # (b) success vs 10-step error
 for g4, (lab, col) in G4.items():
