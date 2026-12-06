@@ -7,29 +7,29 @@ labelled demos unless stated); Bar: threshold fixed beforehand; paired exact McN
 in italics. The exploratory label-noise sweep had no written prediction and is not listed.}
 \label{tab:predictions}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{@{}l X c l l@{}}
 \toprule
 Study & Prediction (written before the runs) & Bar & Observed & Outcome \\
 \midrule
-\textbf{IDM training} & Trained IDM labels exceed 25 and the $\times$0.7 shrink & $>$ 25 & 27--39 in 5 of 6 runs; level with $\times$0.7 & Partly held \\  % phase3_idm_budget.md
+\textbf{IDM training} & Trained IDM labels exceed 25 and the $\times$0.7 shrink & $>$ 25 & 27--39 in 5 of 6; level with $\times$0.7 & Partly held \\  % phase3_idm_budget.md
 \textcolor{black!55}{3 seeds} & They stay below true labels at most seeds & $<$ 90 & 24--39 (true labels 95--97) & Held \\  % phase3_idm_budget.md
  & A 6$\times$ costlier IDM recipe is at least as good & $\ge$ & 27, 29, 39 vs 30, 24, 31 & Inconclusive \\  % phase3_idm_budget.md
 \midrule
 \textbf{Rescaled labels} & Undoing the shrinkage gives $\ge$ 80, 45--55 or $\approx$ 30 & $\ge$ 30 & 10 vs 24 unscaled ($p = 0.007$) & \textit{Not held} \\  % phase3_idm_rescale.md
 \midrule
 \textbf{Anchored labels} & Anchored beat raw IDM labels at every seed & +15 & +47, +62, +47 ($p \le 2\times10^{-11}$) & Held \\  % phase3_fusion_idm60k.md
-\textcolor{black!55}{3 seeds} & The better IDM helps inside the anchored labeller & $\ge$ & mean 76 vs 71; seed 1: 86 vs 87 & Partly held \\  % phase3_fusion_idm60k.md
+\textcolor{black!55}{3 seeds} & Better IDM helps inside the labeller & $\ge$ & mean 76 vs 71; seed 1: 86 vs 87 & Partly held \\  % phase3_fusion_idm60k.md
  & Anchored labels stay below true labels & $<$ 90 & 64, 86, 78 & Held \\  % phase3_fusion_idm60k.md
 \midrule
-\textbf{Label budget} & Anchored beat raw IDM labels at every N and seed & all & 9 of 9 pairs ($p \le 0.001$) & Held \\  % phase3_label_budget.md
+\textbf{Label budget} & Anchored beat raw IDM, every N and seed & all & 9 of 9 pairs ($p \le 0.001$) & Held \\  % phase3_label_budget.md
 \textcolor{black!55}{N = 25, 50; 3 seeds} & Raw IDM labels collapse at N = 25 & $<$ 15 & mean 3.3 & Held \\  % phase3_label_budget.md
  & Anchored advantage at N = 25 and 50 & $\ge$ 15 & 16.0 and 47.3 & Held \\  % phase3_label_budget.md
 \midrule
 \textbf{Labelled demos only} & Labelled demos alone stay low at N = 25 and 50 & $\le$ 10 & means 0.3 and 0.0 & Held \\  % phase3_labelled_only.md
-\textcolor{black!55}{N = 25, 50; 3 seeds} & Anchored beat labelled demos alone, every N and seed & +10, +30 & 6 of 6; +19.0 and +57.7 & Held \\  % phase3_labelled_only.md
- & Raw IDM labels $\ge$ labelled demos alone at N = 50 & $\ge$ & 10.3 vs 0.0 & Held \\  % phase3_labelled_only.md
+\textcolor{black!55}{N = 25, 50; 3 seeds} & Anchored beat labelled-only, every N and seed & +10, +30 & 6 of 6; +19.0 and +57.7 & Held \\  % phase3_labelled_only.md
+ & Raw IDM $\ge$ labelled-only at N = 50 & $\ge$ & 10.3 vs 0.0 & Held \\  % phase3_labelled_only.md
  & At N = 25: inconclusive if both below 10 & $<$ 10 & 3.3 vs 0.3 & Inconclusive \\  % phase3_labelled_only.md
 \midrule
 \textbf{Second task} & StackCube true-label policy is usable (12k steps) & $\ge$ 70 & 36 & \textit{Not held} \\  % phase3_stackcube.md
@@ -38,8 +38,8 @@ Study & Prediction (written before the runs) & Bar & Observed & Outcome \\
  & PushCube true-label policy is usable & $\ge$ 70 & 24 & \textit{Not held} \\  % phase3_pushcube.md
  & PushCube raw IDM labels fall well below it & $\ge$ 20 & 49 vs 24 ($p = 0.0003$) & \textit{Reversed} \\  % phase3_pushcube.md
  & PullCube true-label policy is usable & $\ge$ 70 & 83 & Held \\  % phase3_pullcube.md
- & PullCube raw IDM: $\ge$ 20 below carries over, $<$ 10 tolerated & rule & 79 vs 83 ($p = 0.54$) & No gap \\  % phase3_pullcube.md
- & PullCube raw IDM within 10 of true labels (mean) & $<$ 10 & 80.3 vs 78.3 & Held \\  % phase3_pullcube.md
+ & PullCube raw IDM: $\ge$ 20 below = carries over & rule & 79 vs 83 ($p = 0.54$) & No gap \\  % phase3_pullcube.md
+ & PullCube raw IDM within 10 of true (mean) & $<$ 10 & 80.3 vs 78.3 & Held \\  % phase3_pullcube.md
  & PullCube anchored $\le$ 10 below raw IDM (mean) & $\le$ 10 & 83.3 vs 80.3 & Held \\  % phase3_pullcube.md
 \bottomrule
 \end{tabularx}
