@@ -11,7 +11,8 @@ authors:
     affiliation: "University of California, Riverside"
 repository-code: "https://github.com/Shahriarmsakib/robot-visual-imitation-maniskill"
 license: MIT
-version: v1.0-ral-submission
+version: v1.0.1
+doi: "10.5281/zenodo.24999027"
 preferred-citation:
   type: article
   title: "Beyond Per-Step Accuracy: Diagnosing and Reducing Structured Pseudo-Label Errors in Label-Efficient Robot Visual Imitation"

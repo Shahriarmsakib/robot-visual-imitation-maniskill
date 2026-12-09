@@ -1,8 +1,10 @@
 # Label-Efficient Visual Imitation for Robot Manipulation
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.10473-b31b1b.svg)](https://arxiv.org/abs/2612.10473) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24999027.svg)](https://doi.org/10.5281/zenodo.24999027)
+
 **How much action supervision does a visual robot policy need, and what makes action-free demonstrations useful?**
 
-**Paper:** [Beyond Per-Step Accuracy: Diagnosing and Reducing Structured Pseudo-Label Errors in Label-Efficient Robot Visual Imitation](https://arxiv.org/abs/2612.10473) (arXiv:2612.10473, submitted to IEEE RA-L). How to cite it: [Citation](#citation).
+**Paper:** [Beyond Per-Step Accuracy: Diagnosing and Reducing Structured Pseudo-Label Errors in Label-Efficient Robot Visual Imitation](https://arxiv.org/abs/2612.10473) (arXiv:2612.10473, submitted to IEEE RA-L). Archived code: [doi:10.5281/zenodo.24999027](https://doi.org/10.5281/zenodo.24999027) (Zenodo; always resolves to the latest release). How to cite it: [Citation](#citation).
 
 Robot demonstrations with recorded actions are expensive; video of the same behaviour without actions is cheap. This project studies, in a fully controlled simulation, how a vision-based manipulation policy can learn from **a few action-labelled demonstrations plus many action-free ones**, and which intermediate structure makes the action-free part useful: **inverse dynamics** (pseudo-labelling the missing actions), **latent actions** learned from frame changes, or **object-centric geometry**.
 
