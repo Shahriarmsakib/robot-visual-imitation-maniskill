@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite the paper below."
+title: "robot-visual-imitation-maniskill"
+type: software
+authors:
+  - family-names: Sakib
+    given-names: Shahriar M.
+    affiliation: "University of California, Riverside"
+  - family-names: Hafiz
+    given-names: Khandaker Nusaiba
+    affiliation: "University of California, Riverside"
+repository-code: "https://github.com/Shahriarmsakib/robot-visual-imitation-maniskill"
+license: MIT
+version: v1.0-ral-submission
+preferred-citation:
+  type: article
+  title: "Beyond Per-Step Accuracy: Diagnosing and Reducing Structured Pseudo-Label Errors in Label-Efficient Robot Visual Imitation"
+  authors:
+    - family-names: Sakib
+      given-names: Shahriar M.
+    - family-names: Hafiz
+      given-names: Khandaker Nusaiba
+  year: 2026
+  journal: "arXiv preprint"
+  doi: "10.48550/arXiv.2612.10473"
+  url: "https://arxiv.org/abs/2612.10473"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.10473"
