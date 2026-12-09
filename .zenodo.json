@@ -1,0 +1,14 @@
+{
+  "upload_type": "software",
+  "title": "robot-visual-imitation-maniskill: code and results for \"Beyond Per-Step Accuracy: Diagnosing and Reducing Structured Pseudo-Label Errors in Label-Efficient Robot Visual Imitation\"",
+  "creators": [
+    {"name": "Sakib, Shahriar M.", "affiliation": "University of California, Riverside"},
+    {"name": "Hafiz, Khandaker Nusaiba", "affiliation": "University of California, Riverside"}
+  ],
+  "description": "Code, experiment plans and result files for the paper \"Beyond Per-Step Accuracy: Diagnosing and Reducing Structured Pseudo-Label Errors in Label-Efficient Robot Visual Imitation\" (arXiv:2612.10473). The study uses ManiSkill 3 (PickCube-v1, PullCube-v1) and the ACT policy from RGB images to examine inverse-dynamics pseudo-labels for action-free demonstrations. Simulation only. Demonstration data and checkpoints are not included; every dataset has a regeneration command.",
+  "license": "MIT",
+  "keywords": ["imitation learning", "learning from demonstration", "inverse dynamics", "pseudo-labels", "robot manipulation", "ManiSkill"],
+  "related_identifiers": [
+    {"identifier": "10.48550/arXiv.2612.10473", "relation": "isSupplementTo", "scheme": "doi", "resource_type": "publication-preprint"}
+  ]
+}
